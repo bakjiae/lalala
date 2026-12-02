@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7">
+<title>Drama Watchlist</title>
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --ink: #2b2825;
+    --muted: #8a8178;
+    --rule: #d9d0c2;
+    --rule-strong: #2b2825;
+    --accent: #8a5a3b;
+    --accent-soft: #e6d9c8;
+    --serif: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif;
+    --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 32px 32px;
+  }
+
+  /* Masthead */
+  .masthead {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--rule-strong);
+  }
+  .kicker {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(34px, 7vw, 58px);
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    margin: 10px 0 10px;
+  }
+  .subtitle {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Record */
+  .record {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 6px 20px;
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .record-label {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .record-count {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .record-count .of { color: var(--muted); font-size: 14px; }
+  .bar-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .bar {
+    flex: 1;
+    height: 3px;
+    background: var(--accent-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    position: absolute; inset: 0 auto 0 0;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+  .pct {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--accent);
+    min-width: 3.2em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .reset {
+    font-family: var(--serif);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 6px 12px 5px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+  .reset:hover { background: var(--ink); color: var(--bg); }
+  .reset[disabled] { opacity: 0.5; cursor: progress; }
+  .actions { display: flex; gap: 8px; }
+  .shot {
+    position: fixed; inset: 0; z-index: 10;
+    background: rgba(43, 40, 37, 0.92);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px; gap: 12px; overflow: auto;
+  }
+  .shot p { color: #f6f1e7; font-size: 13px; text-align: center; }
+  .shot img { width: 100%; max-width: 540px; height: auto; }
+  .shot button { border-color: #f6f1e7; color: #f6f1e7; }
+  .record-left { display: flex; flex-direction: column; gap: 2px; }
+
+  /* Sections */
+  .section { margin-top: 18px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 5px;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.26em;
+  }
+  .section-meta {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .item { border-bottom: 1px solid var(--rule); }
+  .item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 30px;
+  }
+  .num {
+    font-family: var(--serif);
+    font-size: 10px;
+    color: var(--muted);
+    width: 1.6em;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .item input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    margin: 0;
+  }
+  .item input::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.15s ease;
+  }
+  .item input:checked { border-color: var(--accent); }
+  .item input:checked::after { transform: scale(1); }
+  .item input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .title {
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    transition: color 0.2s ease;
+    min-width: 0;
+  }
+  .item input:checked ~ .title {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+  }
+
+
+  /* Works without scripts: counters, segment bar, visual order */
+  .page { display: flex; flex-direction: column; counter-reset: total; }
+  .masthead { order: 1; }
+  .record { order: 2; }
+  .nojs { order: 3; }
+  #sections { order: 4; }
+  .colophon { order: 5; }
+  .section { display: flex; flex-direction: column; counter-reset: sec; }
+  .section-head { order: -1; }
+  .item input:checked ~ .title { counter-increment: total sec; }
+  #done::before { content: counter(total); }
+  .section-meta::before { content: counter(sec) " / " attr(data-total); }
+  .bar { display: flex; }
+  .seg { flex: 1 1 0; order: 1; }
+  .js-only { display: none; }
+  .js .js-only { display: inline-block; }
+  .js .nojs { display: none; }
+  .nojs { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; }
+  .page:has(#d01:checked) .s01 { background: var(--accent); order: 0; }
+  .page:has(#d02:checked) .s02 { background: var(--accent); order: 0; }
+  .page:has(#d03:checked) .s03 { background: var(--accent); order: 0; }
+  .page:has(#d04:checked) .s04 { background: var(--accent); order: 0; }
+  .page:has(#d05:checked) .s05 { background: var(--accent); order: 0; }
+  .page:has(#d06:checked) .s06 { background: var(--accent); order: 0; }
+  .page:has(#d07:checked) .s07 { background: var(--accent); order: 0; }
+  .page:has(#d08:checked) .s08 { background: var(--accent); order: 0; }
+  .page:has(#d09:checked) .s09 { background: var(--accent); order: 0; }
+  .page:has(#d10:checked) .s10 { background: var(--accent); order: 0; }
+  .page:has(#d11:checked) .s11 { background: var(--accent); order: 0; }
+  .page:has(#d12:checked) .s12 { background: var(--accent); order: 0; }
+  .page:has(#d13:checked) .s13 { background: var(--accent); order: 0; }
+  .page:has(#d14:checked) .s14 { background: var(--accent); order: 0; }
+  .page:has(#d15:checked) .s15 { background: var(--accent); order: 0; }
+  .page:has(#d16:checked) .s16 { background: var(--accent); order: 0; }
+  .page:has(#d17:checked) .s17 { background: var(--accent); order: 0; }
+  .page:has(#d18:checked) .s18 { background: var(--accent); order: 0; }
+  .page:has(#d19:checked) .s19 { background: var(--accent); order: 0; }
+  .page:has(#d20:checked) .s20 { background: var(--accent); order: 0; }
+  .page:has(#d21:checked) .s21 { background: var(--accent); order: 0; }
+  .page:has(#d22:checked) .s22 { background: var(--accent); order: 0; }
+  .page:has(#d23:checked) .s23 { background: var(--accent); order: 0; }
+  .page:has(#d24:checked) .s24 { background: var(--accent); order: 0; }
+  .page:has(#d25:checked) .s25 { background: var(--accent); order: 0; }
+  .page:has(#d26:checked) .s26 { background: var(--accent); order: 0; }
+  .page:has(#d27:checked) .s27 { background: var(--accent); order: 0; }
+  .page:has(#d28:checked) .s28 { background: var(--accent); order: 0; }
+  .page:has(#d29:checked) .s29 { background: var(--accent); order: 0; }
+  .page:has(#d30:checked) .s30 { background: var(--accent); order: 0; }
+  .page:has(#d31:checked) .s31 { background: var(--accent); order: 0; }
+  .page:has(#d32:checked) .s32 { background: var(--accent); order: 0; }
+  .page:has(#d33:checked) .s33 { background: var(--accent); order: 0; }
+  .page:has(#d34:checked) .s34 { background: var(--accent); order: 0; }
+  .page:has(#d35:checked) .s35 { background: var(--accent); order: 0; }
+  .page:has(#d36:checked) .s36 { background: var(--accent); order: 0; }
+  .page:has(#d37:checked) .s37 { background: var(--accent); order: 0; }
+  .page:has(#d38:checked) .s38 { background: var(--accent); order: 0; }
+  .page:has(#d39:checked) .s39 { background: var(--accent); order: 0; }
+  .page:has(#d40:checked) .s40 { background: var(--accent); order: 0; }
+  .page:has(#d41:checked) .s41 { background: var(--accent); order: 0; }
+  .page:has(#d42:checked) .s42 { background: var(--accent); order: 0; }
+  .page:has(#d43:checked) .s43 { background: var(--accent); order: 0; }
+  .page:has(#d44:checked) .s44 { background: var(--accent); order: 0; }
+  .page:has(#d45:checked) .s45 { background: var(--accent); order: 0; }
+  .page:has(#d46:checked) .s46 { background: var(--accent); order: 0; }
+  .page:has(#d47:checked) .s47 { background: var(--accent); order: 0; }
+  .page:has(#d48:checked) .s48 { background: var(--accent); order: 0; }
+  .page:has(#d49:checked) .s49 { background: var(--accent); order: 0; }
+  .page:has(#d50:checked) .s50 { background: var(--accent); order: 0; }
+  .page:has(#d51:checked) .s51 { background: var(--accent); order: 0; }
+  .page:has(#d52:checked) .s52 { background: var(--accent); order: 0; }
+  .page:has(#d53:checked) .s53 { background: var(--accent); order: 0; }
+  .page:has(#d54:checked) .s54 { background: var(--accent); order: 0; }
+  .page:has(#d55:checked) .s55 { background: var(--accent); order: 0; }
+
+  /* Footer */
+  .colophon {
+    margin-top: 26px;
+    padding-top: 12px;
+    border-top: 2px solid var(--rule-strong);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--serif);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 28px 16px 24px; }
+    .kicker { font-size: 9px; letter-spacing: 0.24em; }
+    .subtitle { font-size: 9.5px; letter-spacing: 0.16em; }
+    .record { grid-template-columns: 1fr auto; gap: 10px 12px; }
+    .bar-wrap { grid-column: 1 / -1; grid-row: 2; }
+    .record-label { font-size: 10px; letter-spacing: 0.16em; }
+    .actions { gap: 6px; }
+    .reset { padding: 6px 8px 5px; letter-spacing: 0.14em; }
+    .list { column-gap: 14px; }
+    .item label { gap: 7px; padding: 6px 0; }
+    .num { display: none; }
+    .title { font-size: 12.5px; }
+    .colophon { flex-direction: column; align-items: center; gap: 4px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .actions { display: none; }
+  }
+</style>
+</head>
+<body>
+<form class="page" id="sheet" autocomplete="off">
+  <header class="masthead">
+    <p class="kicker">The Korean Drama Archive</p>
+    <h1>DRAMA WATCHLIST</h1>
+    <p class="subtitle">2016 — 2026 / The Must-Watch Collection</p>
+  </header>
+
+
+  <div id="sections">
+    <section class="section">
+      <ul class="list">
+        <li class="item"><label for="d01"><span class="num">01</span><input type="checkbox" id="d01" data-key="시그널"><span class="title">시그널</span></label></li>
+        <li class="item"><label for="d10"><span class="num">10</span><input type="checkbox" id="d10" data-key="사랑의 불시착"><span class="title">사랑의 불시착</span></label></li>
+        <li class="item"><label for="d02"><span class="num">02</span><input type="checkbox" id="d02" data-key="도깨비"><span class="title">도깨비</span></label></li>
+        <li class="item"><label for="d11"><span class="num">11</span><input type="checkbox" id="d11" data-key="동백꽃 필 무렵"><span class="title">동백꽃 필 무렵</span></label></li>
+        <li class="item"><label for="d03"><span class="num">03</span><input type="checkbox" id="d03" data-key="태양의 후예"><span class="title">태양의 후예</span></label></li>
+        <li class="item"><label for="d12"><span class="num">12</span><input type="checkbox" id="d12" data-key="스토브리그"><span class="title">스토브리그</span></label></li>
+        <li class="item"><label for="d04"><span class="num">04</span><input type="checkbox" id="d04" data-key="비밀의 숲"><span class="title">비밀의 숲</span></label></li>
+        <li class="item"><label for="d13"><span class="num">13</span><input type="checkbox" id="d13" data-key="킹덤"><span class="title">킹덤</span></label></li>
+        <li class="item"><label for="d05"><span class="num">05</span><input type="checkbox" id="d05" data-key="슬기로운 감빵생활"><span class="title">슬기로운 감빵생활</span></label></li>
+        <li class="item"><label for="d14"><span class="num">14</span><input type="checkbox" id="d14" data-key="호텔 델루나"><span class="title">호텔 델루나</span></label></li>
+        <li class="item"><label for="d06"><span class="num">06</span><input type="checkbox" id="d06" data-key="미스터 션샤인"><span class="title">미스터 션샤인</span></label></li>
+        <li class="item"><label for="d15"><span class="num">15</span><input type="checkbox" id="d15" data-key="멜로가 체질"><span class="title">멜로가 체질</span></label></li>
+        <li class="item"><label for="d07"><span class="num">07</span><input type="checkbox" id="d07" data-key="나의 아저씨"><span class="title">나의 아저씨</span></label></li>
+        <li class="item"><label for="d16"><span class="num">16</span><input type="checkbox" id="d16" data-key="부부의 세계"><span class="title">부부의 세계</span></label></li>
+        <li class="item"><label for="d08"><span class="num">08</span><input type="checkbox" id="d08" data-key="SKY 캐슬"><span class="title">SKY 캐슬</span></label></li>
+        <li class="item"><label for="d17"><span class="num">17</span><input type="checkbox" id="d17" data-key="이태원 클라쓰"><span class="title">이태원 클라쓰</span></label></li>
+        <li class="item"><label for="d09"><span class="num">09</span><input type="checkbox" id="d09" data-key="손 the guest"><span class="title">손 the guest</span></label></li>
+        <li class="item"><label for="d18"><span class="num">18</span><input type="checkbox" id="d18" data-key="슬기로운 의사생활"><span class="title">슬기로운 의사생활</span></label></li>
+      </ul>
+      <div class="section-head"><h2 class="section-title">SIGNATURE DRAMAS</h2><span class="section-meta" data-total="18"></span></div>
+    </section>
+    <section class="section">
+      <ul class="list">
+        <li class="item"><label for="d19"><span class="num">19</span><input type="checkbox" id="d19" data-key="사이코지만 괜찮아"><span class="title">사이코지만 괜찮아</span></label></li>
+        <li class="item"><label for="d28"><span class="num">28</span><input type="checkbox" id="d28" data-key="이상한 변호사 우영우"><span class="title">이상한 변호사 우영우</span></label></li>
+        <li class="item"><label for="d20"><span class="num">20</span><input type="checkbox" id="d20" data-key="펜트하우스"><span class="title">펜트하우스</span></label></li>
+        <li class="item"><label for="d29"><span class="num">29</span><input type="checkbox" id="d29" data-key="더 글로리"><span class="title">더 글로리</span></label></li>
+        <li class="item"><label for="d21"><span class="num">21</span><input type="checkbox" id="d21" data-key="오징어 게임"><span class="title">오징어 게임</span></label></li>
+        <li class="item"><label for="d30"><span class="num">30</span><input type="checkbox" id="d30" data-key="나의 해방일지"><span class="title">나의 해방일지</span></label></li>
+        <li class="item"><label for="d22"><span class="num">22</span><input type="checkbox" id="d22" data-key="빈센조"><span class="title">빈센조</span></label></li>
+        <li class="item"><label for="d31"><span class="num">31</span><input type="checkbox" id="d31" data-key="작은 아씨들"><span class="title">작은 아씨들</span></label></li>
+        <li class="item"><label for="d23"><span class="num">23</span><input type="checkbox" id="d23" data-key="갯마을 차차차"><span class="title">갯마을 차차차</span></label></li>
+        <li class="item"><label for="d32"><span class="num">32</span><input type="checkbox" id="d32" data-key="재벌집 막내아들"><span class="title">재벌집 막내아들</span></label></li>
+        <li class="item"><label for="d24"><span class="num">24</span><input type="checkbox" id="d24" data-key="D.P."><span class="title">D.P.</span></label></li>
+        <li class="item"><label for="d33"><span class="num">33</span><input type="checkbox" id="d33" data-key="약한영웅 Class 1"><span class="title">약한영웅 Class 1</span></label></li>
+        <li class="item"><label for="d25"><span class="num">25</span><input type="checkbox" id="d25" data-key="괴물"><span class="title">괴물</span></label></li>
+        <li class="item"><label for="d34"><span class="num">34</span><input type="checkbox" id="d34" data-key="우리들의 블루스"><span class="title">우리들의 블루스</span></label></li>
+        <li class="item"><label for="d26"><span class="num">26</span><input type="checkbox" id="d26" data-key="마이 네임"><span class="title">마이 네임</span></label></li>
+        <li class="item"><label for="d35"><span class="num">35</span><input type="checkbox" id="d35" data-key="수리남"><span class="title">수리남</span></label></li>
+        <li class="item"><label for="d27"><span class="num">27</span><input type="checkbox" id="d27" data-key="그 해 우리는"><span class="title">그 해 우리는</span></label></li>
+        <li class="item"><label for="d36"><span class="num">36</span><input type="checkbox" id="d36" data-key="무빙"><span class="title">무빙</span></label></li>
+      </ul>
+      <div class="section-head"><h2 class="section-title">POPULAR SERIES</h2><span class="section-meta" data-total="18"></span></div>
+    </section>
+    <section class="section">
+      <ul class="list">
+        <li class="item"><label for="d37"><span class="num">37</span><input type="checkbox" id="d37" data-key="마스크걸"><span class="title">마스크걸</span></label></li>
+        <li class="item"><label for="d47"><span class="num">47</span><input type="checkbox" id="d47" data-key="내 남편과 결혼해줘"><span class="title">내 남편과 결혼해줘</span></label></li>
+        <li class="item"><label for="d38"><span class="num">38</span><input type="checkbox" id="d38" data-key="악귀"><span class="title">악귀</span></label></li>
+        <li class="item"><label for="d48"><span class="num">48</span><input type="checkbox" id="d48" data-key="정년이"><span class="title">정년이</span></label></li>
+        <li class="item"><label for="d39"><span class="num">39</span><input type="checkbox" id="d39" data-key="최악의 악"><span class="title">최악의 악</span></label></li>
+        <li class="item"><label for="d49"><span class="num">49</span><input type="checkbox" id="d49" data-key="굿파트너"><span class="title">굿파트너</span></label></li>
+        <li class="item"><label for="d40"><span class="num">40</span><input type="checkbox" id="d40" data-key="정신병동에도 아침이 와요"><span class="title">정신병동에도 아침이 와요</span></label></li>
+        <li class="item"><label for="d50"><span class="num">50</span><input type="checkbox" id="d50" data-key="폭싹 속았수다"><span class="title">폭싹 속았수다</span></label></li>
+        <li class="item"><label for="d41"><span class="num">41</span><input type="checkbox" id="d41" data-key="연인"><span class="title">연인</span></label></li>
+        <li class="item"><label for="d51"><span class="num">51</span><input type="checkbox" id="d51" data-key="중증외상센터"><span class="title">중증외상센터</span></label></li>
+        <li class="item"><label for="d42"><span class="num">42</span><input type="checkbox" id="d42" data-key="모범택시"><span class="title">모범택시</span></label></li>
+        <li class="item"><label for="d52"><span class="num">52</span><input type="checkbox" id="d52" data-key="약한영웅 Class 2"><span class="title">약한영웅 Class 2</span></label></li>
+        <li class="item"><label for="d43"><span class="num">43</span><input type="checkbox" id="d43" data-key="눈물의 여왕"><span class="title">눈물의 여왕</span></label></li>
+        <li class="item"><label for="d53"><span class="num">53</span><input type="checkbox" id="d53" data-key="악연"><span class="title">악연</span></label></li>
+        <li class="item"><label for="d44"><span class="num">44</span><input type="checkbox" id="d44" data-key="선재 업고 튀어"><span class="title">선재 업고 튀어</span></label></li>
+        <li class="item"><label for="d54"><span class="num">54</span><input type="checkbox" id="d54" data-key="미지의 서울"><span class="title">미지의 서울</span></label></li>
+        <li class="item"><label for="d45"><span class="num">45</span><input type="checkbox" id="d45" data-key="살인자ㅇ난감"><span class="title">살인자ㅇ난감</span></label></li>
+        <li class="item"><label for="d55"><span class="num">55</span><input type="checkbox" id="d55" data-key="폭군의 셰프"><span class="title">폭군의 셰프</span></label></li>
+        <li class="item"><label for="d46"><span class="num">46</span><input type="checkbox" id="d46" data-key="피라미드 게임"><span class="title">피라미드 게임</span></label></li>
+      </ul>
+      <div class="section-head"><h2 class="section-title">RECENT HITS</h2><span class="section-meta" data-total="19"></span></div>
+    </section>
+  </div>
+
+  <section class="record" aria-label="My watch record">
+    <div class="record-left">
+      <span class="record-label">My Watch Record</span>
+      <span class="record-count"><span id="done"></span><span class="of"> / <span id="total">55</span></span></span>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar" role="progressbar" aria-label="시청 완료 비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+        <i class="seg s01"></i><i class="seg s02"></i><i class="seg s03"></i><i class="seg s04"></i><i class="seg s05"></i><i class="seg s06"></i><i class="seg s07"></i><i class="seg s08"></i><i class="seg s09"></i><i class="seg s10"></i><i class="seg s11"></i><i class="seg s12"></i><i class="seg s13"></i><i class="seg s14"></i><i class="seg s15"></i><i class="seg s16"></i><i class="seg s17"></i><i class="seg s18"></i><i class="seg s19"></i><i class="seg s20"></i><i class="seg s21"></i><i class="seg s22"></i><i class="seg s23"></i><i class="seg s24"></i><i class="seg s25"></i><i class="seg s26"></i><i class="seg s27"></i><i class="seg s28"></i><i class="seg s29"></i><i class="seg s30"></i><i class="seg s31"></i><i class="seg s32"></i><i class="seg s33"></i><i class="seg s34"></i><i class="seg s35"></i><i class="seg s36"></i><i class="seg s37"></i><i class="seg s38"></i><i class="seg s39"></i><i class="seg s40"></i><i class="seg s41"></i><i class="seg s42"></i><i class="seg s43"></i><i class="seg s44"></i><i class="seg s45"></i><i class="seg s46"></i><i class="seg s47"></i><i class="seg s48"></i><i class="seg s49"></i><i class="seg s50"></i><i class="seg s51"></i><i class="seg s52"></i><i class="seg s53"></i><i class="seg s54"></i><i class="seg s55"></i>
+      </div>
+      <span class="pct js-only" id="pct">0%</span>
+    </div>
+    <div class="actions">
+      <button type="button" class="reset js-only" id="save">SAVE IMAGE</button>
+      <button type="reset" class="reset" id="reset">RESET</button>
+    </div>
+  </section>
+  <p class="nojs" id="nojs">이 화면에서는 체크가 저장되지 않습니다. 체크 저장과 이미지 저장은 Safari나 Chrome에서 열었을 때만 됩니다.</p>
+  <footer class="colophon">
+    <span>Personal Watch Record</span>
+    <span>2016 — 2026 · End</span>
+  </footer>
+</form>
+
+<script>
+(function () {
+  document.documentElement.className += " js";
+
+  var KEY = "kdrama-watchlist-v2";
+  var state = {};
+  var memoryOnly = false;
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      state = raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { state = {}; memoryOnly = true; }
+  }
+  function save() {
+    if (memoryOnly) return;
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { memoryOnly = true; }
+  }
+
+  var container = document.getElementById("sections");
+  var boxes = [];
+  function pad(i) { return i < 10 ? "0" + i : String(i); }
+  var SECTIONS = [];
+  var secEls = container.querySelectorAll(".section");
+  for (var s = 0; s < secEls.length; s++) {
+    var secBoxes = Array.prototype.slice.call(secEls[s].querySelectorAll(".item input"));
+    SECTIONS.push({
+      title: secEls[s].querySelector(".section-title").textContent,
+      meta: secEls[s].querySelector(".section-meta"),
+      boxes: secBoxes
+    });
+    boxes = boxes.concat(secBoxes);
+  }
+  var total = boxes.length;
+  var doneEl = document.getElementById("done");
+  var totalEl = document.getElementById("total");
+  var pctEl = document.getElementById("pct");
+  var bar = document.getElementById("bar");
+  totalEl.textContent = total;
+
+  function update() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    pctEl.textContent = pct + "%";
+    bar.setAttribute("aria-valuenow", pct);
+  }
+
+  container.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t || t.type !== "checkbox") return;
+    var k = t.getAttribute("data-key");
+    if (t.checked) state[k] = 1; else delete state[k];
+    save();
+    update();
+  });
+
+  document.getElementById("sheet").addEventListener("reset", function () {
+    state = {};
+    if (!memoryOnly) { try { window.localStorage.removeItem(KEY); } catch (e) {} }
+    setTimeout(update, 0);
+  });
+
+  // ---------- Save as image (drawn on canvas, no external library) ----------
+  var C = { bg: "#f6f1e7", ink: "#2b2825", muted: "#8a8178", rule: "#d9d0c2", accent: "#8a5a3b", soft: "#e6d9c8" };
+  var SERIF = '"Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif';
+  var SANS = '-apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", sans-serif';
+
+  function spacedWidth(ctx, text, sp) {
+    var w = 0;
+    for (var i = 0; i < text.length; i++) w += ctx.measureText(text[i]).width + (i < text.length - 1 ? sp : 0);
+    return w;
+  }
+  function drawSpaced(ctx, text, x, y, sp, align) {
+    var w = spacedWidth(ctx, text, sp);
+    var sx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    var prev = ctx.textAlign;
+    ctx.textAlign = "left";
+    for (var i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], sx, y);
+      sx += ctx.measureText(text[i]).width + sp;
+    }
+    ctx.textAlign = prev;
+  }
+  function hline(ctx, x1, x2, y, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x1, y, x2 - x1, h);
+  }
+
+  function renderImage() {
+    var W = 540, P = 28, S = 2, ROW = 27, GAP = 16;
+    var colW = (W - P * 2 - GAP) / 2;
+    var rowsTotal = 0;
+    SECTIONS.forEach(function (sec) { rowsTotal += Math.ceil(sec.boxes.length / 2); });
+    var H = 250 + SECTIONS.length * 46 + rowsTotal * ROW + 70;
+
+    var cv = document.createElement("canvas");
+    cv.width = W * S; cv.height = H * S;
+    var ctx = cv.getContext("2d");
+    ctx.scale(S, S);
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+
+    var y = 52;
+    ctx.fillStyle = C.accent;
+    ctx.font = "10px " + SERIF;
+    drawSpaced(ctx, "THE KOREAN DRAMA ARCHIVE", W / 2, y, 3.2, "center");
+
+    y += 52;
+    ctx.fillStyle = C.ink;
+    var fs = 46;
+    ctx.font = fs + "px " + SERIF;
+    while (spacedWidth(ctx, "DRAMA WATCHLIST", 1.6) > W - P * 2 && fs > 20) { fs--; ctx.font = fs + "px " + SERIF; }
+    drawSpaced(ctx, "DRAMA WATCHLIST", W / 2, y, 1.6, "center");
+
+    y += 26;
+    ctx.fillStyle = C.muted;
+    ctx.font = "10px " + SERIF;
+    drawSpaced(ctx, "2016 — 2026 / THE MUST-WATCH COLLECTION", W / 2, y, 2.2, "center");
+
+    y += 20;
+    hline(ctx, P, W - P, y, 2, C.ink);
+
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    var ratio = total ? done / total : 0;
+
+    y += 26;
+    ctx.fillStyle = C.ink;
+    ctx.font = "10px " + SERIF;
+    drawSpaced(ctx, "MY WATCH RECORD", P, y, 2.2, "left");
+    y += 28;
+    ctx.font = "24px " + SERIF;
+    ctx.fillText(String(done), P, y);
+    var dw = ctx.measureText(String(done)).width;
+    ctx.fillStyle = C.muted;
+    ctx.font = "14px " + SERIF;
+    ctx.fillText(" / " + total, P + dw, y);
+    ctx.fillStyle = C.accent;
+    ctx.font = "13px " + SERIF;
+    ctx.textAlign = "right";
+    ctx.fillText(Math.round(ratio * 100) + "%", W - P, y);
+    ctx.textAlign = "left";
+    y += 14;
+    hline(ctx, P, W - P, y, 3, C.soft);
+    hline(ctx, P, P + (W - P * 2) * ratio, y, 3, C.accent);
+    y += 18;
+    hline(ctx, P, W - P, y, 1, C.rule);
+
+    SECTIONS.forEach(function (sec) {
+      y += 30;
+      var c = 0;
+      sec.boxes.forEach(function (b) { if (b.checked) c++; });
+      ctx.fillStyle = C.ink;
+      ctx.font = "12px " + SERIF;
+      drawSpaced(ctx, sec.title, P, y, 3, "left");
+      ctx.fillStyle = C.muted;
+      ctx.font = "11px " + SERIF;
+      ctx.textAlign = "right";
+      ctx.fillText(c + " / " + sec.boxes.length, W - P, y);
+      ctx.textAlign = "left";
+      y += 7;
+      hline(ctx, P, W - P, y, 1, C.ink);
+      var top = y + 1;
+
+      sec.boxes.forEach(function (b, i) {
+        var col = i % 2, row = Math.floor(i / 2);
+        var x = P + col * (colW + GAP);
+        var ry = top + row * ROW;
+        var mid = ry + ROW / 2;
+        var on = b.checked;
+
+        ctx.strokeStyle = on ? C.accent : C.ink;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, mid - 6.5, 12, 12);
+        if (on) { ctx.fillStyle = C.accent; ctx.fillRect(x + 3, mid - 4, 7, 7); }
+
+        var t = b.getAttribute("data-key");
+        var tfs = 12.5;
+        ctx.font = tfs + "px " + SANS;
+        while (ctx.measureText(t).width > colW - 22 && tfs > 9) { tfs -= 0.5; ctx.font = tfs + "px " + SANS; }
+        ctx.fillStyle = on ? C.muted : C.ink;
+        ctx.textBaseline = "middle";
+        ctx.fillText(t, x + 21, mid + 0.5);
+        ctx.textBaseline = "alphabetic";
+        if (on) hline(ctx, x + 21, x + 21 + ctx.measureText(t).width, mid, 1, C.accent);
+
+        hline(ctx, x, x + colW, ry + ROW - 1, 1, C.rule);
+      });
+      y = top + Math.ceil(sec.boxes.length / 2) * ROW;
+    });
+
+    y += 26;
+    hline(ctx, P, W - P, y, 2, C.ink);
+    y += 22;
+    ctx.fillStyle = C.muted;
+    ctx.font = "9.5px " + SERIF;
+    drawSpaced(ctx, "PERSONAL WATCH RECORD", P, y, 2.4, "left");
+    drawSpaced(ctx, "2016 — 2026 · END", W - P, y, 2.4, "right");
+
+    // trim to actual content height
+    var finalH = Math.ceil(y + 30);
+    if (finalH < H) {
+      var out = document.createElement("canvas");
+      out.width = W * S; out.height = finalH * S;
+      out.getContext("2d").drawImage(cv, 0, 0);
+      return out;
+    }
+    return cv;
+  }
+
+  function fileName() {
+    var d = new Date();
+    return "drama-watchlist-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".png";
+  }
+
+  function showOverlay(url) {
+    var o = document.createElement("div");
+    o.className = "shot";
+    var p = document.createElement("p");
+    p.textContent = "이미지를 길게 눌러 저장하세요.";
+    var img = document.createElement("img");
+    img.src = url;
+    img.alt = "Drama watchlist";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "reset";
+    close.textContent = "CLOSE";
+    close.addEventListener("click", function () { document.body.removeChild(o); });
+    o.appendChild(p); o.appendChild(img); o.appendChild(close);
+    document.body.appendChild(o);
+  }
+
+  function download(blob) {
+    var url = URL.createObjectURL(blob);
+    if (!("download" in document.createElement("a"))) { showOverlay(url); return; }
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  var saveBtn = document.getElementById("save");
+  saveBtn.addEventListener("click", function () {
+    saveBtn.disabled = true;
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () {
+      var cv = renderImage();
+      cv.toBlob(function (blob) {
+        saveBtn.disabled = false;
+        if (!blob) { showOverlay(cv.toDataURL("image/png")); return; }
+        var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+        var file = null;
+        try { file = new File([blob], fileName(), { type: "image/png" }); } catch (e) {}
+        if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file] }).catch(function (err) {
+            if (!err || err.name !== "AbortError") download(blob);
+          });
+        } else {
+          download(blob);
+        }
+      }, "image/png");
+    });
+  });
+
+  // Keep state in sync when the page is restored from bfcache (iOS Safari)
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) {
+      load();
+      boxes.forEach(function (b) { b.checked = !!state[b.getAttribute("data-key")]; });
+      update();
+    }
+  });
+
+  load();
+  boxes.forEach(function (b) { b.checked = !!state[b.getAttribute("data-key")]; });
+  update();
+})();
+</script>
+</body>
+</html>
