@@ -181,6 +181,7 @@
     .visit-date{display:grid;place-items:center;align-content:center;min-height:74px;padding:8px;border-radius:8px;background:#f1e8f5;color:#5f2d87;text-align:center;line-height:1.05}
     .visit-date b{display:block;white-space:nowrap;overflow-wrap:normal;font-size:20px!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.visit-date span{margin-top:6px;color:#5f2d87!important;font-size:12px;font-weight:800}
     .visit-plan{min-width:0}.visit-plan>span{display:block;margin-bottom:3px;color:#6f6675!important;font-size:12px;font-weight:750}.visit-plan strong{display:block;font-size:17px;line-height:1.35}.visit-plan p{margin:4px 0 0;color:#5f2d87;font-size:14px;font-weight:750}
+    .visit-cluster{margin-top:18px;border-radius:14px;background:#f3edf6;overflow:hidden}.visit-cluster .visit-fixed{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important}.visit-cluster .chef-spotlight{margin:0!important;border:0!important;border-top:1px solid #d9cce2!important;border-radius:0!important;background:transparent!important}
     .notice{grid-template-columns:56px minmax(0,1fr)!important;gap:8px!important;align-items:center!important;padding:12px!important;background:#fff2a8!important;border:0!important}
     .notice .time-badge{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;min-height:56px!important;border-radius:0!important;background:transparent!important;color:#2f2500!important}
     .time-badge svg{display:block;width:56px;height:56px}.time-badge .clock-face{fill:#c99100}.time-badge .clock-mark{fill:none;stroke:#ffe26a;stroke-width:2.5;stroke-linecap:round}.time-badge text{fill:#2f2500;font:850 16px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em}
@@ -202,9 +203,10 @@
     .source-grid .card a{font-size:14px}.source-grid .card p{font-size:13px;margin:3px 0}
     .booths{border-left:0!important;border-top:1px solid #cfcfcf!important;background:transparent!important;padding:12px 0!important}
     .decision{border-left:0!important}
-    .brand-flow{display:flex;gap:8px;width:100%;max-width:100%;margin-top:14px;padding:2px 16px 8px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:thin;scrollbar-color:#c5b4cf transparent}
+    .brand-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;width:100%;max-width:100%;margin-top:14px;padding:2px 0 8px;overflow:visible}
+    .brand-flow:has(>.brand-tile:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.brand-flow:has(>.brand-tile:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}.brand-flow:has(>.brand-tile:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
     .brand-flow::after{content:"";flex:0 0 8px}
-    .brand-tile{position:relative;flex:0 0 124px;min-height:118px;display:grid;grid-template-rows:48px auto auto;place-items:center;align-content:center;gap:5px;padding:12px 9px 10px;border:1px solid #d8d1dc;border-radius:9px;background:#fff;text-align:center;scroll-snap-align:start}
+    .brand-tile{position:relative;min-width:0;min-height:118px;display:grid;grid-template-rows:48px auto auto;place-items:center;align-content:center;gap:5px;padding:12px 9px 10px;border:1px solid #d8d1dc;border-radius:9px;background:#fff;text-align:center}
     .brand-tile img{display:block;width:100%;height:44px;object-fit:contain}.brand-tile b{display:block;max-width:100%;font-size:12px;line-height:1.25}.brand-tile small{display:block;max-width:100%;color:#5f5963;font-size:10px;line-height:1.35;word-break:keep-all}.brand-tile .flow-index{position:absolute;top:6px;left:7px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#5f2d87;color:#fff;font-size:10px;font-weight:850;font-variant-numeric:tabular-nums}
     .brand-tile::after{position:absolute;top:7px;right:7px;padding:2px 5px;border-radius:999px;font-size:9px;font-weight:800;line-height:1.2}
     .brand-tile[data-source="official"]::after{content:"공식 안내";background:#e8f3ed;color:#315d48}
@@ -215,7 +217,7 @@
     .brand-flow-note{margin:2px 0 0;color:#5d5960;font-size:12px}
     .priority-card{display:flex;flex-direction:column}.tag{width:max-content!important;max-width:100%!important;align-self:flex-start!important}.theme-action{width:100%;margin-top:14px;border-color:#5f2d87;color:#5f2d87}.theme-action:hover{background:#f5f0f8}
     footer{color:#666!important}
-    @media(max-width:760px){.hero-copy-panel{padding:32px 0 22px!important}.hero-copy{font-size:15px!important}.hero-visual{margin:0 0 20px!important}.wrap>section{padding:48px 0!important}.quick-nav a{font-size:13px!important}.visit-fixed{grid-template-columns:68px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}.visit-date{min-height:66px;padding:6px}.visit-date b{font-size:17px!important}.visit-plan strong{font-size:16px}.chef-spotlight{grid-template-columns:78px minmax(0,1fr)!important}.chef-spotlight img{width:78px!important;height:94px!important}.route-figure{grid-template-columns:84px minmax(0,1fr)!important}.route-figure img{width:84px!important;height:76px!important}.brand-flow{width:calc(100% + 72px);max-width:none;margin-left:-58px;padding:2px 14px 10px;scroll-padding-inline:14px}.brand-tile{flex-basis:116px;min-height:112px;grid-template-rows:42px auto auto;padding:11px 7px 9px}.brand-tile img,.brand-wordmark{height:40px}.brand-tile.logo-wide img{height:28px}#list-editor{grid-template-columns:1fr 1fr}#list-editor input{grid-column:1/-1}.schedule-actions{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){.hero-copy-panel{padding:32px 0 22px!important}.hero-copy{font-size:15px!important}.hero-visual{margin:0 0 20px!important}.wrap>section{padding:48px 0!important}.quick-nav a{font-size:13px!important}.visit-fixed{grid-template-columns:68px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}.visit-date{min-height:66px;padding:6px}.visit-date b{font-size:17px!important}.visit-plan strong{font-size:16px}.chef-spotlight{grid-template-columns:78px minmax(0,1fr)!important}.chef-spotlight img{width:78px!important;height:94px!important}.route-figure{grid-template-columns:84px minmax(0,1fr)!important}.route-figure img{width:84px!important;height:76px!important}.brand-flow,.brand-flow:has(>.brand-tile:nth-child(4):last-child),.brand-flow:has(>.brand-tile:nth-child(5):last-child),.brand-flow:has(>.brand-tile:nth-child(6):last-child){display:flex;grid-template-columns:none;width:100%;max-width:100%;margin-left:0;padding:2px 14px 10px 0;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:thin;scrollbar-color:#c5b4cf transparent}.brand-tile{flex:0 0 116px;min-height:112px;grid-template-rows:42px auto auto;padding:11px 7px 9px;scroll-snap-align:start;scroll-snap-stop:always}.brand-tile img,.brand-wordmark{height:40px}.brand-tile.logo-wide img{height:28px}#list-editor{grid-template-columns:1fr 1fr}#list-editor input{grid-column:1/-1}.schedule-actions{grid-template-columns:1fr 1fr}}
     /* Final Kurly scale and image viewer */
     :root{--kurly-950:#2d133d;--kurly-800:#4a1f67;--kurly-700:#5f2d87;--kurly-500:#8e62aa;--kurly-200:#d9c8e5;--kurly-100:#eee6f3;--kurly-50:#f8f4fa}
     .hero{background:var(--kurly-700)!important}.hero-facts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.34);border-bottom:1px solid rgba(255,255,255,.34)}
@@ -234,6 +236,7 @@
     @media(max-width:760px){.global-header{height:58px}.global-brand strong{font-size:31px}.global-brand span{display:none}.hero-facts{grid-template-columns:repeat(2,1fr)!important}.hero-facts span:nth-child(2){border-right:0!important}.hero-facts span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)!important}.official-brief,.transport-grid{grid-template-columns:1fr}.official-card--primary{grid-column:auto}.official-card{min-height:154px}.event-gallery{grid-template-columns:1fr!important}.event-story,.event-story.featured,.event-story.featured+.event-story,.event-story.wide{grid-column:auto!important}.event-story>a{aspect-ratio:16/10}.image-viewer img{max-width:96vw;max-height:82vh}}
   </style>
   <link rel="stylesheet" href="../assets/site-shell.css">
+  <script src="../assets/site-shell.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -269,11 +272,12 @@
         <article class="transport-card"><div class="transport-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="17" rx="3"/><path d="M8 7h8v5H8zM8 16h.01M16 16h.01M8 20l-2 2M16 20l2 2"/></svg><h3>지하철로 갈 때</h3></div><ol><li><b>9호선</b> 1·2번 출구 연결통로에서 좌측 마곡광장 방향</li><li><b>공항철도</b> 6번 출구 방향 연결통로에서 우측 마곡광장 방향</li><li>우측 연결통로 → 에스컬레이터로 지상 이동 → 우측 <b>GATE 1</b></li></ol></article>
         <article class="transport-card"><div class="transport-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 16 1.5-6h11L19 16M3 16h18v4h-3l-1-2H7l-1 2H3zM8 13h8"/></svg><h3>자차로 갈 때</h3></div><ol><li>코엑스마곡 주차장 <b>B3~B6</b> 이용</li><li>코엑스마곡 컨벤션센터 방향 엘리베이터 2대로 1층 이동</li></ol><p class="transport-note">별도 주차 지원은 없습니다. 공식 안내도 대중교통 이용을 권장합니다.</p></article>
       </div>
-      <div class="visit-fixed" aria-label="12월 19일 토요일 오전 방문 일정">
+      <div class="visit-cluster"><div class="visit-fixed" aria-label="12월 19일 토요일 오전 방문 일정">
         <div class="visit-date" aria-hidden="true"><b>12.19</b><span>토요일</span></div>
         <div class="visit-plan"><span>오전 회차</span><strong>09:30 도착 · 10:00 입장</strong><p>10:30 정지선 셰프 쿠킹쇼</p></div>
       </div>
       <div class="chef-spotlight"><img src="assets/jung-jisun.png" width="700" height="1150" alt="검은 셰프복을 입은 정지선 셰프"><div><b>토요일 10:30</b><h3>정지선 셰프 · 셰프의 선물관</h3><p>쿠킹쇼를 볼 경우 10:10까지 중앙 무대 쪽으로 이동하세요.</p></div></div>
+      </div>
       <div class="prep-grid">
         <article class="card"><span class="tag">휴대폰</span><h3>앱과 인증 준비</h3><ul><li>컬리 앱 로그인·상품 좋아요 가능 상태</li><li>인스타 팔로우·스토리, 카카오 채널 추가 준비</li><li>보조배터리 완충</li></ul></article>
         <article class="card"><span class="tag">복장과 가방</span><h3>얇게, 두 손은 비우기</h3><ul><li>실내가 더워 얇은 옷과 편한 신발</li><li>백팩 또는 튼튼한 여분 장바구니</li><li>캐리어는 반입 불가, 외투는 1층 보관함 고려</li></ul></article>
@@ -382,7 +386,7 @@
     </section>
   </main>
 
-  <footer><div class="wrap">© 2026 lalala · 2026.12.18 조사·제작</div></footer>
+  <footer class="site-footer"><div class="site-footer-inner"><span>© 2026 lalala</span><span>컬리푸드페스타 2026 · 2026.12.18 조사·제작</span></div></footer>
   <a class="site-to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
   <div class="image-viewer" id="image-viewer" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
     <button class="viewer-close" type="button" aria-label="이미지 닫기"></button>
