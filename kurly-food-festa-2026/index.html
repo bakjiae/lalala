@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5f328b">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="09:30 도착 기준 컬리푸드페스타 2026 부스 공략 동선과 현장 체크리스트">
   <title>컬리푸드페스타 2026 — 09:30 오픈런 가이드</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <style>
     :root {
       --purple:#5f328b; --purple-2:#7a4ca2; --purple-soft:#f1eafa;
@@ -19,7 +21,7 @@
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-size:16px;line-height:1.62;overflow-wrap:anywhere}
     a{color:var(--purple);text-underline-offset:3px}
-    button,select{font:inherit}
+    button{font:inherit}
     button{touch-action:manipulation}
     :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:100}
@@ -47,10 +49,8 @@
     .notice{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--green-soft);border:1px solid #bad9ca;border-radius:18px;padding:18px;margin-top:20px}
     .notice strong{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-variant-numeric:tabular-nums}
     .notice p{margin:0;color:#234d3d}
-    .date-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px}
-    .date-picker label{font-weight:800}
-    select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 38px 0 12px;color:var(--ink)}
-    #chef-result{font-weight:750;color:var(--purple)}
+    .visit-fixed{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+    .visit-fixed b{font-size:18px}.visit-fixed span{font-weight:800;color:var(--purple)}
     .prep-grid,.tip-grid,.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
     .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 0 rgba(52,35,60,.03)}
     .card p:last-child,.card ul:last-child{margin-bottom:0}
@@ -66,13 +66,19 @@
     .time{flex:none;color:var(--purple);font-weight:850;font-size:14px;font-variant-numeric:tabular-nums}
     .booths{font-weight:800;color:var(--ink)}
     .decision{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff5ec;color:#7b3c1d;font-size:14px}
+    .booth-logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:14px;background:#fff}
+    .booth-logo{min-height:88px;display:grid;place-items:center;padding:10px;border-right:1px solid var(--line);text-align:center;font-weight:900;line-height:1.05}
+    .booth-logo:last-child{border-right:0}.booth-logo img{display:block;max-width:100%;max-height:58px;object-fit:contain}.booth-logo small{display:block;font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.04em}
     .checklist{display:grid;gap:10px;margin-top:18px}
-    .check{position:relative;display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;min-height:58px}
+    .list-editor{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:14px}.list-editor input{min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 13px;font:inherit}.list-editor button,.share-button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px;font-weight:750;cursor:pointer}.list-editor .add{background:var(--purple);color:#fff;border-color:var(--purple)}.share-status{min-height:24px;color:var(--green);font-size:13px;margin-top:8px}
+    .check{position:relative;display:grid;grid-template-columns:24px 1fr auto auto 36px;gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:58px;transition:opacity .15s,border-color .15s,background .15s}.check:not(.is-active){opacity:.62}.check.is-active{border-color:#a98ac2;background:#fbf8fd;box-shadow:inset 4px 0 var(--purple)}
     .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--purple)}
     .check span{min-width:0}
     .check b{display:block}
     .check small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
     .check em{font-style:normal;font-size:12px;font-weight:850;color:var(--purple);background:var(--purple-soft);padding:4px 8px;border-radius:999px;white-space:nowrap}
+    .route-toggle{min-height:32px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);padding:0 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.route-toggle[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+    .remove-item{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:21px;line-height:1;cursor:pointer;margin-top:-6px}.remove-item:hover{background:#f2edf4;color:var(--ink)}
     .check:has(input:checked){background:#f0f7f3;border-color:#acd0bd}
     .check:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
     .progress-box{display:flex;align-items:center;gap:12px;margin:16px 0 0}
@@ -95,9 +101,10 @@
     details{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:10px;overflow:hidden}
     summary{cursor:pointer;min-height:52px;display:flex;align-items:center;padding:12px 16px;font-weight:800}
     details>div{padding:0 16px 16px;color:var(--muted)}
-    .photo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-top:18px}
+    .photo-grid{display:grid;grid-template-columns:.7fr 1.25fr .75fr;gap:12px;margin-top:18px}
     .photo-grid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
     .photo-grid img{display:block;width:100%;height:auto}
+    .photo-grid .portrait img{aspect-ratio:3/4;object-fit:cover;object-position:center top}
     figcaption{padding:10px 13px;color:var(--muted);font-size:12px}
     .source-grid a{font-weight:800}
     .source-grid p{font-size:14px;color:var(--muted)}
@@ -106,21 +113,88 @@
     @media(max-width:760px){
       .wrap{width:min(100% - 24px,1080px)} .hero{padding-top:14px;border-radius:0 0 26px 26px}
       .eyebrow{margin-top:20px} .hero-copy{font-size:16px}.prep-grid,.tip-grid,.source-grid,.priority-grid,.photo-grid{grid-template-columns:1fr}
-      section{margin-top:40px}.card{padding:17px}.stop{grid-template-columns:42px 1fr;gap:10px}.stop-no{width:42px;height:42px}.route:before{left:20px}.stop-head{display:block}.time{display:block;margin-bottom:3px}.check{grid-template-columns:22px 1fr}.check em{grid-column:2;justify-self:start}.date-picker{align-items:flex-start;flex-direction:column}
+      section{margin-top:40px}.card{padding:17px}.stop{grid-template-columns:42px 1fr;gap:10px}.stop-no{width:42px;height:42px}.route:before{left:20px}.stop-head{display:block}.time{display:block;margin-bottom:3px}.list-editor{grid-template-columns:1fr 1fr}.list-editor input{grid-column:1/-1}.check{grid-template-columns:22px 1fr 36px}.check em,.route-toggle{grid-column:2;justify-self:start}.remove-item{grid-column:3;grid-row:1}.visit-fixed{align-items:flex-start;flex-direction:column}.booth-logos{grid-template-columns:repeat(2,1fr)}.booth-logo{border-bottom:1px solid var(--line)}.booth-logo:nth-child(2n){border-right:0}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
     @media print{.quick-nav,.reset,.back{display:none}.hero{border-radius:0}section{break-inside:avoid}.card,.stop-body,.check{box-shadow:none}}
+
+    /* Wanted reference adaptation: poster grid, high contrast, one blue field */
+    :root{--purple:#3157d5;--purple-2:#3157d5;--purple-soft:#dce8fb;--ink:#090909;--muted:#515866;--line:#090909;--paper:#fff;--bg:#f0eee7;--green:#164c39;--green-soft:#dcefe5;--orange:#ff5c38;--yellow:#ffe75c;--blue:#66a9f2;--shadow:none;--radius:0}
+    body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);letter-spacing:-.025em}.wrap{width:min(100% - 40px,1240px)}
+    .hero{padding:56px 0 42px;border-radius:0;background:var(--blue);color:var(--ink);border-bottom:2px solid}.hero:after{display:none}.hero .wrap{padding:0;display:grid;grid-template-columns:1.08fr .92fr;border:2px solid;align-items:stretch}.hero-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 18px;border-bottom:2px solid}.back{color:var(--ink);text-decoration:none}.hero-index{font:700 12px ui-monospace,SFMono-Regular,monospace}.hero-word{grid-column:1/-1;padding:5px 18px 12px;border-bottom:2px solid;font-size:clamp(72px,12.8vw,178px);font-weight:830;line-height:.8;letter-spacing:-.08em;white-space:nowrap}.hero-copy-panel{min-height:430px;padding:30px 22px;display:flex;flex-direction:column}.eyebrow{color:var(--ink);font:700 12px ui-monospace,SFMono-Regular,monospace;margin:0 0 22px;letter-spacing:.08em}h1{font-size:clamp(43px,5.7vw,78px);line-height:1.03;letter-spacing:-.065em;margin:0;font-weight:720}.hero-copy{color:var(--ink);font-size:18px;line-height:1.5;max-width:560px;margin:24px 0}.hero-facts{gap:6px;margin-top:auto}.hero-facts span{min-height:30px;padding:3px 9px;border:0;border-radius:3px;background:var(--ink);color:#fff;font:700 12px ui-monospace,SFMono-Regular,monospace}.hero-visual{position:relative;width:auto;height:auto;margin:0;border:0;border-left:2px solid;display:flex;flex-direction:column;background:#d8e7f7}.hero-visual img{width:100%;height:100%;min-height:390px;padding:18px;object-fit:contain;display:block}.hero-visual figcaption{background:var(--ink);color:white;padding:12px 16px;font:700 12px ui-monospace,SFMono-Regular,monospace;display:flex;justify-content:space-between}.hero-visual strong{color:var(--yellow)}
+    .quick-nav{background:var(--ink);border:0}.quick-nav .wrap{padding:0;gap:0}.quick-nav a{min-height:56px;border:0;border-right:1px solid #555;border-radius:0;background:transparent;color:#fff;padding:0 22px}.quick-nav a:first-child{border-left:1px solid #555}.quick-nav a:hover{background:var(--purple)}
+    main{padding-top:0}.wrap>section{margin-top:0;padding:84px 0;border-bottom:2px solid}.wrap>section:nth-of-type(even){background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}.section-kicker{font:700 12px ui-monospace,SFMono-Regular,monospace;color:var(--purple);letter-spacing:.08em}h2{font-size:clamp(40px,5.6vw,78px);line-height:.98;letter-spacing:-.07em;max-width:950px;margin-bottom:24px}.sub{font-size:17px;line-height:1.65;max-width:740px}
+    .notice{border:2px solid;border-radius:0;background:var(--yellow);grid-template-columns:70px 1fr;padding:0;margin-top:34px}.notice strong{width:70px;height:100%;min-height:86px;border-radius:0;background:var(--ink);font-size:28px}.notice p{padding:20px;color:var(--ink)}.visit-fixed{border:2px solid;border-top:0;border-radius:0;margin-top:0;background:#fff;padding:20px 22px}.visit-fixed b{font-size:24px}.visit-fixed span{font-size:20px}
+    .prep-grid,.priority-grid,.tip-grid,.source-grid{gap:0;border:2px solid}.prep-grid{grid-template-columns:repeat(4,1fr);margin-top:34px}.card{border:0;border-right:1px solid;border-radius:0;padding:24px;background:#fff;box-shadow:none}.card:last-child{border-right:0}.tag{border-radius:2px;background:var(--ink);color:#fff;font:700 11px ui-monospace,SFMono-Regular,monospace}.prep-grid .card:nth-child(2){background:#f0cbd5}.prep-grid .card:nth-child(3){background:#c8e0e6}.prep-grid .card:nth-child(4){background:#e7dff0}
+    .route{margin-top:34px;border-top:2px solid}.route:before{display:none}.stop{display:grid;grid-template-columns:96px 1fr;margin:0;gap:0;border-bottom:1px solid}.stop-no{width:100%;height:100%;min-height:150px;border-radius:0;background:transparent;color:var(--purple);font-size:42px;box-shadow:none;border-right:1px solid;align-content:start;padding-top:26px}.stop-body{border:0;border-radius:0;padding:24px 26px;background:transparent}.stop-head h3{font-size:30px}.time{font:700 14px ui-monospace,SFMono-Regular,monospace}.decision{border-radius:0;background:var(--yellow)}.booth-logos{border:2px solid;border-radius:0;overflow-x:auto;display:flex}.booth-logo{position:relative;flex:1 0 150px;border-right:1px solid;min-height:112px}.booth-logo:not(:last-child):after{content:"→";position:absolute;right:-16px;top:50%;z-index:2;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:white}
+    .progress-box{border:2px solid;background:#fff;padding:12px}.progress{height:16px;border-radius:0}.progress i{border-radius:0}.reset{border-radius:0}.list-editor{grid-template-columns:1fr 120px 120px;gap:0;border:2px solid;border-bottom:0}.list-editor input,.list-editor button,.list-editor .add{border:0;border-right:1px solid;border-radius:0}.checklist{gap:0;margin-top:0;border:2px solid}.check{border:0;border-bottom:1px solid;border-radius:0;background:#fff;padding:16px}.check.is-active{background:#e7effc;box-shadow:inset 8px 0 var(--purple)}.check:not(.is-active){opacity:.48}.route-toggle,.check em,.remove-item{border-radius:0}
+    .map-shell,.photo-grid{border:2px solid;border-radius:0;box-shadow:none}.caption{border-color:var(--line);font-family:ui-monospace,SFMono-Regular,monospace}.priority-grid .card{border-top:0!important}.priority-grid .card:nth-child(1){background:#e5dded}.priority-grid .card:nth-child(2){background:var(--yellow)}.priority-grid .card:nth-child(3){background:#c1dfe5}.mini-list li{border-color:rgba(0,0,0,.25)}details{border:2px solid;border-radius:0;background:transparent}details+details{margin-top:-2px}.tip-grid .card{min-height:240px;border-bottom:1px solid}.tip-grid .card:nth-child(2n){background:#e6effb}.photo-grid{gap:0}.photo-grid figure{border:0;border-right:1px solid;border-radius:0}.photo-grid figcaption{border-top:1px solid;background:#fff;min-height:64px}.source-grid .card{border-bottom:1px solid}footer{background:var(--ink);color:white;border:0}
+    @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-word{font-size:clamp(64px,16vw,126px)}.hero-copy-panel{min-height:380px}.hero-visual{border-left:0;border-top:2px solid;min-height:520px}.prep-grid{grid-template-columns:1fr 1fr}.priority-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.wrap{width:min(100% - 24px,1240px)}.hero{padding:18px 0}.hero-top{min-height:54px;padding:0 14px}.hero-word{white-space:normal;font-size:clamp(58px,20vw,90px);padding:12px}.hero-copy-panel{padding:24px 14px;min-height:390px}h1{font-size:clamp(42px,13vw,64px)}.hero-copy{font-size:16px}.hero-visual{min-height:390px}.hero-visual img{min-height:350px;padding:10px}.quick-nav a{min-height:50px;padding:0 16px}.wrap>section{padding:60px 0}.prep-grid{grid-template-columns:1fr}.stop{grid-template-columns:58px 1fr}.stop-no{font-size:27px;min-height:130px;padding-top:20px}.stop-body{padding:18px 14px}.stop-head h3{font-size:23px}.list-editor{grid-template-columns:1fr 1fr}.list-editor input{grid-column:1/-1}.photo-grid,.source-grid,.tip-grid{grid-template-columns:1fr}.photo-grid figure{border-right:0;border-bottom:1px solid}}
+    /* Clean white layout */
+    :root{--purple:#5f2d87;--purple-soft:#f3eef7;--ink:#171717;--muted:#666;--line:#dedede;--paper:#fff;--bg:#fff;--shadow:none;--radius:12px}
+    body{background:#fff;color:var(--ink);letter-spacing:-.018em;overflow-x:hidden}.wrap{width:min(100% - 48px,1120px)}
+    .section-kicker,.eyebrow,.hero-index,.hero-word{display:none}
+    .hero{padding:0;background:#fff;color:var(--ink);border:0;border-bottom:1px solid var(--line)}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;border:0;align-items:stretch}.hero-top{grid-column:1/-1;min-height:64px;padding:0;border:0;border-bottom:1px solid var(--line)}.back{color:var(--ink);font-size:14px}.hero-copy-panel{min-height:0;padding:72px 56px 72px 0}h1{font-size:clamp(48px,5.3vw,72px);line-height:1.04;letter-spacing:-.06em;font-weight:760}.hero-copy{max-width:570px;margin:24px 0;color:#555;font-size:17px;line-height:1.7}.hero-facts{margin-top:28px;gap:8px}.hero-facts span{min-height:34px;padding:5px 11px;border:1px solid #d8d8d8;border-radius:6px;background:#fff;color:#333;font:700 13px inherit}
+    .hero-visual{margin:32px 0 32px 32px;border:1px solid var(--line);background:#f7f7f7;display:flex;flex-direction:column}.hero-visual img{width:100%;height:100%;min-height:0;padding:24px;object-fit:contain}.hero-visual figcaption{display:flex;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line);background:#fff;color:#666;font:600 12px inherit}.hero-visual strong{color:#222}
+    .quick-nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.quick-nav .wrap{gap:24px;padding:0}.quick-nav a,.quick-nav a:first-child{min-height:54px;padding:0;border:0;border-radius:0;background:transparent;color:#555;font-size:14px}.quick-nav a:hover{background:transparent;color:var(--purple)}
+    main{padding:0 0 72px}.wrap>section,.wrap>section:nth-of-type(even){margin:0;padding:88px 0;border-bottom:1px solid var(--line);background:#fff;box-shadow:none;clip-path:none}h2{max-width:850px;margin:0 0 18px;font-size:clamp(34px,4.2vw,56px);line-height:1.12;letter-spacing:-.055em}.sub{font-size:16px;line-height:1.75;color:#666}
+    .notice{grid-template-columns:58px 1fr;margin-top:30px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fafafa}.notice strong{width:58px;min-height:76px;height:100%;border-radius:9px 0 0 9px;background:#222;font-size:20px}.notice p{padding:16px 18px;color:#333}.visit-fixed{margin-top:12px;padding:17px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}.visit-fixed b{font-size:18px}.visit-fixed span{font-size:16px;color:var(--purple)}
+    .chef-spotlight{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px}.chef-spotlight img{display:block;width:92px;height:108px;border-radius:7px;object-fit:cover;object-position:center 10%}.chef-spotlight h3{margin:2px 0 4px;font-size:20px}.chef-spotlight p{margin:0;color:var(--muted);font-size:14px}.chef-spotlight b{color:var(--purple);font-size:13px}
+    .prep-grid,.priority-grid,.tip-grid,.source-grid{gap:12px;border:0}.prep-grid{grid-template-columns:repeat(2,1fr);margin-top:24px}.card,.prep-grid .card:nth-child(n),.priority-grid .card:nth-child(n),.tip-grid .card:nth-child(n){min-height:0;padding:22px;border:1px solid var(--line)!important;border-radius:12px;background:#fff;box-shadow:none}.tag{margin-bottom:11px;padding:3px 8px;border-radius:4px;background:#f2f2f2;color:#444;font:750 12px inherit}
+    .route{margin-top:32px;border-top:1px solid var(--line)}.stop{grid-template-columns:72px minmax(0,1fr);border-bottom:1px solid var(--line)}.stop-no{width:72px;min-height:0;padding:27px 0 0;border:0;border-right:1px solid var(--line);background:#fff;color:var(--purple);font-size:20px;align-content:start}.stop-body{min-width:0;padding:26px 28px;background:#fff}.stop-head h3{font-size:24px}.time{font:750 13px inherit;color:var(--purple)}.booths{margin-top:10px;padding:13px 15px;border-top:1px solid #cfcfcf;background:transparent;line-height:1.8}.decision{margin-top:12px;padding:12px 14px;border:0;border-radius:6px;background:#f4f1f6;color:#4a3658}
+    .booth-logos{display:flex;width:100%;max-width:100%;margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow-x:auto;overscroll-behavior-inline:contain}.booth-logo{flex:1 0 145px;min-height:90px;border-right:1px solid var(--line);background:#fff}.booth-logo:not(:last-child):after{right:-13px;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#555;font-size:13px}
+    .route-figure{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fafafa}.route-figure img{display:block;width:150px;height:110px;object-fit:contain}.route-figure figcaption{padding:0;color:var(--muted);font-size:13px}.route-figure b{display:block;margin-bottom:3px;color:var(--ink);font-size:15px}
+    .progress-box{margin-top:22px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff}.progress{height:10px;border-radius:99px}.progress i{border-radius:99px}.reset,.list-editor input,.list-editor button,.list-editor .add{border-radius:7px}.list-editor{gap:8px;margin-top:12px;border:0}.list-editor input,.list-editor button,.list-editor .add{border:1px solid var(--line)}.checklist{gap:8px;margin-top:12px;border:0}.check{border:1px solid var(--line);border-radius:9px}.check.is-active{background:#faf8fb;box-shadow:inset 3px 0 var(--purple)}.check:not(.is-active){opacity:.6}.route-toggle,.check em,.remove-item{border-radius:6px}
+    .map-shell,.photo-grid{border:1px solid var(--line);border-radius:10px;box-shadow:none}.priority-grid{grid-template-columns:repeat(3,1fr);margin-top:24px}details{border:1px solid var(--line);border-radius:8px;background:#fff}details+details{margin-top:10px}.tip-grid{grid-template-columns:repeat(2,1fr);margin-top:24px}
+    .schedule-card{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:center;margin:24px 0;padding:16px;border:1px solid var(--line);border-radius:10px}.schedule-card img{display:block;width:100%;height:190px;object-fit:contain;background:#fafafa}.schedule-card h3{font-size:22px}.schedule-card p{margin:0;color:var(--muted)}
+    .photo-grid{grid-template-columns:220px 1.25fr .8fr;gap:0;margin-top:30px;overflow:hidden;background:#fff}.photo-grid figure{border:0;border-right:1px solid var(--line);border-radius:0;background:#fff}.photo-grid figure:last-child{border-right:0}.photo-grid .portrait img{height:290px;aspect-ratio:auto;object-fit:cover;object-position:center 10%}.photo-grid figure:not(.portrait) img{width:100%;height:290px;object-fit:contain;background:#fafafa}.photo-grid figcaption{min-height:56px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}.source-grid{grid-template-columns:repeat(2,1fr);margin-top:24px}footer{padding:28px 0 42px;border-top:0;background:#fff;color:#777}
+    @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-copy-panel{padding:56px 0 36px}.hero-visual{margin:0 0 40px;border:1px solid var(--line);min-height:0}.hero-visual img{min-height:0}.priority-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:180px 1fr}.photo-grid figure:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.photo-grid .portrait img,.photo-grid figure:not(.portrait) img{height:260px}}
+    @media(max-width:760px){.wrap{width:min(100% - 28px,1120px)}.hero{padding:0}.hero .wrap{grid-template-columns:1fr}.hero-top{padding:0;min-height:54px}.hero-copy-panel{min-height:0;padding:42px 0 28px}h1{font-size:clamp(39px,11vw,50px);line-height:1.08}.hero-copy{font-size:16px;margin:18px 0}.hero-facts{margin-top:20px}.hero-visual{min-height:0;margin:0 0 28px}.hero-visual img{min-height:0;padding:12px}.quick-nav .wrap{gap:20px}.quick-nav a{padding:0;min-height:50px}.wrap>section{padding:56px 0}h2{font-size:clamp(31px,8vw,42px)}.prep-grid,.tip-grid,.source-grid,.priority-grid{grid-template-columns:1fr}.stop{grid-template-columns:44px minmax(0,1fr)}.stop-no{width:44px;min-height:0;padding-top:20px;font-size:15px}.stop-body{min-width:0;padding:19px 14px}.stop-head h3{font-size:20px}.booths{padding:11px 12px;font-size:14px}.booth-logo{flex:0 0 122px;min-height:78px}.booth-logo img{max-height:45px}.route-figure{grid-template-columns:92px minmax(0,1fr);gap:12px}.route-figure img{width:92px;height:82px}.schedule-card{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:12px}.schedule-card img{height:96px}.schedule-card h3{font-size:18px;margin-bottom:5px}.schedule-card p{font-size:13px}.list-editor{grid-template-columns:1fr 1fr}.list-editor input{grid-column:1/-1}.check{grid-template-columns:22px minmax(0,1fr) 36px}.check em,.route-toggle{grid-column:2;justify-self:start}.photo-grid{grid-template-columns:1fr}.photo-grid figure,.photo-grid figure:last-child{grid-column:auto;border-right:0;border-bottom:1px solid var(--line)}.photo-grid .portrait img{height:260px;object-position:center 12%}.photo-grid figure:not(.portrait) img{height:auto}.map-shell{border-radius:8px}.card{padding:19px}}
+    /* Vibe Design Lab method applied: intent → hierarchy → layout → assets → polish */
+    body{overflow-x:hidden}
+    h1,h2{font-size:24px!important;line-height:1.28!important;letter-spacing:-.035em!important}
+    h3,.stop-head h3,.schedule-card h3{font-size:20px!important;line-height:1.35}
+    .stop-no{font-size:20px!important}
+    .notice strong{font-size:20px!important}
+    .visit-fixed b{font-size:18px!important}
+    .hero{background:#5f2d87!important;color:#fff!important;border:0!important}
+    .hero-top{border-bottom:1px solid rgba(255,255,255,.25)!important}
+    .hero .back{color:#fff!important}
+    .hero-copy{color:#eee5f3!important}
+    .hero-facts span{border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.12)!important;color:#fff!important}
+    .hero-visual{background:#fff!important;border:0!important;border-radius:10px!important;overflow:hidden}
+    .hero-visual figcaption{border-color:#e2e2e2!important}
+    .visit-fixed{background:#5f2d87!important;color:#fff!important;border:0!important}
+    .visit-fixed span{color:#fff!important}
+    .notice{background:#fff2a8!important;border:0!important}.notice strong{background:#171717!important}
+    .chef-spotlight{background:#eee5f3!important;border:0!important}
+    .check.is-active{background:#fff!important;border-color:#c9bfd0!important;box-shadow:none!important}
+    .check:not(.is-active){background:rgba(255,255,255,.62)!important}
+    .wrap>section#route{background:#f3edf6!important;box-shadow:0 0 0 100vmax #f3edf6!important;clip-path:inset(0 -100vmax)!important}
+    .wrap>section#route .stop-body,.wrap>section#route .stop-no{background:transparent!important}
+    .wrap>section#checklist{background:#edf4ff!important;box-shadow:0 0 0 100vmax #edf4ff!important;clip-path:inset(0 -100vmax)!important}
+    #checklist .progress-box,#checklist .check,#checklist .list-editor input,#checklist .list-editor button{background:#fff}
+    #sources h2{font-size:18px!important}
+    .source-grid .card{min-height:0!important;padding:14px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
+    .source-grid .card a{font-size:14px}.source-grid .card p{font-size:13px;margin:3px 0}
+    .booths{border-left:0!important;border-top:1px solid #cfcfcf!important;background:transparent!important;padding:12px 0!important}
+    .decision{border-left:0!important}
+    footer{color:#666!important}
+    @media(max-width:760px){.hero-copy-panel{padding:32px 0 22px!important}.hero-copy{font-size:15px!important}.hero-visual{margin:0 0 20px!important}.wrap>section{padding:48px 0!important}.quick-nav a{font-size:13px!important}.chef-spotlight{grid-template-columns:78px minmax(0,1fr)!important}.chef-spotlight img{width:78px!important;height:94px!important}.route-figure{grid-template-columns:84px minmax(0,1fr)!important}.route-figure img{width:84px!important;height:76px!important}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="hero">
     <div class="wrap">
-      <a class="back" href="../">← lalala</a>
-      <div class="eyebrow">Kurly Food Festa 2026 · Field Guide</div>
-      <h1>09:30 도착,<br>4시간을 아끼는 부스 동선</h1>
-      <p class="hero-copy">사은품 줄에 시간을 전부 쓰지 않고, 인기 부스·맛있는 시식·퇴장 선물까지 챙기는 오전 회차용 실전 가이드입니다.</p>
-      <div class="hero-facts"><span>코엑스 마곡 1F</span><span>입장 10:00</span><span>퇴장 목표 13:40</span><span>재입장 불가</span></div>
+      <div class="hero-top"><a class="back" href="../">← lalala</a></div>
+      <div class="hero-copy-panel">
+        <h1>09:30 도착,<br>4시간을 아끼는<br>부스 동선</h1>
+        <p class="hero-copy">사은품 줄에 시간을 전부 쓰지 않고, 인기 부스·맛있는 시식·퇴장 선물까지 챙기는 오전 회차용 실전 가이드입니다.</p>
+        <div class="hero-facts"><span>입장 10:00</span><span>퇴장 13:40</span><span>재입장 불가</span><span>추천 13곳</span></div>
+      </div>
+      <figure class="hero-visual"><img src="assets/booth-map.jpg" width="1666" height="1383" alt="컬리푸드페스타 2026 공식 부스 배치도"><figcaption><span>공식 부스 배치도</span><strong>입구 → 뒤쪽부터</strong></figcaption></figure>
     </div>
   </header>
 
@@ -130,15 +204,11 @@
 
   <main id="main" class="wrap">
     <section id="before">
-      <div class="section-kicker">Before you go</div>
       <h2>09:30 도착은 좋습니다.<br>그 30분에 할 일이 있어요.</h2>
       <p class="sub">첫날 오전 실제 방문자도 09:30경 도착해 1층 티켓 부스에서 리플릿과 팔찌를 받았습니다. 개장 전부터 줄이 생겼으므로 사진 촬영보다 입장 준비를 우선하세요.</p>
       <div class="notice"><strong>30</strong><p><b>입장 전 30분:</b> 티켓 바코드 열기 → 팔찌·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
-      <div class="date-picker">
-        <label for="visit-date">방문일</label>
-        <select id="visit-date"><option value="18">12월 18일 금요일</option><option value="19" selected>12월 19일 토요일</option><option value="20">12월 20일 일요일</option></select>
-        <span id="chef-result" aria-live="polite">오전 셰프: 정지선</span>
-      </div>
+      <div class="visit-fixed"><b>12월 19일 토요일 오전 방문</b><span>10:30 정지선 셰프</span></div>
+      <div class="chef-spotlight"><img src="assets/jung-jisun.png" width="700" height="1150" alt="검은 셰프복을 입은 정지선 셰프"><div><b>토요일 10:30</b><h3>정지선 셰프 · 셰프의 선물관</h3><p>쿠킹쇼를 볼 경우 10:10까지 중앙 무대 쪽으로 이동하세요.</p></div></div>
       <div class="prep-grid">
         <article class="card"><span class="tag">휴대폰</span><h3>앱과 인증 준비</h3><ul><li>컬리 앱 로그인·상품 좋아요 가능 상태</li><li>인스타 팔로우·스토리, 카카오 채널 추가 준비</li><li>보조배터리 완충</li></ul></article>
         <article class="card"><span class="tag">복장과 가방</span><h3>얇게, 두 손은 비우기</h3><ul><li>실내가 더워 얇은 옷과 편한 신발</li><li>백팩 또는 튼튼한 여분 장바구니</li><li>캐리어는 반입 불가, 외투는 1층 보관함 고려</li></ul></article>
@@ -148,51 +218,36 @@
     </section>
 
     <section id="route">
-      <div class="section-kicker">One-way route</div>
       <h2>뒤쪽 대형 부스부터 찍고,<br>출구 방향으로 돌아옵니다.</h2>
       <p class="sub">인기 이벤트는 20~30분 대기가 관찰됐습니다. 대형 부스를 전부 서기보다 <b>풀무원·햇반 중 최대 2곳</b>만 고르는 것이 핵심입니다.</p>
       <div class="route">
         <article class="stop"><div class="stop-no">0</div><div class="stop-body"><div class="stop-head"><div><span class="time">09:30–10:00</span><h3>1층 티켓 부스·입장 줄</h3></div></div><p>팔찌와 리플릿을 받고 바코드·앱·SNS 화면을 미리 준비합니다. 트리 사진은 나중으로 미룹니다.</p></div></article>
         <article class="stop"><div class="stop-no">1</div><div class="stop-body"><div class="stop-head"><div><span class="time">10:00–10:35</span><h3>입장 즉시 맨 뒤 대형 부스</h3></div></div><p class="booths">풀무원 → 햇반 <span aria-hidden="true">/</span> 줄이 짧으면 청정원·하림</p><div class="decision"><b>20분 규칙:</b> 두 곳 모두 줄이 길면 풀무원 1곳만. 풀무원은 첫날 100% 당첨 제품 이벤트, 햇반은 30주년 현장 이벤트가 확인됐습니다.</div></div></article>
         <article class="stop"><div class="stop-no">2</div><div class="stop-body"><div class="stop-head"><div><span class="time">10:35–11:20</span><h3>오른쪽 식사·본품 구역</h3></div></div><p class="booths">태우한우 → 하늘푸드 → 신의주찹쌀순대 → 사미헌 → 마이셰프 → 사옹원</p><p>게임·본품과 맛있는 시식을 함께 챙기는 구간입니다. 사옹원 11:30 이벤트를 원하면 이 구역에서 대기하세요.</p></div></article>
-        <article class="stop"><div class="stop-no">3</div><div class="stop-body"><div class="stop-head"><div><span class="time">11:20–11:50</span><h3>중앙 컬리 브랜드관</h3></div></div><p class="booths">행운의 선물관 → 식탁의 선물관 → 셰프의 선물관</p><p>행운의 선물관은 취향 선택 후 선물을 받는 방식입니다. 쿠킹쇼를 꼭 볼 경우에만 이 구간을 해당 공연 시각에 맞춥니다.</p></div></article>
+        <article class="stop"><div class="stop-no">3</div><div class="stop-body"><div class="stop-head"><div><span class="time">11:20–11:50</span><h3>중앙 컬리 브랜드관</h3></div></div><p class="booths">행운의 선물관 → 식탁의 선물관 → 셰프의 선물관</p><p>행운의 선물관은 취향 선택 후 선물을 받는 방식입니다. 쿠킹쇼를 꼭 볼 경우에만 이 구간을 해당 공연 시각에 맞춥니다.</p><figure class="route-figure"><img src="assets/kurly-brand-hall.png" width="706" height="680" loading="lazy" alt="컬리 브랜드관 구성"><figcaption><b>중앙에서 세 선물관을 묶어 보기</b>자연의 선물관은 시간이 남을 때 추가합니다.</figcaption></figure></div></article>
         <article class="stop"><div class="stop-no">4</div><div class="stop-body"><div class="stop-head"><div><span class="time">11:50–12:40</span><h3>왼쪽 선착순·디저트 구역</h3></div></div><p class="booths">청년떡집 → 밀도 → 페이장브레통 → GRN → 도펠헤르츠</p><p>청년떡집·밀도는 게임형 본품 후기가 있고, GRN·페이장브레통은 선착순 성격이라 수량이 끝났으면 미련 없이 이동합니다.</p></div></article>
-        <article class="stop"><div class="stop-no">5</div><div class="stop-body"><div class="stop-head"><div><span class="time">12:40–13:20</span><h3>입구 쪽 하단 통로를 왼쪽→오른쪽</h3></div></div><p class="booths">면사랑·기장물산 → 씨푸드프롬노르웨이 → 에머이 → 오뗄 → 롯데호텔앤리조트</p><p>맛 후기가 좋았던 시식과 간단 인증 사은품을 묶어 훑습니다. 이대로 출구·기프트 데스크 방향에 도착합니다.</p></div></article>
+        <article class="stop"><div class="stop-no">5</div><div class="stop-body"><div class="stop-head"><div><span class="time">12:40–13:20</span><h3>입구 쪽 하단 통로를 왼쪽→오른쪽</h3></div></div><p>맛 후기가 좋았던 시식과 간단 인증 사은품을 묶어 훑습니다. 이대로 출구·기프트 데스크 방향에 도착합니다.</p><div class="booth-logos" aria-label="하단 통로 추천 브랜드"><div class="booth-logo"><img src="assets/logo-noodlelovers.png" alt="면사랑"></div><div class="booth-logo">기장물산<small>GIJANG MULSAN</small></div><div class="booth-logo"><img src="assets/logo-seafood-norway.png" alt="Seafood from Norway"></div><div class="booth-logo">EMOI<small>에머이</small></div><div class="booth-logo">오뗄<small>AUTEL</small></div><div class="booth-logo"><img src="assets/logo-lotte-hotel.png" alt="롯데호텔앤리조트"></div></div></div></article>
         <article class="stop"><div class="stop-no">6</div><div class="stop-body"><div class="stop-head"><div><span class="time">13:20–13:40</span><h3>한 곳 재도전·퇴장 선물</h3></div></div><p>놓친 1순위 한 곳만 재도전하고 13:40에는 기프트 데스크로 이동합니다. 13:50경에는 오후 입장 대기와 퇴장 인파가 겹쳤다는 첫날 후기가 있습니다.</p></div></article>
       </div>
     </section>
 
     <section id="checklist">
-      <div class="section-kicker">Live checklist</div>
       <h2>현장에서 체크하세요.</h2>
-      <p class="sub">체크 상태는 이 기기의 브라우저에 저장됩니다. 긴 줄이 보이면 체크 대신 건너뛰고 다음 구역으로 이동하세요.</p>
+      <p class="sub">확인된 준비·부스·퇴장 할 일을 모두 넣었습니다. 보라색 <b>추천 동선</b>만 먼저 활성화했으며, 각 항목의 동선 버튼으로 둘이 직접 넣고 뺄 수 있습니다.</p>
       <div class="progress-box"><div class="progress" aria-hidden="true"><i id="progress-bar"></i></div><div id="progress-text" class="progress-text">0 / 12</div><button id="reset" class="reset" type="button">초기화</button></div>
-      <div class="checklist">
-        <label class="check"><input type="checkbox" data-id="ticket"><span><b>팔찌·리플릿 수령</b><small>바코드·컬리 앱·SNS까지 열기</small></span><em>09:30</em></label>
-        <label class="check"><input type="checkbox" data-id="pulmuone"><span><b>풀무원</b><small>첫날 기준 100% 당첨 제품 이벤트</small></span><em>필수 1</em></label>
-        <label class="check"><input type="checkbox" data-id="hetbahn"><span><b>햇반</b><small>30주년 포토존·현장 이벤트</small></span><em>필수 2</em></label>
-        <label class="check"><input type="checkbox" data-id="right"><span><b>오른쪽 본품 구역</b><small>태우한우·하늘푸드·신의주·사미헌</small></span><em>게임</em></label>
-        <label class="check"><input type="checkbox" data-id="tasting"><span><b>오른쪽 맛 시식</b><small>마이셰프·사옹원·삼진어묵</small></span><em>시식</em></label>
-        <label class="check"><input type="checkbox" data-id="lucky"><span><b>행운의 선물관</b><small>중앙 컬리 브랜드관</small></span><em>선물</em></label>
-        <label class="check"><input type="checkbox" data-id="tteok"><span><b>청년떡집·밀도</b><small>무게 맞추기·룰렛 본품 후기</small></span><em>게임</em></label>
-        <label class="check"><input type="checkbox" data-id="left"><span><b>GRN·도펠헤르츠</b><small>수량 종료 시 바로 패스</small></span><em>선착순</em></label>
-        <label class="check"><input type="checkbox" data-id="seafood"><span><b>씨푸드프롬노르웨이·에머이</b><small>연어·쌀국수 맛 추천</small></span><em>시식</em></label>
-        <label class="check"><input type="checkbox" data-id="hotel"><span><b>오뗄·롯데호텔</b><small>간단 인증 사은품·체험</small></span><em>출구 앞</em></label>
-        <label class="check"><input type="checkbox" data-id="photo"><span><b>트리 사진</b><small>입장 직후 혼잡을 피하고 마지막에</small></span><em>사진</em></label>
-        <label class="check"><input type="checkbox" data-id="gift"><span><b>퇴장 기프트 수령</b><small>팔찌를 자른 뒤 지급</small></span><em>13:40</em></label>
-      </div>
+      <form id="list-editor" class="list-editor"><input id="new-item" aria-label="추가할 부스 또는 할 일" placeholder="추가할 부스 또는 할 일"><button class="add" type="submit">추가</button><button id="share-list" type="button">공유 링크</button></form><div id="share-status" class="share-status" aria-live="polite"></div>
+      <div id="checklist-items" class="checklist"></div>
     </section>
 
     <section id="map">
-      <div class="section-kicker">Official map</div>
       <h2>공식 부스 배치도</h2>
       <p class="sub">입구는 아래 중앙 왼쪽, 출구와 기프트 데스크는 아래 중앙 오른쪽입니다. 이미지를 누르면 원본 크기로 열립니다.</p>
       <figure class="map-shell"><a href="assets/booth-map.jpg" target="_blank" rel="noopener"><img src="assets/booth-map.jpg" width="1666" height="1383" alt="컬리푸드페스타 2026 공식 배치도. 입구에서 중앙 통로를 따라 뒤쪽 대형 부스로 이동할 수 있고 출구 앞에 기프트 데스크가 있다."></a><figcaption class="caption">출처: 컬리 뉴스룸 · 2026 공식 배치도</figcaption></figure>
     </section>
 
     <section id="booths">
-      <div class="section-kicker">Booth picks</div>
       <h2>무엇을 얻고 싶은지에 따라 고르세요.</h2>
+      <figure class="schedule-card"><a href="assets/chef-timetable.jpg" target="_blank" rel="noopener"><img src="assets/chef-timetable.jpg" width="1080" height="840" loading="lazy" alt="2026 컬리푸드페스타 셰프 쿠킹쇼 공식 시간표"></a><figcaption><h3>토요일은 정지선 셰프 10:30</h3><p>전체 시간표는 눌러서 크게 볼 수 있습니다. 현장 사정에 따라 바뀔 수 있습니다.</p></figcaption></figure>
       <div class="priority-grid">
         <article class="card"><span class="tag">본품·사은품</span><h3>득템 우선</h3><ul class="mini-list"><li><b>풀무원</b><small>떡볶이 또는 생우동, 첫날 100% 당첨 안내</small></li><li><b>GRN</b><small>한정 수량 제품, 선착순</small></li><li><b>도펠헤르츠</b><small>샘플팩·미션 뽑기</small></li><li><b>페이장브레통</b><small>설문 후 슈레드 치즈, 선착순</small></li><li><b>오뗄·존쿡·디벨라</b><small>첫날 후기상 간단 인증 대비 만족도 높음</small></li></ul></article>
         <article class="card"><span class="tag">게임·뽑기</span><h3>재미와 본품</h3><ul class="mini-list"><li><b>신의주찹쌀순대</b><small>첫날 100% 당첨 안내, 순대 본품 후기</small></li><li><b>사미헌</b><small>쉬운 게임, 갈비탕 본품 당첨 후기</small></li><li><b>하늘푸드</b><small>힘을 쓰는 게임, 돈까스 본품 후기</small></li><li><b>청년떡집</b><small>무게 맞추기, 바나나떡 본품 후기</small></li><li><b>밀도</b><small>룰렛, 식빵 수령 후기</small></li></ul></article>
@@ -203,7 +258,6 @@
     </section>
 
     <section id="tips">
-      <div class="section-kicker">Good to know</div>
       <h2>가기 전에 알면 좋은 것</h2>
       <div class="tip-grid">
         <article class="card"><span class="tag">줄</span><h3>이벤트 줄과 시식 줄을 구분</h3><p>현장에서는 두 줄이 섞이는 사례가 있었습니다. 서기 전에 “시식만 가능한지, 이벤트 전체 줄인지” 직원에게 확인하면 시간을 아낄 수 있습니다.</p></article>
@@ -213,14 +267,9 @@
         <article class="card"><span class="tag">쿠킹쇼</span><h3>보려면 20분 전 중앙 이동</h3><p>무대 앞이 일찍 찼다는 후기가 있습니다. 단, 쿠킹쇼를 보면 부스 3~5곳을 포기해야 할 수 있으므로 최우선일 때만 시간을 고정하세요.</p></article>
         <article class="card"><span class="tag">구매</span><h3>현장 운반보다 앱 주문</h3><p>부스 QR로 특가 상품을 컬리 앱에 담을 수 있습니다. 시식 후 제품명과 QR을 저장해 두면 무거운 제품을 직접 들고 다니지 않아도 됩니다.</p></article>
       </div>
-      <div class="photo-grid">
-        <figure><img src="assets/chef-timetable.jpg" width="1080" height="840" loading="lazy" alt="2026 컬리푸드페스타 셰프 쿠킹쇼 공식 시간표"><figcaption>셰프 쿠킹쇼 공식 시간표 · 일정은 현장 사정에 따라 바뀔 수 있습니다.</figcaption></figure>
-        <figure><img src="assets/kurly-brand-hall.png" width="706" height="680" loading="lazy" alt="컬리 브랜드관의 네 가지 선물관 안내"><figcaption>컬리 브랜드관 구성 · 자연·식탁·셰프·행운의 선물관</figcaption></figure>
-      </div>
     </section>
 
     <section id="sources">
-      <div class="section-kicker">Sources</div>
       <h2>확인한 자료</h2>
       <div class="source-grid">
         <article class="card"><a href="https://newsroom.kurlycorp.com/k-kurly-food-festa-2026-guide/" target="_blank" rel="noopener">컬리 공식 행사 가이드</a><p>운영 시간, 배치도, 브랜드관, 쿠킹쇼, 준비물.</p></article>
@@ -235,30 +284,47 @@
   <footer><div class="wrap">lalala · 2026.12.18 조사·제작</div></footer>
   <script>
     (() => {
-      const key = 'kurly-festa-2026-checks';
-      const boxes = [...document.querySelectorAll('[data-id]')];
-      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      const key = 'kurly-festa-2026-list-v3';
+      const legacy = JSON.parse(localStorage.getItem('kurly-festa-2026-checks') || '{}');
+      const defaults = [
+        ['ticket','팔찌·리플릿 수령','바코드·컬리 앱·SNS까지 열기','09:30',true],['pulmuone','풀무원','첫날 기준 100% 당첨 제품 이벤트','본품',true],['hetbahn','햇반','30주년 포토존·현장 이벤트','이벤트',false],['sangha','상하목장','뒤쪽 왼편 대형 부스, 최우선일 때 풀무원과 교체','대형',false],['cheongjungwon','청정원','줄이 짧을 때만 추가','대형',false],['harim','하림','줄이 짧을 때만 추가','대형',false],
+        ['chef','정지선 셰프 쿠킹쇼','토요일 10:30, 셰프의 선물관','10:30',true],['taewoo','태우한우','오른쪽 식사·본품 구역','시식',false],['skyfood','하늘푸드','힘을 쓰는 게임, 돈까스 본품 후기','게임',false],['sinuiju','신의주찹쌀순대','첫날 100% 당첨 안내','본품',false],['samihun','사미헌','쉬운 게임, 갈비탕 본품 후기','게임',false],['mychef','마이셰프','닭갈비 밀키트 시식 추천','시식',false],['saongwon','사옹원','바삭한 전 시식, 11:30 이벤트 확인','시식',true],['samjin','삼진어묵','치즈꼬치 어묵 시식','시식',false],
+        ['lucky','행운의 선물관','중앙 컬리 브랜드관','선물',true],['tablegift','식탁의 선물관','중앙 컬리 브랜드관','선물',false],['chefgift','셰프의 선물관','쿠킹쇼 장소','무대',true],['tteok','청년떡집','무게 맞추기, 바나나떡 본품 후기','게임',true],['mildo','밀도','룰렛, 식빵 수령 후기','게임',true],['paysan','페이장브레통','설문 후 슈레드 치즈, 선착순','선착순',false],['grn','GRN','한정 수량 제품, 소진 시 패스','선착순',false],['doppel','도펠헤르츠','샘플팩·미션 뽑기','선착순',false],
+        ['noodle','면사랑','입구 쪽 하단 통로','시식',false],['gijang','기장물산','입구 쪽 하단 통로','시식',false],['seafood','씨푸드프롬노르웨이','두툼한 연어 한 점 추천','시식',true],['emoi','에머이','쌀국수 3종 추천','시식',true],['autel','오뗄','간단 인증 사은품','사은품',true],['lotte','롯데호텔앤리조트','출구 방향 체험','출구 앞',true],['photo','트리 사진','입장 직후를 피하고 마지막에','사진',false],['gift','퇴장 기프트 수령','팔찌를 자른 뒤 지급','13:40',true]
+      ].map(([id,title,detail,tag,active]) => ({id,title,detail,tag,active,checked:!!legacy[id]}));
+      const encode = value => btoa(unescape(encodeURIComponent(JSON.stringify(value))));
+      const decode = value => JSON.parse(decodeURIComponent(escape(atob(value))));
+      let items;
+      if (location.hash.startsWith('#share=')) { try { items = decode(location.hash.slice(7)); } catch (_) {} }
+      if (!Array.isArray(items)) { try { items = JSON.parse(localStorage.getItem(key)); } catch (_) {} }
+      if (!Array.isArray(items)) items = defaults;
+      const list = document.getElementById('checklist-items');
       const bar = document.getElementById('progress-bar');
       const text = document.getElementById('progress-text');
-      function update() {
-        const state = {};
-        boxes.forEach(box => state[box.dataset.id] = box.checked);
-        localStorage.setItem(key, JSON.stringify(state));
-        const done = boxes.filter(box => box.checked).length;
-        bar.style.width = `${done / boxes.length * 100}%`;
-        text.textContent = `${done} / ${boxes.length}`;
+      const status = document.getElementById('share-status');
+      function save() { localStorage.setItem(key, JSON.stringify(items)); updateProgress(); }
+      function updateProgress() {
+        const active = items.filter(item => item.active);
+        const done = active.filter(item => item.checked).length;
+        bar.style.width = `${active.length ? done / active.length * 100 : 0}%`;
+        text.textContent = `${done} / ${active.length}`;
       }
-      boxes.forEach(box => { box.checked = !!saved[box.dataset.id]; box.addEventListener('change', update); });
-      document.getElementById('reset').addEventListener('click', () => { boxes.forEach(box => box.checked = false); update(); });
-      update();
+      function render() {
+        list.replaceChildren(...items.map((item,index) => {
+          const row = document.createElement('div'); row.className = `check${item.active?' is-active':''}`;
+          const box = document.createElement('input'); box.type='checkbox'; box.checked=!!item.checked; box.disabled=!item.active; box.setAttribute('aria-label', item.title); box.addEventListener('change',()=>{items[index].checked=box.checked;save();});
+          const copy = document.createElement('span'); const title=document.createElement('b'); title.textContent=item.title; const detail=document.createElement('small'); detail.textContent=item.detail||'직접 추가한 항목'; copy.append(title,detail);
+          const tag=document.createElement('em'); tag.textContent=item.tag||'추가';
+          const toggle=document.createElement('button'); toggle.type='button'; toggle.className='route-toggle'; toggle.setAttribute('aria-pressed',item.active?'true':'false'); toggle.textContent=item.active?'✓ 동선':'+ 동선'; toggle.addEventListener('click',()=>{items[index].active=!items[index].active;if(!items[index].active)items[index].checked=false;save();render();});
+          const remove=document.createElement('button'); remove.type='button'; remove.className='remove-item'; remove.textContent='×'; remove.setAttribute('aria-label',`${item.title} 삭제`); remove.addEventListener('click',()=>{items.splice(index,1);save();render();});
+          row.append(box,copy,tag,toggle,remove); return row;
+        })); updateProgress();
+      }
+      document.getElementById('list-editor').addEventListener('submit', event => { event.preventDefault(); const input=document.getElementById('new-item'); const title=input.value.trim(); if(!title)return; items.push({id:`custom-${Date.now()}`,title,detail:'직접 추가한 항목',tag:'추가',active:true,checked:false}); input.value=''; save(); render(); });
+      document.getElementById('reset').addEventListener('click', () => { items.forEach(item=>item.checked=false); save(); render(); });
+      document.getElementById('share-list').addEventListener('click', async () => { const url=`${location.href.split('#')[0]}#share=${encode(items)}`; try { await navigator.clipboard.writeText(url); status.textContent='현재 목록과 체크 상태를 담은 링크를 복사했습니다. 이후 변경은 자동 동기화되지 않습니다.'; } catch (_) { status.textContent='링크 복사에 실패했습니다. 브라우저 주소창의 링크를 복사해주세요.'; location.hash=`share=${encode(items)}`; } });
+      render();
 
-      const chefs = {18:'천상현',19:'정지선',20:'박주성'};
-      const date = document.getElementById('visit-date');
-      const chefResult = document.getElementById('chef-result');
-      const savedDate = localStorage.getItem('kurly-festa-date');
-      if (savedDate && chefs[savedDate]) date.value = savedDate;
-      function updateChef(){ chefResult.textContent = `오전 셰프: ${chefs[date.value]}`; localStorage.setItem('kurly-festa-date', date.value); }
-      date.addEventListener('change', updateChef); updateChef();
     })();
   </script>
 </body>
