@@ -148,9 +148,12 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 :root{--soft:#dfe6ff;--warn-soft:#ffd04a;--coral:#dfe6ff}
 .global-brand strong{font-family:"Yoon Manse",sans-serif;font-size:38px;font-weight:400;letter-spacing:-.08em}
 .meta{font-size:14px!important;color:#555;padding-top:12px}
+.report-overview{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 38px;border-top:1px solid #111;border-bottom:1px solid #111}
+.report-overview>div{padding:16px 18px 17px 0;border-bottom:1px solid var(--line)}.report-overview>div:nth-child(odd){border-right:1px solid var(--line)}.report-overview>div:nth-child(even){padding-left:18px}.report-overview>div:nth-last-child(-n+2){border-bottom:0}
+.report-overview dt{margin:0 0 5px;color:#555;font-size:12px;font-weight:700}.report-overview dd{margin:0;font-size:15px;line-height:1.55}
 .hero-visual{background:#eef0f2;grid-template-columns:1.05fr repeat(3,minmax(0,1fr));gap:10px}
 .hero-lead{display:flex;flex-direction:column;justify-content:space-between;padding:10px 20px 10px 0;min-width:0}.hero-lead>p{font-size:22px;line-height:1.28;letter-spacing:-.035em;margin:0}
-.hero-mini-chart{margin-top:28px;padding-top:18px;border-top:1px solid #bbb}.hero-mini-chart span{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px;margin:9px 0;font-size:12px;color:#555}.hero-mini-chart i{display:block;height:7px;border-radius:0;background:#111}.hero-mini-chart span:nth-child(2) i{width:74%;background:#777}.hero-mini-chart span:nth-child(3) i{width:42%;background:#ffd04a}
+.hero-mini-chart{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid #bbb}.hero-mini-chart span{display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;color:#555}.hero-mini-chart b{font-size:23px;line-height:1;color:#111;letter-spacing:-.04em}.hero-mini-chart small{font-size:11px;color:#666}
 .hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:260px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:none}
 .hero-step:nth-child(3){background:#111;color:#fff}.hero-step:nth-child(4){background:#ffd04a;color:#111}
 .hero-step>span{position:static;z-index:2;display:block;color:inherit;font-size:14px}.hero-step>div{position:relative;z-index:2}
@@ -162,10 +165,12 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 #cases .card:first-child{background:#dfe6ff}#cases .card:nth-child(2){background:#111}#cases .card:nth-child(3){background:#ffd04a}#cases .card:nth-child(4){background:#eef0f2}
 .field-notes{border-radius:14px}
 .post-it,.post-it:nth-child(2),.post-it:nth-child(3){border-radius:14px;box-shadow:none;transform:none}
-.post-it:nth-child(2){background:#111;color:#fff}
+.post-it:nth-child(2){background:#18255f;color:#fff}
 .post-it:nth-child(2) .icon{color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.04))}
 .artifact-row>div{box-shadow:none}.chart-cell.is-on{background:#dfe6ff}
-@media(max-width:1100px){.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-mini-chart{margin-top:18px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}}
+.evidence-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}.evidence-number{min-height:180px;padding:20px;border-radius:14px;background:#dfe6ff;display:flex;flex-direction:column;justify-content:space-between}.evidence-number:nth-child(2){background:#111;color:#fff}.evidence-number:nth-child(3){background:#ffd04a}.evidence-number span{font-size:13px;opacity:.7}.evidence-number strong{font-size:40px;line-height:1;letter-spacing:-.05em}.evidence-number p{margin:10px 0 0;font-size:14px;line-height:1.55;color:inherit}
+.measurement-answer{margin:0 0 32px;padding:22px;border-radius:14px;background:#eef0f2}.measurement-answer strong{display:block;margin-bottom:6px;font-size:18px}.measurement-answer p{margin:0}
+@media(max-width:1100px){.report-overview{display:block;margin-bottom:28px}.report-overview>div,.report-overview>div:nth-child(even){padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.report-overview>div:last-child{border-bottom:0}.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-mini-chart{margin-top:18px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}.evidence-numbers{grid-template-columns:1fr}.evidence-number{min-height:150px}}
 </style>
 <link rel="stylesheet" href="../assets/site-shell.css">
 </head>
@@ -188,9 +193,15 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 <div class="eyebrow">WORK REVIEW · 2026.10–12</div>
 <h1>업무 방식과 생산성 변화 분석</h1>
 <p class="intro">현재 일을 처리하는 방식과 부족한 점, AI 도입 이후의 변화, 앞으로 발전시킬 과제를 업무 기록에서 확인되는 내용만으로 정리했다.</p>
-<p class="meta">2026년 12월 17일 · 정성 분석 · 계획과 실제 수행, 관찰과 해석, 완료와 제안을 구분함</p>
+<p class="meta">2026년 12월 17일 작성 · 기록 기반 업무 회고</p>
+<dl class="report-overview" aria-label="분석 개요">
+ <div><dt>분석 기간</dt><dd>2026.10.23–12.17</dd></div>
+ <div><dt>분석 목적</dt><dd>AI 도입 뒤 달라진 업무 범위와 아직 증명되지 않은 생산성 효과를 구분한다.</dd></div>
+ <div><dt>근거 범위</dt><dd>일일 업무 기록, 프로젝트 산출물, 분석·검수 기록, 운영 문서</dd></div>
+ <div><dt>해석 한계</dt><dd>10월과 12월의 실제 초안 작성 시간이 없어 시간 단축률은 계산하지 않는다.</dd></div>
+</dl>
 <div class="hero-visual" aria-label="업무 과정: 문제 정의, 실행과 확장, 검수와 판단">
-  <div class="hero-lead"><p>처리량이 늘어난 만큼,<br>무엇을 선택하고 멈출지 정하는 능력이 더 중요해졌다.</p><div class="hero-mini-chart" aria-label="확인된 변화 요약"><span>초안 속도<i style="width:100%"></i></span><span>자료 범위<i></i></span><span>효과 측정<i></i></span></div></div>
+  <div class="hero-lead"><p>확인된 것은 처리 범위의 확대.<br>아직 확인되지 않은 것은 순생산성의 향상.</p><div class="hero-mini-chart" aria-label="분석에 사용한 대표 근거 수"><span><b>523</b><small>정책 원본 행</small></span><span><b>25</b><small>녹음 회차</small></span><span><b>6</b><small>전체 검토 영상</small></span></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-target"/></svg>01 · DEFINE</span><div><strong>문제를 정의한다</strong><p>요구사항을 정책·상태·예외·개발 제약으로 나누고 이번에 해결할 범위를 정한다.</p></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-spark"/></svg>02 · EXPAND</span><div><strong>AI로 실행 범위를 넓힌다</strong><p>문서, 비교표, 프로토타입과 QA 초안을 만들고 여러 근거를 한 번에 대조한다.</p></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-check"/></svg>03 · DECIDE</span><div><strong>검수하고 판단을 남긴다</strong><p>출처와 미확인을 분리하고 선택 이유·남은 위험·다음 확인 기준을 기록한다.</p></div></div>
@@ -203,7 +214,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 
 <section id="summary">
 <h2>결론</h2>
-<p class="summary">현재 업무는 요구사항을 화면으로 옮기는 데 그치지 않고 정책·상태·예외·개발 범위·QA 조건을 정리해 구현 가능한 형태로 만드는 방식이다. AI 도입 이후 초안을 더 빨리 만들고 많은 자료를 한꺼번에 비교할 수 있게 됐다. 반복 업무를 기록하고 분석하는 범위도 넓어졌다. 그러나 AI 결과 검수, 자료 정리, 운영 업무가 늘면서 문제 정의와 설계에 쓸 시간을 잠식할 위험도 커졌다. 개선안이 배포 후 성과 확인까지 이어진 사례도 충분히 기록되지 않았다.</p>
+<p class="summary">현재 업무는 요구사항을 화면으로 옮기는 데 그치지 않고 정책·상태·예외·개발 범위·QA 조건을 정리해 구현 가능한 형태로 만드는 방식이다. AI 도입 이후 한 과제에서 다루는 자료 형식과 산출물 범위는 넓어졌다. 다만 10월과 12월의 실제 작업시간을 같은 기준으로 기록하지 않아 “초안 작성이 몇 % 빨라졌다”거나 “전체 생산성이 향상됐다”고 결론 낼 수는 없다. 현재 확인되는 결과는 처리 범위의 확대이며, 시간 절감과 재작업 감소는 다음 측정 과제다.</p>
 <div class="table-wrap" style="margin-top:22px"><table>
 <thead><tr><th>질문</th><th>현재 기록에서 확인되는 답</th></tr></thead>
 <tbody>
@@ -255,25 +266,22 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 <section id="change">
 <h2>AI 도입 이후 확인되는 변화</h2>
 <div class="field-notes" aria-label="핵심 관찰 메모">
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><span>확인된 변화</span><br><strong>초안과 자료 비교의 시작점이 빨라졌다.</strong></div></article>
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><div><span>남은 위험</span><br><strong>검수와 운영이 늘면 핵심 설계 시간이 줄어든다.</strong></div></article>
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><span>다음 측정</span><br><strong>실행·검수·복구 시간을 함께 기록한다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><span>확인된 변화</span><br><strong>한 과제에서 다루는 자료와 산출물의 범위가 넓어졌다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><div><span>확인 불가</span><br><strong>10월 대비 12월 초안 시간이 얼마나 줄었는지는 기록이 없다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><span>다음 측정</span><br><strong>같은 업무를 3회씩 재고 실행·검수·복구 시간을 분리한다.</strong></div></article>
 </div>
-<div class="evidence-chart" role="img" aria-label="업무 변화별 근거 상태. 초안 도달과 자료 처리 범위는 확인됨, 반복 업무 재사용성은 일부 확인, 순절감시간과 배포 후 효과는 미측정.">
- <div class="chart-title"><h3>생산성 변화 근거 지도</h3><p>정성 판단 · 수치 비율 아님</p></div>
- <div class="chart-head"><span>관찰 항목</span><span>확인됨</span><span>일부 확인</span><span>미측정</span></div>
- <div class="chart-row"><strong>초안 도달 속도</strong><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span></div>
- <div class="chart-row"><strong>자료 처리 범위</strong><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span></div>
- <div class="chart-row"><strong>반복 업무 재사용성</strong><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span></div>
- <div class="chart-row is-unmeasured"><strong>순절감시간</strong><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span></div>
- <div class="chart-row is-unmeasured"><strong>배포 후 효과</strong><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span></div>
- <p class="chart-note">‘확인됨’은 기록에서 방향이 반복해서 나타난다는 뜻이며, 개선 폭을 수치로 측정했다는 뜻은 아니다.</p>
+<div class="evidence-numbers" aria-label="기록에서 확인한 대표 처리 범위">
+ <article class="evidence-number"><span>정책 정리</span><div><strong>523행</strong><p>분류 전 정책 수집 원본을 기능·정책 ID와 함께 대조할 수 있는 기준으로 정리했다.</p></div></article>
+ <article class="evidence-number"><span>평가 검증</span><div><strong>25회</strong><p>녹음 회차 전체에서 전사·평가값·등급 규칙을 연결해 오류 유형과 미확인 범위를 분리했다.</p></div></article>
+ <article class="evidence-number"><span>수업 분석</span><div><strong>6개</strong><p>화상 수업 영상을 전체 검토하고 전사·대표 장면·UX 관찰을 영상별로 남겼다.</p></div></article>
 </div>
+<p class="chart-note">수치 근거: 정책 수집 원본 DB(분류 전 523행), 2026-12-03 오픽 검증 녹음 25회 분석, 2026-11-15–17 화상 수업 영상 6개 전체 검토 기록.</p>
+<div class="measurement-answer"><strong>그래서 무엇을 봐야 하나</strong><p>AI로 인해 <b>처리 가능한 근거의 양과 산출물 범위가 확대된 것</b>은 수치로 확인된다. 반면 <b>초안 속도, 순절감시간, 재작업 감소</b>는 10월·12월에 동일한 기준으로 시간을 기록하지 않아 아직 판단할 수 없다. 이 보고서의 결론은 “빨라졌다”가 아니라 “더 넓게 처리할 수 있게 됐고, 속도 효과는 이제 측정해야 한다”이다.</p></div>
 <div class="timeline">
-<article><h3>초안 도달 시간이 짧아졌다</h3><p>요구사항 문서, QA 목록, 비교표, 안내 문구와 프로토타입의 첫 버전을 만드는 과정이 단축됐다. 정확한 절감 시간은 기록되지 않았다.</p></article>
-<article><h3>한 번에 다루는 자료량이 늘었다</h3><p>여러 영상·전사·설문·화면·업무 기록을 비교하고 연결하는 일이 가능해졌다. 사람이 기억만으로 처리하던 방식보다 확인 범위가 넓어졌다.</p></article>
+<article><h3>초안 속도는 아직 비교할 수 없다</h3><p>10월 기록에는 실제 소요시간이 없고 12월 기록도 계획 시간과 실제 시간을 분리해 관리했다. 같은 업무의 시작·완료 시간을 반복 측정하지 않았으므로 월간 속도 비교는 제외한다.</p></article>
+<article><h3>한 번에 다루는 근거 범위가 늘었다</h3><p>정책 원본 523행, 평가 녹음 25회, 화상 수업 영상 6개처럼 서로 다른 자료를 구조화하고 원본까지 연결했다. 이는 시간 절감 수치가 아니라 처리 범위의 변화다.</p></article>
 <article><h3>반복 업무를 다시 시작하기 쉬워졌다</h3><p>분석 기준, 보고 형식, 체크리스트와 검수 절차를 남겼다. 다음 회차에는 같은 기준과 형식을 다시 쓸 수 있다.</p></article>
-<article><h3>발견한 문제를 기획 과제로 전환하는 속도가 빨라졌다</h3><p>서비스 관찰을 개선 과제로, 반복 오류를 별도 기능 기획으로, 복잡한 정책을 상태별 화면으로 전환했다.</p></article>
+<article><h3>근거에서 기획 과제로 이어지는 범위가 넓어졌다</h3><p>서비스 관찰을 개선 과제로, 반복 오류를 별도 기능 기획으로, 복잡한 정책을 상태별 화면과 QA 조건으로 전환했다.</p></article>
 <article><h3>AI 결과를 검수하고 관리하는 일이 늘었다</h3><p>자동화 실패, 잘못된 분류, 중복 문서와 검수 결과를 관리하는 업무가 추가됐다. AI로 만든 산출물이 늘어도 전체 업무가 그만큼 줄어든 것은 아니다.</p></article>
 </div>
 <div class="table-wrap" style="margin-top:25px"><table>
