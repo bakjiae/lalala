@@ -6,6 +6,9 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="업무 방식, 생산성 변화, 부족한 점과 발전 과제에 대한 기록 기반 분석">
 <title>업무 방식과 생산성 변화 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f6f2;--paper:#fff;--ink:#232523;--muted:#687068;--line:#d9ddd8;--accent:#356859;--soft:#e8f0eb;--warn:#76512e;--warn-soft:#f5eee5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.75;word-break:keep-all}
@@ -23,7 +26,7 @@ footer{padding-top:20px;padding-bottom:56px;font-size:12px;color:var(--muted)}
 @media print{body{background:#fff}nav,.back{display:none}.card,.table-wrap,.callout{break-inside:avoid}}
 </style>
 <style>
-:root{--bg:#f4f4f1;--paper:#fff;--ink:#111;--muted:#6b6b66;--line:#d5d5d0;--accent:#244eff;--soft:#dce5ff;--warn:#6b4d00;--warn-soft:#ffedaa}
+:root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#666;--line:#dedede;--accent:#111;--soft:#f2f2f2;--warn:#111;--warn-soft:#f2f2f2}
 body{font-size:16px;line-height:1.72;background:var(--bg);letter-spacing:-.012em}
 ::selection{background:var(--ink);color:#fff}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -34,32 +37,129 @@ header{padding-top:28px;padding-bottom:0;display:grid;grid-template-columns:180p
 header h1{grid-column:2;font-size:24px;line-height:1.22;letter-spacing:-.045em;margin:70px 0 18px;max-width:620px}
 .intro{grid-column:2;font-size:17px;color:var(--ink);max-width:680px;line-height:1.6}
 .meta{grid-column:2;font-size:12px;padding:10px 0 42px;color:var(--muted)}
-.hero-visual{grid-column:1/-1;margin-top:12px;min-height:390px;background:var(--soft);border-radius:16px;padding:28px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:10px;align-items:end;overflow:hidden}
+.hero-visual{grid-column:1/-1;margin-top:12px;min-height:330px;background:#111;color:#fff;padding:28px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:0;align-items:end;overflow:hidden}
 .hero-visual>p{font-size:22px;line-height:1.25;letter-spacing:-.045em;align-self:start;max-width:360px;margin:0}
-.hero-step{min-height:190px;background:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-.hero-step:nth-child(3){min-height:260px;background:#111;color:#fff}.hero-step:nth-child(4){min-height:225px;background:#ffcf4a}
+.hero-step{min-height:180px;background:transparent;border-top:1px solid #555;border-right:1px solid #555;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-step:last-child{border-right:0}.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:180px;background:transparent;color:#fff}
 .hero-step span{font-size:12px;opacity:.68}.hero-step strong{font-size:17px;line-height:1.3;letter-spacing:-.03em}
 main{display:grid;grid-template-columns:180px minmax(0,760px);column-gap:52px;padding-top:70px}
 nav{grid-column:1;grid-row:1/20;display:block;padding:0;position:sticky;top:70px;align-self:start}
 nav a{display:block;border:0;border-radius:0;background:none;padding:7px 0;font-size:13px;color:var(--muted)}nav a:hover{color:var(--ink)}
 section{grid-column:2;padding:64px 0 8px;border-top:1px solid var(--line)}section:first-of-type{padding-top:0;border-top:0}
 h2{font-size:22px;margin-bottom:24px;letter-spacing:-.04em}h3{font-size:17px}p{margin-bottom:17px}
-.summary{font-size:18px;line-height:1.62;background:var(--soft);padding:26px;border-radius:14px;margin-bottom:34px}
+.summary{font-size:18px;line-height:1.62;background:var(--soft);padding:26px;margin-bottom:34px}
 .grid{display:block}.card{padding:24px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;display:grid;grid-template-columns:160px 1fr;gap:24px}.card:first-child{border-top:1px solid var(--line)}.card .label{font-size:12px;margin:3px 0 0}.card h3,.card p{grid-column:2}.card h3{grid-row:1;margin:0}.card p{margin:-3px 0 0;color:#3e3e3a}
 .table-wrap{border:0;border-radius:0;overflow-x:auto;background:transparent}table{background:transparent;font-size:14px}th{background:transparent;font-size:12px;color:var(--muted)}th,td{padding:15px 10px;border-color:var(--line)}tr td:first-child{min-width:120px}
 .timeline{border:0;padding:0}.timeline article{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:21px 0;margin:0;border-bottom:1px solid var(--line)}.timeline article:first-child{border-top:1px solid var(--line)}.timeline h3{color:var(--ink);margin:0}.timeline p{margin:0;color:#3e3e3a}
-.item{grid-template-columns:1fr;padding:24px 0}.item .num{display:none}.callout{border:0;border-radius:12px;background:#fff;padding:22px}.callout.warn{background:var(--warn-soft);color:#2f2508}
+.item{grid-template-columns:1fr;padding:24px 0;min-width:0}.item .num{display:none}.item>div{min-width:0}.callout{border:1px solid var(--line);border-radius:0;background:#fff;padding:22px}.callout.warn{background:var(--warn-soft);color:var(--ink)}
 footer{max-width:1220px;margin-top:80px;padding-top:22px;padding-bottom:44px;border-top:1px solid var(--line)}
-@media(max-width:800px){
- header,main,footer{padding-left:16px;padding-right:16px}header{display:block;padding-top:20px}.back{position:static}.back::first-letter{font-size:0}header h1{font-size:24px;margin-top:54px}.intro{font-size:16px}.meta{padding-bottom:28px}.hero-visual{margin:0 -16px;border-radius:0;padding:16px;min-height:490px;grid-template-columns:1fr 1fr;gap:7px}.hero-visual>p{grid-column:1/-1;font-size:20px;max-width:300px}.hero-step{min-height:150px;padding:13px}.hero-step:nth-child(3){min-height:190px}.hero-step:nth-child(4){min-height:165px}.hero-step strong{font-size:14px}
- main{display:block;padding-top:0}nav{position:sticky;top:0;z-index:4;display:flex;gap:18px;overflow-x:auto;margin:0 -16px;padding:13px 16px;background:rgba(244,244,241,.94);backdrop-filter:blur(12px);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:0;font-size:12px}
- section{padding:48px 0 0}section:first-of-type{padding-top:40px}.summary{font-size:17px;padding:20px;margin:0 -4px 28px}.card{display:block;padding:22px 0}.card h3,.card p{margin-top:8px}.timeline article{display:block;padding:22px 0}.timeline p{margin-top:8px}.item{grid-template-columns:30px 1fr;gap:10px}.table-wrap{margin-right:-16px;padding-right:16px}th,td{min-width:140px;padding:13px 9px}footer{margin-top:58px}
+@media(max-width:1100px){
+ header,main,footer{width:100%;max-width:none;padding-left:16px;padding-right:16px}header{display:block;padding-top:20px}.back{position:static}header h1{font-size:24px;margin-top:54px}.intro{font-size:16px}.meta{padding-bottom:28px}.hero-visual{margin:0 -16px;padding:22px 16px;min-height:0;display:block}.hero-visual>p{font-size:20px;max-width:330px;margin-bottom:52px}.hero-step{min-height:0;padding:18px 0;border-right:0;border-top:1px solid #555;display:grid;grid-template-columns:40px 1fr;gap:12px}.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:0}.hero-step strong{font-size:15px}
+ main{display:block;padding-top:0;min-width:0}nav{position:sticky;top:0;z-index:4;display:flex;gap:18px;overflow-x:auto;margin:0 -16px;padding:13px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:0;font-size:12px}
+ section{width:100%;min-width:0;padding:48px 0 0}section:first-of-type{padding-top:40px}.summary{font-size:17px;padding:20px;margin:0 0 28px}.card{display:block;padding:22px 0}.card h3,.card p{margin-top:8px}.timeline article{display:block;padding:22px 0}.timeline p{margin-top:8px}.item{display:block;width:100%}.item p{overflow-wrap:anywhere}.table-wrap{max-width:100%;margin-right:-16px;padding-right:16px}th,td{min-width:140px;padding:13px 9px}footer{margin-top:58px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style>
+:root{--soft:#dfe6ff;--warn-soft:#ffd04a}
+.hero-visual{min-height:0;background:var(--soft);color:#111;grid-template-columns:1fr repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.hero-visual>p{max-width:300px;padding-right:16px}
+.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:240px;border:0;border-radius:14px;padding:18px;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:space-between}
+.hero-step:nth-child(3){background:#111;color:#fff}.hero-step:nth-child(4){background:var(--warn-soft)}
+.hero-step p{font-size:13px;line-height:1.55;margin:16px 0 0;color:inherit;opacity:.8}
+main{counter-reset:chapter}section{counter-increment:chapter}h2{display:flex;align-items:center;gap:10px}h2::before{content:counter(chapter,decimal-leading-zero);display:inline-grid;place-items:center;width:35px;height:24px;border-radius:999px;background:#111;color:#fff;font-size:12px;letter-spacing:0}
+nav a{border:1px solid transparent;border-radius:999px;padding:8px 12px;font-weight:650;text-decoration:none}nav a:hover{border-color:#111;background:var(--soft);color:#111}
+.summary{background:var(--soft)}
+.item{grid-template-columns:52px 1fr}.item .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--warn-soft);color:#111;font-size:14px}
+#cases .summary{background:#f3f3f3}#cases .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cases .card{display:block;border:0;border-radius:14px;padding:22px;background:var(--soft)}#cases .card:nth-child(2){background:#111;color:#fff}#cases .card:nth-child(2) p{color:#fff}#cases .card:nth-child(3){background:var(--warn-soft)}#cases .card:nth-child(4){background:#f2f2f2}#cases .card .label{color:inherit;opacity:.7}#cases .card h3,#cases .card p{margin-top:10px;color:inherit}
+.callout.warn{position:relative;padding:22px 22px 22px 62px;background:var(--warn-soft);border:0}.warning-icon{position:absolute;left:22px;top:22px;width:24px;height:24px}.warning-icon svg{display:block;width:100%;height:100%}
+.icon{display:inline-block;width:20px;height:20px;flex:none;vertical-align:-4px}.hero-step .icon{width:22px;height:22px}.hero-step>span{display:flex;align-items:center;gap:8px}.card .label{display:flex;align-items:center;gap:7px}.card .label .icon{width:17px;height:17px}.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.hero-step p,.card .label,nav a{font-size:14px}.intro,.summary,p,li{font-size:16px}.meta,.hero-step>span,.num{font-size:12px}
+header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-top:1px solid #111;border-bottom:1px solid #111}.chart-title{display:flex;justify-content:space-between;gap:20px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}.chart-title h3{margin:0}.chart-title p{margin:0;color:var(--muted);font-size:14px}.chart-head,.chart-row{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(3,minmax(86px,1fr));align-items:center}.chart-head{min-height:44px;color:var(--muted);font-size:12px}.chart-head span:not(:first-child){text-align:center}.chart-row{min-height:58px;border-top:1px solid var(--line)}.chart-row>strong{font-size:14px}.chart-cell{height:100%;display:grid;place-items:center;border-left:1px solid var(--line)}.chart-cell i{display:block;width:14px;height:14px;border:2px solid #aaa;border-radius:50%}.chart-cell.is-on{background:var(--soft)}.chart-cell.is-on i{border-color:#111;background:#111}.chart-row.is-unmeasured .chart-cell.is-on{background:var(--warn-soft)}.chart-note{padding:12px 0;margin:0;color:var(--muted);font-size:14px}
+.field-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 42px;padding:26px;background:#f2f2f2}.post-it{min-height:190px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;box-shadow:0 7px 18px rgba(0,0,0,.08);transform:rotate(-1deg)}.post-it:nth-child(2){background:var(--soft);transform:rotate(1.4deg)}.post-it:nth-child(3){background:var(--warn-soft);transform:rotate(-.6deg)}.post-it .icon{width:24px;height:24px}.post-it span{font-size:12px}.post-it strong{font-size:18px;line-height:1.4}.to-top{position:fixed;z-index:9;right:22px;bottom:22px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #111;background:#fff;color:#111;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.12)}.to-top:hover{background:#111;color:#fff}.to-top svg{width:20px;height:20px}
+.global-header{max-width:1220px;height:72px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.global-brand{display:inline-flex;align-items:center;gap:12px;color:#111;text-decoration:none}.global-brand strong{font-family:"Italiana",Didot,"Bodoni 72",serif;font-size:34px;font-style:normal;font-weight:400;line-height:1;letter-spacing:-.045em}.global-brand span{padding-left:12px;border-left:1px solid #111;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}.global-nav{font-size:14px;color:#111;text-decoration:none}.global-nav:hover{text-decoration:underline}
+:root{--soft:#eee7f8;--warn-soft:#ffd36a;--coral:#ff8f7a}.global-header{position:sticky;top:0;z-index:12;background:rgba(255,255,255,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.hero-visual{background:linear-gradient(135deg,#eee7f8 0%,#ffe4dc 50%,#fff1c7 100%)}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){position:relative;overflow:hidden;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 45px rgba(65,48,84,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.hero-step:nth-child(3){background:rgba(20,18,22,.88);color:#fff}.hero-step:nth-child(4){background:rgba(255,211,106,.74)}.hero-step>span,.hero-step>div{position:relative;z-index:2}.hero-step .icon{position:absolute;z-index:1;right:-16px;top:26px;width:128px;height:128px;opacity:.1}.hero-step:nth-child(3) .icon{opacity:.18}.card .label .icon{width:32px;height:32px;padding:7px;border-radius:10px;background:linear-gradient(135deg,#eee7f8,#ffe4dc)}#cases .card:first-child{background:linear-gradient(145deg,#eee7f8,#fff)}#cases .card:nth-child(3){background:linear-gradient(145deg,#ffd36a,#fff1c7)}#cases .card:nth-child(4){background:linear-gradient(145deg,#ffe4dc,#fff)}.post-it .icon{width:54px;height:54px;opacity:.55}.chart-cell.is-on{background:#eee7f8}
+@media(max-width:1100px){
+ header h1{font-size:32px}
+ .hero-visual{grid-template-columns:1fr;margin:0 -16px;padding:20px 16px}.hero-visual>p{margin-bottom:16px;padding:0}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:190px;padding:18px}
+ nav{gap:7px;padding:10px 16px;border-bottom:1px solid var(--line)}nav a{padding:8px 12px;border-color:var(--line);background:#fff;color:#111}
+ #cases .grid{grid-template-columns:1fr}#cases .card{padding:20px}.item{display:grid;grid-template-columns:44px 1fr;gap:10px}
+ .field-notes{grid-template-columns:1fr;gap:12px;margin-left:-16px;margin-right:-16px;padding:22px 16px}.post-it{min-height:150px;transform:none!important}.chart-title{display:block}.chart-title p{margin-top:6px}.chart-head,.chart-row{grid-template-columns:minmax(118px,1.3fr) repeat(3,minmax(58px,1fr))}.chart-row>strong{padding-right:8px}.chart-cell i{width:12px;height:12px}.to-top{right:14px;bottom:14px}
+ .global-header{height:62px;padding:0 16px}.global-brand strong{font-size:28px}.global-brand span{display:none}
+}
+</style>
+<style>
+/* Makefolk reference translated as an editorial case study: neutral canvas,
+   large work samples, alternating density, and color assigned to content. */
+:root{--soft:#f4f2f7;--warn-soft:#ffd978;--coral-soft:#ffe6de;--lilac-soft:#e9e1f4;--mint-soft:#e4f0ea}
+.hero-visual{background:#f3f2ef;gap:10px;padding:28px;align-items:stretch}
+.hero-visual>p{padding:8px 22px 8px 0;align-self:center}
+.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:250px;background:#fff;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-step:nth-child(3){background:#171717;color:#fff}
+.hero-step:nth-child(4){background:#ffd978;color:#111}
+.hero-step .icon{position:static;width:52px;height:52px;padding:13px;border-radius:14px;opacity:1;color:#4a315b;background:linear-gradient(135deg,#d9c8ec,#ffd8ca);box-shadow:0 10px 28px rgba(76,50,93,.16)}
+.hero-step:nth-child(3) .icon{opacity:1;color:#fff;background:linear-gradient(135deg,#5f5964,#242127);box-shadow:none}
+.hero-step:nth-child(4) .icon{color:#61480d;background:linear-gradient(135deg,#fff1b4,#f6b92d);box-shadow:none}
+.hero-step>span{align-items:flex-start;flex-direction:column;gap:12px;color:inherit;opacity:1}
+.hero-step>span::after{font-weight:700;letter-spacing:.06em}
+.hero-step>div{margin-top:auto}
+
+.workbench{width:calc(100% + 232px);margin:0 0 46px -232px;background:#171717;color:#fff;padding:28px;border-radius:16px;overflow:hidden}
+.workbench-top{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:22px;font-size:14px}
+.workbench-top span{color:#aaa}
+.workbench-body{display:grid;grid-template-columns:48px 1fr;min-height:360px;background:#f3f2ef;border-radius:12px;overflow:hidden;color:#111}
+.workbench-nav{display:flex;flex-direction:column;align-items:center;gap:13px;padding-top:18px;background:#111}
+.workbench-nav i{width:18px;height:18px;border:1px solid #555;border-radius:5px}.workbench-nav i:first-child{background:linear-gradient(135deg,#d8c6ed,#ffdbce);border:0}
+.workbench-canvas{padding:34px}
+.flow-line{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto;align-items:center;gap:10px;font-size:14px}
+.flow-line b{padding:8px 11px;border-radius:8px;background:#fff;border:1px solid #d8d7d2}.flow-line b:nth-of-type(2){background:var(--lilac-soft)}.flow-line b:nth-of-type(3){background:var(--coral-soft)}.flow-line b:nth-of-type(4){background:#ffd978}
+.flow-line span{height:1px;background:#aaa;position:relative}.flow-line span::after{content:"";position:absolute;right:-1px;top:-3px;width:6px;height:6px;border-top:1px solid #777;border-right:1px solid #777;transform:rotate(45deg)}
+.artifact-row{display:grid;grid-template-columns:1.05fr 1.35fr 1fr;gap:16px;margin-top:42px}
+.artifact-row>div{min-height:190px;padding:18px;border-radius:12px;background:#fff;box-shadow:0 14px 35px rgba(0,0,0,.08)}
+.artifact-row small{display:block;margin-bottom:24px;color:#777;font-size:12px;letter-spacing:.08em}
+.artifact-sheet i{display:block;width:100%;height:8px;margin:12px 0;border-radius:4px;background:#ddd}.artifact-sheet i:nth-of-type(2){width:76%;background:#d6c8e7}.artifact-sheet em,.artifact-screen em{display:block;margin-top:22px;font-size:12px;font-style:normal;color:#666}
+.artifact-screen{background:var(--lilac-soft)!important}.artifact-screen>div{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.artifact-screen i{height:96px;border-radius:8px;background:#fff}.artifact-screen i:nth-child(2){background:#171717}.artifact-screen i:nth-child(3){background:#ffd978}
+.artifact-check p{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:14px}.artifact-check i{display:block;width:17px;height:17px;border-radius:50%;background:var(--mint-soft);box-shadow:inset 0 0 0 5px #4f896d}
+.workbench figcaption{margin-top:16px;color:#aaa;font-size:12px;line-height:1.5}
+
+#workflow .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+#workflow .card{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:26px 0;background:transparent}
+#workflow .card:nth-child(-n+2){border-top:1px solid var(--line)}
+#workflow .card .label{grid-row:1/3;grid-column:1;display:grid;place-items:center;width:56px;height:56px;overflow:hidden;color:transparent;font-size:0;border-radius:14px;background:#f2f0ed}
+#workflow .card .label .icon{width:56px;height:56px;padding:15px;color:#3f2e4d;background:linear-gradient(135deg,#d9c8ec,#ffe1d7)}
+#workflow .card:nth-child(3n+2) .label .icon{color:#5a430e;background:linear-gradient(135deg,#fff0ad,#f4ba31)}
+#workflow .card:nth-child(3n) .label .icon{color:#315846;background:linear-gradient(135deg,#d7eee2,#9ecfb5)}
+#workflow .card h3,#workflow .card p{grid-column:2;margin:0}#workflow .card p{margin-top:5px}
+
+#cases .card{min-height:260px;display:flex!important;flex-direction:column;justify-content:flex-end}
+#cases .card:first-child{background:var(--lilac-soft)}#cases .card:nth-child(2){background:#171717}#cases .card:nth-child(3){background:#ffd978}#cases .card:nth-child(4){background:var(--coral-soft)}
+.field-notes{background:#f1f0ed}.post-it:nth-child(2){background:var(--lilac-soft)}.post-it:nth-child(3){background:#ffd978}
+.post-it .icon{padding:12px;border-radius:14px;opacity:1;background:linear-gradient(135deg,#efefed,#fff)}.post-it:nth-child(2) .icon{background:linear-gradient(135deg,#d7c4ec,#f1eaf8)}.post-it:nth-child(3) .icon{background:linear-gradient(135deg,#fff0ab,#f1b62c)}
+.chart-cell.is-on{background:var(--lilac-soft)}
+
+@media(max-width:1100px){
+ .hero-visual{background:#f3f2ef}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:180px}
+ .hero-step>span{flex-direction:row;align-items:center}.hero-step .icon{width:46px;height:46px;padding:11px}
+ .workbench{width:calc(100% + 32px);margin-left:-16px;border-radius:0;padding:20px 16px}.workbench-body{grid-template-columns:38px 1fr;min-height:0}.workbench-canvas{padding:22px 16px}.flow-line{grid-template-columns:1fr 1fr;gap:8px}.flow-line span{display:none}.artifact-row{grid-template-columns:1fr;gap:10px;margin-top:24px}.artifact-row>div{min-height:150px}.artifact-screen i{height:70px}.workbench figcaption{font-size:12px}
+ #workflow .grid{grid-template-columns:1fr}#workflow .card:nth-child(2){border-top:0}#workflow .card{grid-template-columns:56px 1fr;gap:4px 13px}#workflow .card .label,#workflow .card .label .icon{width:48px;height:48px}#workflow .card .label .icon{padding:12px}
+ #cases .card{min-height:220px}
+}
+</style>
 </head>
 <body>
-<header>
+<svg class="icon-sprite" aria-hidden="true">
+ <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m16 8 5-5M17 3h4v4"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.4 4.1a5 5 0 0 1-3.5 3.5L3 12l4.1 1.4a5 5 0 0 1 3.5 3.5L12 21l1.4-4.1a5 5 0 0 1 3.5-3.5L21 12l-4.1-1.4a5 5 0 0 1-3.5-3.5L12 3Z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v5a3 3 0 0 0 3 3h12M5 20v-5a3 3 0 0 1 3-3"/><path d="m17 9 3 3-3 3"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+ <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5M18 9a7 7 0 0 0-12-2l-2 4M6 15a7 7 0 0 0 12 2l2-4"/></symbol>
+</svg>
+<div class="global-header"><a class="global-brand" href="../index.html"><strong>lalala</strong><span>A personal archive</span></a><a class="global-nav" href="../index.html">모든 기록</a></div>
+<header id="top">
 <a class="back" href="../index.html">← 개인 아카이브</a>
 <div class="eyebrow">WORK REVIEW · 2026.10–12</div>
 <h1>업무 방식과 생산성 변화 분석</h1>
@@ -67,14 +167,14 @@ footer{max-width:1220px;margin-top:80px;padding-top:22px;padding-bottom:44px;bor
 <p class="meta">2026년 12월 17일 · 정성 분석 · 계획과 실제 수행, 관찰과 해석, 완료와 제안을 구분함</p>
 <div class="hero-visual" aria-label="업무 과정: 문제 정의, 실행과 확장, 검수와 판단">
   <p>처리량이 늘어난 만큼,<br>무엇을 선택하고 멈출지 정하는 능력이 더 중요해졌다.</p>
-  <div class="hero-step"><span>01</span><strong>문제를<br>정의한다</strong></div>
-  <div class="hero-step"><span>02</span><strong>AI와 함께<br>실행 범위를 넓힌다</strong></div>
-  <div class="hero-step"><span>03</span><strong>근거를 검수하고<br>판단을 남긴다</strong></div>
+  <div class="hero-step"><span><svg class="icon"><use href="#i-target"/></svg>01 · DEFINE</span><div><strong>문제를 정의한다</strong><p>요구사항을 정책·상태·예외·개발 제약으로 나누고 이번에 해결할 범위를 정한다.</p></div></div>
+  <div class="hero-step"><span><svg class="icon"><use href="#i-spark"/></svg>02 · EXPAND</span><div><strong>AI로 실행 범위를 넓힌다</strong><p>문서, 비교표, 프로토타입과 QA 초안을 만들고 여러 근거를 한 번에 대조한다.</p></div></div>
+  <div class="hero-step"><span><svg class="icon"><use href="#i-check"/></svg>03 · DECIDE</span><div><strong>검수하고 판단을 남긴다</strong><p>출처와 미확인을 분리하고 선택 이유·남은 위험·다음 확인 기준을 기록한다.</p></div></div>
 </div>
 </header>
 <main>
 <nav aria-label="목차">
-<a href="#summary">결론</a><a href="#workflow">업무 방식</a><a href="#change">변화</a><a href="#limits">부족한 점</a><a href="#next">발전 과제</a><a href="#plan">실행안</a><a href="#evidence">한계</a>
+<a href="#summary">결론</a><a href="#workflow">업무 방식</a><a href="#cases">업무 사례</a><a href="#change">변화</a><a href="#limits">부족한 점</a><a href="#next">발전 과제</a><a href="#plan">실행안</a><a href="#evidence">한계</a>
 </nav>
 
 <section id="summary">
@@ -92,18 +192,59 @@ footer{max-width:1220px;margin-top:80px;padding-top:22px;padding-bottom:44px;bor
 
 <section id="workflow">
 <h2>현재의 업무 처리 방식</h2>
+<figure class="workbench" aria-label="요구사항을 상태 흐름, 근거, 화면과 QA 기준으로 구체화하는 업무 산출물 구성 예시">
+  <div class="workbench-top"><strong>업무 산출물 구성 예시</strong><span>정책 → 화면 → 검수</span></div>
+  <div class="workbench-body">
+    <div class="workbench-nav" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="workbench-canvas">
+      <div class="flow-line"><b>요청</b><span></span><b>상태</b><span></span><b>화면</b><span></span><b>QA</b></div>
+      <div class="artifact-row">
+        <div class="artifact-sheet"><small>POLICY</small><i></i><i></i><i></i><em>예외 조건 4</em></div>
+        <div class="artifact-screen"><small>PROTOTYPE</small><div><i></i><i></i><i></i></div><em>3 states</em></div>
+        <div class="artifact-check"><small>QA</small><p><i></i>정상 흐름</p><p><i></i>실패 상태</p><p><i></i>운영 확인</p></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>실제 업무에서 반복되는 산출물의 관계를 간단히 시각화했다. 특정 프로젝트 화면을 복제한 이미지는 아니다.</figcaption>
+</figure>
 <div class="grid">
-<article class="card"><div class="label">요구사항 분해</div><h3>화면 전에 조건을 나눈다</h3><p>요청을 사용자 선택, 정책 조건, 상태 변화, 실패·예외, 운영 처리와 개발 제약으로 나눈다. 예약 기능에서는 자동 배정과 직접 선택, 시간대별 가능한 대상, 진행 상태를 구분해 검토했다.</p></article>
-<article class="card"><div class="label">근거 대조</div><h3>자료 종류를 구분한다</h3><p>화면, 영상, 음성, 설문, 업무 보고, 로그와 정책 문서를 같은 수준의 사실로 취급하지 않는다. 직접 확인, 다른 사람의 보고, 추정과 미확인을 나눠 기록한다.</p></article>
-<article class="card"><div class="label">구체화</div><h3>문서와 동작을 함께 만든다</h3><p>요구사항 문서만 작성하지 않고 상태별 프로토타입이나 샘플 화면을 만들어 선택·확인·실패 흐름을 검토한다.</p></article>
-<article class="card"><div class="label">구현 연결</div><h3>개발과 QA 조건을 함께 본다</h3><p>공수 확인, Task 전달, 개발 가이드, QA 항목, 배포 전후 확인을 기획의 후속 단계로 관리한다.</p></article>
-<article class="card"><div class="label">반복 방식 정리</div><h3>다음 작업에 쓸 기준을 남긴다</h3><p>체크리스트, 분석 기준, 대시보드, 파일 구조와 검수 절차를 만든다. 같은 종류의 자료를 매번 처음부터 해석하지 않도록 한다.</p></article>
-<article class="card"><div class="label">오류 정정</div><h3>결과뿐 아니라 처리 방식도 수정한다</h3><p>AI의 분류 오류, 근거 오인, 완료 상태 오류가 반복되면 개별 결과만 고치지 않는다. 출처 표시, 완료 기준, 검수 흐름도 함께 바꾼다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg>요구사항 분해</div><h3>화면 전에 조건을 나눈다</h3><p>요청을 사용자 선택, 정책 조건, 상태 변화, 실패·예외, 운영 처리와 개발 제약으로 나눈다. 예약 기능에서는 자동 배정과 직접 선택, 시간대별 가능한 대상, 진행 상태를 구분해 검토했다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>근거 대조</div><h3>자료 종류를 구분한다</h3><p>화면, 영상, 음성, 설문, 업무 보고, 로그와 정책 문서를 같은 수준의 사실로 취급하지 않는다. 직접 확인, 다른 사람의 보고, 추정과 미확인을 나눠 기록한다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg>구체화</div><h3>문서와 동작을 함께 만든다</h3><p>요구사항 문서만 작성하지 않고 상태별 프로토타입이나 샘플 화면을 만들어 선택·확인·실패 흐름을 검토한다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>구현 연결</div><h3>개발과 QA 조건을 함께 본다</h3><p>공수 확인, Task 전달, 개발 가이드, QA 항목, 배포 전후 확인을 기획의 후속 단계로 관리한다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>반복 방식 정리</div><h3>다음 작업에 쓸 기준을 남긴다</h3><p>체크리스트, 분석 기준, 대시보드, 파일 구조와 검수 절차를 만든다. 같은 종류의 자료를 매번 처음부터 해석하지 않도록 한다.</p></article>
+<article class="card"><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>오류 정정</div><h3>결과뿐 아니라 처리 방식도 수정한다</h3><p>AI의 분류 오류, 근거 오인, 완료 상태 오류가 반복되면 개별 결과만 고치지 않는다. 출처 표시, 완료 기준, 검수 흐름도 함께 바꾼다.</p></article>
+</div>
+</section>
+
+<section id="cases">
+<h2>익명화한 업무 사례</h2>
+<p class="summary">회사와 서비스 이름만 가렸다. 업무의 범위와 판단 과정은 축약하지 않았다.</p>
+<div class="grid">
+<article class="card"><div class="label">M사 · 전화 수업 체험 운영</div><h3>예약부터 후속 제출까지 한 흐름으로 관리했다</h3><p>정규 수업 시각, 수신 방식, 변경 조건을 먼저 확인하고 참여자별 준비 시간과 회의실을 맞췄다. 당일 안내에는 이름 변경, 커리큘럼 탐색·변경, 예습 체험에 필요한 20~30분의 준비 시간을 포함했다. 수업 뒤에는 녹화와 설문 제출 상태를 따로 확인했으며, 캘린더에서 일정이 보이지 않는 경우와 실제 미진행은 같은 상태로 처리하지 않았다.</p></article>
+<article class="card"><div class="label">R사 · 1:1 수업 체험 운영</div><h3>자율 예약의 예외와 확인 범위를 분리했다</h3><p>참여자가 직접 예약하는 구조와 실제 예약 시각, 공유 캘린더 반영 여부를 나눠 확인했다. 24시간 이내 취소·변경 제한, 예약 화면부터의 녹화, 예습과 수업 방식 선택, 설문 제출을 안내했다. 캘린더 일정이 삭제됐다는 사실만으로 서비스 예약 취소나 미수강을 단정하지 않고, 확인된 사실과 미확인 범위를 구분해 후속 문구를 작성했다.</p></article>
+<article class="card"><div class="label">A사 · 예약 기능 기획</div><h3>선택 화면보다 먼저 정책과 상태를 정의했다</h3><p>자동 배정과 직접 선택, 시간대별 가능한 대상, 예약 전·진행·완료·실패 상태를 분리했다. 정책 문구와 실제 화면 동작이 어긋나지 않도록 예외 조건, 개발 범위, QA 기준을 함께 정리하고 상태별 프로토타입으로 검토했다.</p></article>
+<article class="card"><div class="label">내부 운영 · 반복 업무 체계화</div><h3>안내 문구만 만드는 일을 상태 관리로 확장했다</h3><p>대상자, 서비스, 일정, 회의실, 안내 여부, 녹화와 설문 제출 상태를 대조했다. 같은 안내를 중복 발송하지 않도록 기존 스레드와 정정 이력을 먼저 확인하고, 신규 예정자·일정 누락·상태 충돌을 다른 후속 행동으로 나눴다.</p></article>
 </div>
 </section>
 
 <section id="change">
 <h2>AI 도입 이후 확인되는 변화</h2>
+<div class="field-notes" aria-label="핵심 관찰 메모">
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><span>확인된 변화</span><br><strong>초안과 자료 비교의 시작점이 빨라졌다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><div><span>남은 위험</span><br><strong>검수와 운영이 늘면 핵심 설계 시간이 줄어든다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><span>다음 측정</span><br><strong>실행·검수·복구 시간을 함께 기록한다.</strong></div></article>
+</div>
+<div class="evidence-chart" role="img" aria-label="업무 변화별 근거 상태. 초안 도달과 자료 처리 범위는 확인됨, 반복 업무 재사용성은 일부 확인, 순절감시간과 배포 후 효과는 미측정.">
+ <div class="chart-title"><h3>생산성 변화 근거 지도</h3><p>정성 판단 · 수치 비율 아님</p></div>
+ <div class="chart-head"><span>관찰 항목</span><span>확인됨</span><span>일부 확인</span><span>미측정</span></div>
+ <div class="chart-row"><strong>초안 도달 속도</strong><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span></div>
+ <div class="chart-row"><strong>자료 처리 범위</strong><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span></div>
+ <div class="chart-row"><strong>반복 업무 재사용성</strong><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span><span class="chart-cell"><i></i></span></div>
+ <div class="chart-row is-unmeasured"><strong>순절감시간</strong><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span></div>
+ <div class="chart-row is-unmeasured"><strong>배포 후 효과</strong><span class="chart-cell"><i></i></span><span class="chart-cell"><i></i></span><span class="chart-cell is-on"><i></i></span></div>
+ <p class="chart-note">‘확인됨’은 기록에서 방향이 반복해서 나타난다는 뜻이며, 개선 폭을 수치로 측정했다는 뜻은 아니다.</p>
+</div>
 <div class="timeline">
 <article><h3>초안 도달 시간이 짧아졌다</h3><p>요구사항 문서, QA 목록, 비교표, 안내 문구와 프로토타입의 첫 버전을 만드는 과정이 단축됐다. 정확한 절감 시간은 기록되지 않았다.</p></article>
 <article><h3>한 번에 다루는 자료량이 늘었다</h3><p>여러 영상·전사·설문·화면·업무 기록을 비교하고 연결하는 일이 가능해졌다. 사람이 기억만으로 처리하던 방식보다 확인 범위가 넓어졌다.</p></article>
@@ -157,7 +298,7 @@ footer{max-width:1220px;margin-top:80px;padding-top:22px;padding-bottom:44px;bor
 <tr><td>1~2개월</td><td>대표 화면 1개의 시각·접근성·상호작용 리뷰</td><td>수정 전후와 선택 이유 기록</td></tr>
 <tr><td>2~3개월</td><td>대표 프로젝트 2건의 의사결정과 결과 정리</td><td>기여, 협업, 결과, 한계를 분리한 사례 작성</td></tr>
 </tbody></table></div>
-<div class="callout warn"><strong>측정할 때 주의할 점:</strong> AI가 처리한 양을 생산성으로 보지 않는다. 사용자의 검수·수정·실패 복구 시간을 포함하고, 계획 시간이나 파일 수정 시각을 실제 작업 시간으로 대체하지 않는다.</div>
+<div class="callout warn"><span class="warning-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.7 2.4 17.2A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.8L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><strong>측정할 때 주의할 점</strong><br>AI가 처리한 양을 생산성으로 보지 않는다. 사용자의 검수·수정·실패 복구 시간을 포함하고, 계획 시간이나 파일 수정 시각을 실제 작업 시간으로 대체하지 않는다.</div>
 </section>
 
 
@@ -172,6 +313,7 @@ footer{max-width:1220px;margin-top:80px;padding-top:22px;padding-bottom:44px;bor
   </ul>
 </section>
 </main>
+<a class="to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
 <footer>업무 방식과 생산성 변화 분석 · 2026.12.17</footer>
 </body>
 </html>

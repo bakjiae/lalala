@@ -201,6 +201,17 @@
     .priority-card{display:flex;flex-direction:column}.theme-action{width:100%;margin-top:14px;border-color:#5f2d87;color:#5f2d87}.theme-action:hover{background:#f5f0f8}
     footer{color:#666!important}
     @media(max-width:760px){.hero-copy-panel{padding:32px 0 22px!important}.hero-copy{font-size:15px!important}.hero-visual{margin:0 0 20px!important}.wrap>section{padding:48px 0!important}.quick-nav a{font-size:13px!important}.visit-fixed{grid-template-columns:68px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}.visit-date{min-height:66px;padding:6px}.visit-date b{font-size:17px!important}.visit-plan strong{font-size:16px}.chef-spotlight{grid-template-columns:78px minmax(0,1fr)!important}.chef-spotlight img{width:78px!important;height:94px!important}.route-figure{grid-template-columns:84px minmax(0,1fr)!important}.route-figure img{width:84px!important;height:76px!important}.brand-tile{flex-basis:116px;min-height:112px;grid-template-rows:42px auto auto;padding:11px 7px 9px}.brand-tile img,.brand-wordmark{height:40px}.brand-tile.logo-wide img{height:28px}#list-editor{grid-template-columns:1fr 1fr}#list-editor input{grid-column:1/-1}.schedule-actions{grid-template-columns:1fr 1fr}}
+    /* Final Kurly scale and image viewer */
+    :root{--kurly-950:#2d133d;--kurly-800:#4a1f67;--kurly-700:#5f2d87;--kurly-500:#8e62aa;--kurly-200:#d9c8e5;--kurly-100:#eee6f3;--kurly-50:#f8f4fa}
+    .hero{background:var(--kurly-700)!important}.hero-facts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin-top:28px!important;border-top:1px solid rgba(255,255,255,.34);border-bottom:1px solid rgba(255,255,255,.34)}
+    .hero-facts span{display:block!important;min-height:0!important;padding:13px 12px!important;border:0!important;border-right:1px solid rgba(255,255,255,.25)!important;border-radius:0!important;background:transparent!important;color:#fff!important;font-size:14px!important;text-align:center}.hero-facts span:last-child{border-right:0!important}
+    .quick-nav a:hover,.quick-nav a:focus-visible{color:var(--kurly-700)!important}.quick-nav a::after{content:"";display:block;height:2px;margin-top:-2px;background:transparent}.quick-nav a:hover::after{background:var(--kurly-700)}
+    .zoomable{cursor:zoom-in}.zoomable:hover{filter:brightness(.96)}
+    .image-viewer[hidden]{display:none!important}.image-viewer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);touch-action:none}
+    .image-viewer-stage{width:100%;height:100%;display:grid;place-items:center;overflow:hidden}.image-viewer img{display:block;max-width:min(92vw,1200px);max-height:88vh;object-fit:contain;transform:translate(var(--pan-x,0),var(--pan-y,0)) scale(var(--zoom,1));transform-origin:center;transition:transform .16s ease-out;user-select:none;-webkit-user-drag:none}
+    .viewer-controls{position:fixed;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(20,20,20,.78);backdrop-filter:blur(12px)}
+    .viewer-controls button,.viewer-close{width:46px;height:46px;border:1px solid rgba(255,255,255,.42);border-radius:50%;background:#111;color:#fff;font-size:22px;cursor:pointer}.viewer-close{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));right:16px;font-size:0}.viewer-close::before,.viewer-close::after{content:"";position:absolute;left:13px;top:22px;width:20px;height:2px;background:#fff}.viewer-close::before{transform:rotate(45deg)}.viewer-close::after{transform:rotate(-45deg)}
+    @media(max-width:760px){.hero-facts{grid-template-columns:repeat(2,1fr)!important}.hero-facts span:nth-child(2){border-right:0!important}.hero-facts span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)!important}.image-viewer img{max-width:96vw;max-height:82vh}}
   </style>
 </head>
 <body>
@@ -283,7 +294,7 @@
 
     <section id="events">
       <h2>컬리 공식 이미지로<br>이벤트를 미리 봅니다.</h2>
-      <p class="sub">이미지를 누르면 컬리 뉴스룸 원문으로 이동합니다. 토요일에 바로 확인할 내용만 골라 모았습니다.</p>
+      <p class="sub">이미지를 누르면 화면 안에서 크게 볼 수 있습니다. 각 카드의 버튼으로 공식 원문을 열 수 있습니다.</p>
       <div class="event-gallery">
         <article class="event-story featured">
           <a href="https://newsroom.kurlycorp.com/k-kurly-food-festa-2026-guide/" target="_blank" rel="noopener"><img src="assets/event-key-visual.jpg" width="1500" height="1060" alt="컬리푸드페스타 2026 공식 키비주얼"></a>
@@ -312,7 +323,6 @@
         <article class="card"><span class="tag">줄</span><h3>이벤트 줄과 시식 줄을 구분</h3><p>현장에서는 두 줄이 섞이는 사례가 있었습니다. 서기 전에 “시식만 가능한지, 이벤트 전체 줄인지” 직원에게 확인하면 시간을 아낄 수 있습니다.</p></article>
         <article class="card"><span class="tag">주차</span><h3>09:30에는 비교적 수월했던 사례</h3><p>첫날 평일 09:30 지하주차는 수월했다는 후기입니다. 행사·전기차 별도 할인은 없었다고 하며, 공개 안내 기준 최초 30분 2,000원·이후 15분당 1,000원·일 최대 45,000원입니다.</p></article>
         <article class="card"><span class="tag">퇴장</span><h3>호텔 쪽 엘리베이터</h3><p>주차 정산 후 1층 메인 티켓 부스 옆 호텔 쪽 유리문으로 들어가면 엘리베이터 5대가 있어 행사장 쪽보다 한산했다는 첫날 방문자 팁이 있습니다.</p></article>
-        <article class="card"><span class="tag">사진</span><h3>트리는 입장 직후 피하기</h3><p>입장 때 사진 인파가 몰립니다. 부스 두세 줄을 먼저 본 뒤 찍거나, 13시대 출구 이동 전에 찍는 편이 낫습니다.</p></article>
         <article class="card"><span class="tag">쿠킹쇼</span><h3>보려면 20분 전 중앙 이동</h3><p>무대 앞이 일찍 찼다는 후기가 있습니다. 단, 쿠킹쇼를 보면 부스 3~5곳을 포기해야 할 수 있으므로 최우선일 때만 시간을 고정하세요.</p></article>
         <article class="card"><span class="tag">구매</span><h3>현장 운반보다 앱 주문</h3><p>부스 QR로 특가 상품을 컬리 앱에 담을 수 있습니다. 시식 후 제품명과 QR을 저장해 두면 무거운 제품을 직접 들고 다니지 않아도 됩니다.</p></article>
       </div>
@@ -335,6 +345,11 @@
   </main>
 
   <footer><div class="wrap">lalala · 2026.12.18 조사·제작</div></footer>
+  <div class="image-viewer" id="image-viewer" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+    <button class="viewer-close" type="button" aria-label="이미지 닫기"></button>
+    <div class="image-viewer-stage"><img alt="" draggable="false"></div>
+    <div class="viewer-controls" aria-label="이미지 확대 축소"><button type="button" data-zoom="out" aria-label="축소">−</button><button type="button" data-zoom="reset" aria-label="원래 크기">1</button><button type="button" data-zoom="in" aria-label="확대">＋</button></div>
+  </div>
   <script>
     (() => {
       const key = 'kurly-festa-2026-list-v3';
@@ -419,6 +434,25 @@
         document.getElementById('checklist').scrollIntoView({behavior:'smooth',block:'start'});
       }));
       setEditMode(false);
+
+      const viewer = document.getElementById('image-viewer');
+      const viewerImage = viewer.querySelector('img');
+      let zoom = 1, panX = 0, panY = 0, dragging = false, startX = 0, startY = 0;
+      const applyViewerTransform = () => { viewerImage.style.setProperty('--zoom', zoom); viewerImage.style.setProperty('--pan-x', `${panX}px`); viewerImage.style.setProperty('--pan-y', `${panY}px`); };
+      const resetViewer = () => { zoom = 1; panX = 0; panY = 0; applyViewerTransform(); };
+      const closeViewer = () => { viewer.hidden = true; document.body.style.overflow = ''; viewerImage.src = ''; };
+      document.querySelectorAll('.hero-visual img,.map-shell img,.schedule-card img,.event-story img,.photo-grid img,.route-figure img').forEach(image => {
+        image.classList.add('zoomable'); image.setAttribute('title','눌러서 크게 보기');
+        image.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); viewerImage.src = image.currentSrc || image.src; viewerImage.alt = image.alt; resetViewer(); viewer.hidden = false; document.body.style.overflow = 'hidden'; viewer.querySelector('.viewer-close').focus(); });
+      });
+      viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
+      viewer.addEventListener('click', event => { if (event.target === viewer || event.target.classList.contains('image-viewer-stage')) closeViewer(); });
+      viewer.querySelectorAll('[data-zoom]').forEach(button => button.addEventListener('click', () => { const action = button.dataset.zoom; zoom = action === 'reset' ? 1 : Math.min(4, Math.max(.6, zoom + (action === 'in' ? .25 : -.25))); if (action === 'reset') { panX = 0; panY = 0; } applyViewerTransform(); }));
+      viewer.addEventListener('wheel', event => { event.preventDefault(); zoom = Math.min(4, Math.max(.6, zoom + (event.deltaY < 0 ? .15 : -.15))); applyViewerTransform(); }, {passive:false});
+      viewerImage.addEventListener('pointerdown', event => { dragging = true; startX = event.clientX - panX; startY = event.clientY - panY; viewerImage.setPointerCapture(event.pointerId); });
+      viewerImage.addEventListener('pointermove', event => { if (!dragging || zoom <= 1) return; panX = event.clientX - startX; panY = event.clientY - startY; applyViewerTransform(); });
+      viewerImage.addEventListener('pointerup', () => { dragging = false; });
+      document.addEventListener('keydown', event => { if (!viewer.hidden && event.key === 'Escape') closeViewer(); });
 
     })();
   </script>

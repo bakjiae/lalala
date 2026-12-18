@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#ffffff">
 <title>Drama Watchlist</title>
 <style>
   :root {
@@ -329,7 +329,7 @@
   }
 </style>
 <style>
-:root{--bg:#f3f3f0;--ink:#111;--muted:#666660;--rule:#d4d4cf;--rule-strong:#111;--accent:#315bff;--accent-soft:#dce5ff;--serif:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
+:root{--bg:#fff;--ink:#111;--muted:#666;--rule:#dedede;--rule-strong:#111;--accent:#111;--accent-soft:#e9e9e9;--serif:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
 body{font-size:15px;line-height:1.5;background:var(--bg);letter-spacing:-.012em}
 ::selection{background:var(--ink);color:#fff}
 .page{max-width:1240px;padding:24px 24px 42px}
@@ -344,7 +344,7 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
 .poster-card::after{content:"봤어요";position:absolute;inset:10px 10px auto auto;background:#fff;color:#111;border-radius:999px;padding:6px 9px;font-size:10px;opacity:0;transform:translateY(-5px);transition:.25s}
 .page:has(#d02:checked) .poster-d02::after,.page:has(#d06:checked) .poster-d06::after,.page:has(#d07:checked) .poster-d07::after,.page:has(#d28:checked) .poster-d28::after,.page:has(#d29:checked) .poster-d29::after,.page:has(#d50:checked) .poster-d50::after{opacity:1;transform:none}
 .page:has(#d02:checked) .poster-d02 img,.page:has(#d06:checked) .poster-d06 img,.page:has(#d07:checked) .poster-d07 img,.page:has(#d28:checked) .poster-d28 img,.page:has(#d29:checked) .poster-d29 img,.page:has(#d50:checked) .poster-d50 img{filter:saturate(.15) brightness(.78)}
-.record{order:3;position:sticky;top:0;z-index:5;margin-top:64px;padding:14px 0;background:rgba(243,243,240,.94);backdrop-filter:blur(12px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:auto 1fr auto}.record-label{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted)}.record-count{font-family:var(--sans);font-size:20px;font-weight:650}.bar{height:5px;border-radius:5px}.pct{font-family:var(--sans)}
+.record{order:3;position:sticky;top:0;z-index:5;margin-top:64px;padding:14px 0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);grid-template-columns:auto 1fr auto}.record-label{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted)}.record-count{font-family:var(--sans);font-size:20px;font-weight:650}.bar{height:5px;border-radius:5px}.pct{font-family:var(--sans)}
 .reset{font-family:var(--sans);font-size:11px;letter-spacing:0;border:1px solid var(--ink);border-radius:999px;padding:8px 13px;min-height:38px;transition:background .2s,color .2s}.reset:hover{background:var(--ink);color:#fff}
 .nojs{order:4}.page #sections{order:5;margin-top:52px}.section{margin-top:44px}.section-head{border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:0}.section-title{font-family:var(--sans);font-size:17px;letter-spacing:-.025em;font-weight:660}.section-meta{font-family:var(--sans);letter-spacing:0;font-size:12px}.list{grid-template-columns:repeat(3,1fr);gap:0 24px}.item label{min-height:52px;padding:12px 0;gap:11px}.item input{width:20px;height:20px;border-radius:50%}.item input::after{width:10px;height:10px;border-radius:50%;background:var(--accent)}.title{font-size:14px}.num{font-family:var(--sans);font-size:11px}
 .colophon{order:6;font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:11px;margin-top:60px;padding-top:18px}.shot{z-index:20}.shot button{color:#fff;border-color:#fff}
@@ -353,6 +353,18 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
  .record{margin-top:42px;padding:12px 16px;grid-template-columns:1fr auto;gap:9px 12px}.bar-wrap{grid-column:1/-1;grid-row:2}.actions{gap:6px}.reset{padding:7px 11px}.page #sections{margin-top:30px;padding:0 16px}.section{margin-top:38px}.list{grid-template-columns:1fr}.item label{min-height:52px}.num{display:block;width:2em}.title{font-size:15px}.colophon{margin:52px 16px 0}.nojs{margin:12px 16px 0}
 }
 @media(prefers-reduced-motion:reduce){.poster-card img,.poster-card::after{transition:none!important}}
+</style>
+<style>
+.poster-feature{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:36px}.poster-card,.poster-card:nth-child(even),.poster-card:nth-child(3){margin-top:0}.poster-card::after{content:"✓ 봤어요"}
+.poster-d06 img{transform:scale(1.09)}.poster-d06:hover img{transform:scale(1.12)}
+body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.title{font-size:14px}.record-count{font-size:20px}.section-meta,.num,.pct{font-size:12px}
+.page #sections{margin-top:42px}.section{margin-top:46px}.section-head{margin-bottom:10px}
+.list{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.item{border:0;min-width:0}.item label{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;aspect-ratio:2/3;min-height:0;padding:10px;border:1px solid #111;border-radius:10px;background:#fff;overflow:hidden}.item:nth-child(4n+2) label{background:#dfe6ff}.item:nth-child(4n+3) label{background:#ffd04a}.item:nth-child(4n+4) label{background:#111;color:#fff}.item .num{position:relative;z-index:2;width:auto;color:inherit;font-size:11px}.item input{position:absolute;z-index:3;top:10px;right:10px;width:20px;height:20px;background:rgba(255,255,255,.9)}.item .title{position:relative;z-index:2;font-size:13px;font-weight:700;line-height:1.35;color:inherit;text-decoration:none}.item label:has(input:checked)::after{content:"✓";position:absolute;z-index:4;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#315bff;color:#fff;font-size:20px;font-weight:800}.item label:has(input:checked){outline:3px solid #315bff;outline-offset:-3px}.item input:checked~.title{color:inherit;text-decoration:none;opacity:.58}
+.item:has(#d02) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/goblin.webp")}.item:has(#d06) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/mr-sunshine.webp")}.item:has(#d07) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/my-mister.webp")}.item:has(#d28) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/woo-young-woo.webp")}.item:has(#d29) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/the-glory-optimized.webp")}.item:has(#d50) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/tangerines.webp")}.item:has(#d02) label,.item:has(#d06) label,.item:has(#d07) label,.item:has(#d28) label,.item:has(#d29) label,.item:has(#d50) label{background-size:cover;background-position:center;color:#fff}
+.item:has(#d06) label{background-size:110% auto}
+@media(max-width:680px){.poster-feature{padding:0 16px;grid-template-columns:repeat(3,1fr);overflow:visible;gap:6px}.poster-card{width:auto}.page #sections{padding:0 12px}.list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.item label{padding:8px}.item input{top:8px;right:8px;width:18px;height:18px}.item .title{font-size:14px}.item .num{display:block;font-size:12px}.section-title{font-size:16px}.actions .reset{min-height:44px}}
+.poster-feature{grid-template-columns:1.1fr .8fr 1.12fr .82fr 1.05fr .85fr;gap:7px;align-items:start}.poster-card:nth-child(even){margin-top:58px}.poster-card:nth-child(3){margin-top:18px}
+@media(max-width:680px){.poster-feature{grid-template-columns:repeat(6,42vw);gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.poster-card{scroll-snap-align:start}.poster-card:nth-child(even),.poster-card:nth-child(3){margin-top:28px}}
 </style>
 </head>
 <body>
@@ -399,7 +411,7 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
         <li class="item"><label for="d09"><span class="num">09</span><input type="checkbox" id="d09" data-key="손 the guest"><span class="title">손 the guest</span></label></li>
         <li class="item"><label for="d18"><span class="num">18</span><input type="checkbox" id="d18" data-key="슬기로운 의사생활"><span class="title">슬기로운 의사생활</span></label></li>
       </ul>
-      <div class="section-head"><h2 class="section-title">SIGNATURE DRAMAS</h2><span class="section-meta" data-total="18"></span></div>
+      <div class="section-head"><h2 class="section-title">시작하기 좋은 명작</h2><span class="section-meta" data-total="18"></span></div>
     </section>
     <section class="section">
       <ul class="list">
@@ -422,7 +434,7 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
         <li class="item"><label for="d27"><span class="num">27</span><input type="checkbox" id="d27" data-key="그 해 우리는"><span class="title">그 해 우리는</span></label></li>
         <li class="item"><label for="d36"><span class="num">36</span><input type="checkbox" id="d36" data-key="무빙"><span class="title">무빙</span></label></li>
       </ul>
-      <div class="section-head"><h2 class="section-title">POPULAR SERIES</h2><span class="section-meta" data-total="18"></span></div>
+      <div class="section-head"><h2 class="section-title">많이 본 인기작</h2><span class="section-meta" data-total="18"></span></div>
     </section>
     <section class="section">
       <ul class="list">
@@ -446,13 +458,13 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
         <li class="item"><label for="d55"><span class="num">55</span><input type="checkbox" id="d55" data-key="폭군의 셰프"><span class="title">폭군의 셰프</span></label></li>
         <li class="item"><label for="d46"><span class="num">46</span><input type="checkbox" id="d46" data-key="피라미드 게임"><span class="title">피라미드 게임</span></label></li>
       </ul>
-      <div class="section-head"><h2 class="section-title">RECENT HITS</h2><span class="section-meta" data-total="19"></span></div>
+      <div class="section-head"><h2 class="section-title">최근 화제작</h2><span class="section-meta" data-total="19"></span></div>
     </section>
   </div>
 
-  <section class="record" aria-label="My watch record">
+  <section class="record" aria-label="시청 기록">
     <div class="record-left">
-      <span class="record-label">My Watch Record</span>
+      <span class="record-label">시청 기록</span>
       <span class="record-count"><span id="done"></span><span class="of"> / <span id="total">55</span></span></span>
     </div>
     <div class="bar-wrap">
@@ -462,8 +474,8 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
       <span class="pct js-only" id="pct">0%</span>
     </div>
     <div class="actions">
-      <button type="button" class="reset js-only" id="save">SAVE IMAGE</button>
-      <button type="reset" class="reset" id="reset">RESET</button>
+      <button type="button" class="reset js-only" id="save">이미지 저장</button>
+      <button type="reset" class="reset" id="reset">전체 해제</button>
     </div>
   </section>
   <p class="nojs" id="nojs">이 화면에서는 체크가 저장되지 않습니다. 체크 저장과 이미지 저장은 Safari나 Chrome에서 열었을 때만 됩니다.</p>
@@ -538,7 +550,7 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
   });
 
   // ---------- Save as image (drawn on canvas, no external library) ----------
-  var C = { bg: "#f6f1e7", ink: "#2b2825", muted: "#8a8178", rule: "#d9d0c2", accent: "#8a5a3b", soft: "#e6d9c8" };
+  var C = { bg: "#ffffff", ink: "#111111", muted: "#666666", rule: "#dedede", accent: "#315bff", soft: "#dfe6ff" };
   var SERIF = '"Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", Georgia, serif';
   var SANS = '-apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", sans-serif';
 
@@ -686,6 +698,113 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
     return cv;
   }
 
+  function loadCanvasImage(src) {
+    return new Promise(function (resolve) {
+      if (!src) { resolve(null); return; }
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  function drawCover(ctx, img, x, y, w, h) {
+    var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    var sw = w / scale, sh = h / scale;
+    var sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr); ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxWidth, maxLines) {
+    var words = text.split(" "), lines = [], line = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+      else { lines.push(line); line = words[i]; }
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      while (ctx.measureText(lines[maxLines - 1] + "…").width > maxWidth) lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1);
+      lines[maxLines - 1] += "…";
+    }
+    return lines;
+  }
+
+  function renderBingoImage() {
+    var W = 900, P = 24, GAP = 12, COLS = 3;
+    var tileW = (W - P * 2 - GAP * (COLS - 1)) / COLS;
+    var tileH = Math.round(tileW * 1.5);
+    var headerH = 214, sectionHeadH = 74, sectionGap = 28;
+    var H = headerH + 40;
+    SECTIONS.forEach(function (sec) { H += sectionHeadH + Math.ceil(sec.boxes.length / COLS) * (tileH + GAP) + sectionGap; });
+    H += 54;
+
+    var labels = boxes.map(function (b) { return b.closest("label"); });
+    var sources = labels.map(function (label) {
+      var bg = window.getComputedStyle(label).backgroundImage || "";
+      var matches = bg.match(/url\(["']?([^"')]+)["']?\)/g);
+      if (!matches || !matches.length) return "";
+      var raw = matches[matches.length - 1].replace(/^url\(["']?|["']?\)$/g, "");
+      try { return new URL(raw, window.location.href).href; } catch (e) { return raw; }
+    });
+
+    return Promise.all(sources.map(loadCanvasImage)).then(function (images) {
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = "alphabetic";
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      ctx.fillStyle = "#111"; ctx.font = "700 40px " + SANS; ctx.fillText("드라마 시청 목록", P, 62);
+      ctx.fillStyle = "#666"; ctx.font = "22px " + SANS; ctx.fillText("2016—2026 · 보고 싶은 한국 드라마 55편", P, 99);
+      ctx.fillStyle = "#111"; ctx.font = "700 34px " + SANS; ctx.textAlign = "right"; ctx.fillText(done + " / " + total, W - P, 65); ctx.textAlign = "left";
+      ctx.fillStyle = "#e7e7e7"; ctx.fillRect(P, 137, W - P * 2, 8);
+      ctx.fillStyle = "#111"; ctx.fillRect(P, 137, (W - P * 2) * (done / total), 8);
+      ctx.fillStyle = "#777"; ctx.font = "20px " + SANS; ctx.fillText("체크한 목록은 저장 시점의 상태로 표시됩니다.", P, 184);
+
+      var palette = ["#ffffff", "#dfe6ff", "#111111", "#ffffff", "#ffd04a", "#111111"];
+      var globalIndex = 0, imageIndex = 0, y = headerH;
+      SECTIONS.forEach(function (sec) {
+        var secDone = sec.boxes.filter(function (b) { return b.checked; }).length;
+        ctx.fillStyle = "#111"; ctx.font = "700 28px " + SANS; ctx.fillText(sec.title, P, y + 34);
+        ctx.fillStyle = "#666"; ctx.font = "20px " + SANS; ctx.textAlign = "right"; ctx.fillText(secDone + " / " + sec.boxes.length, W - P, y + 34); ctx.textAlign = "left";
+        ctx.fillStyle = "#111"; ctx.fillRect(P, y + 54, W - P * 2, 2); y += sectionHeadH;
+        sec.boxes.forEach(function (b, i) {
+          var col = i % COLS, row = Math.floor(i / COLS), x = P + col * (tileW + GAP), ty = y + row * (tileH + GAP);
+          var label = labels[imageIndex], img = images[imageIndex], isDark = palette[globalIndex % palette.length] === "#111111";
+          ctx.save(); roundRect(ctx, x, ty, tileW, tileH, 14); ctx.clip();
+          ctx.fillStyle = palette[globalIndex % palette.length]; ctx.fillRect(x, ty, tileW, tileH);
+          if (img) {
+            drawCover(ctx, img, x, ty, tileW, tileH);
+            var grad = ctx.createLinearGradient(0, ty + tileH * .38, 0, ty + tileH); grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,.86)");
+            ctx.fillStyle = grad; ctx.fillRect(x, ty, tileW, tileH); isDark = true;
+          }
+          ctx.fillStyle = isDark ? "#fff" : "#111"; ctx.font = "22px " + SANS; ctx.fillText(pad(globalIndex + 1), x + 18, ty + 34);
+          ctx.font = "700 24px " + SANS; var lines = wrapText(ctx, b.getAttribute("data-key"), tileW - 36, 3);
+          for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], x + 18, ty + tileH - 24 - (lines.length - 1 - li) * 32);
+          ctx.restore();
+          ctx.strokeStyle = "#111"; ctx.lineWidth = 2; roundRect(ctx, x + 1, ty + 1, tileW - 2, tileH - 2, 13); ctx.stroke();
+          ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.beginPath(); ctx.arc(x + tileW - 27, ty + 27, 17, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#111"; ctx.lineWidth = 2; ctx.stroke();
+          if (b.checked) {
+            ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(x + tileW / 2, ty + tileH / 2, 42, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#fff"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x + tileW / 2 - 18, ty + tileH / 2); ctx.lineTo(x + tileW / 2 - 4, ty + tileH / 2 + 14); ctx.lineTo(x + tileW / 2 + 21, ty + tileH / 2 - 17); ctx.stroke();
+          }
+          globalIndex++; imageIndex++;
+        });
+        y += Math.ceil(sec.boxes.length / COLS) * (tileH + GAP) + sectionGap;
+      });
+      ctx.fillStyle = "#111"; ctx.fillRect(P, H - 52, W - P * 2, 2); ctx.fillStyle = "#666"; ctx.font = "18px " + SANS; ctx.fillText("PERSONAL WATCH RECORD", P, H - 20);
+      return cv;
+    });
+  }
+
   function fileName() {
     var d = new Date();
     return "drama-watchlist-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".png";
@@ -725,7 +844,8 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
     saveBtn.disabled = true;
     var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     ready.then(function () {
-      var cv = renderImage();
+      return renderBingoImage();
+    }).then(function (cv) {
       cv.toBlob(function (blob) {
         saveBtn.disabled = false;
         if (!blob) { showOverlay(cv.toDataURL("image/png")); return; }
@@ -740,7 +860,7 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
           download(blob);
         }
       }, "image/png");
-    });
+    }).catch(function () { saveBtn.disabled = false; });
   });
 
   // Keep state in sync when the page is restored from bfcache (iOS Safari)
