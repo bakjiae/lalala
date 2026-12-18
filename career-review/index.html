@@ -35,7 +35,8 @@ header{padding-top:28px;padding-bottom:0;display:grid;grid-template-columns:180p
 .local,.eyebrow{display:none}
 header h1{grid-column:2;font-size:24px;line-height:1.22;letter-spacing:-.045em;margin:70px 0 18px;max-width:620px}
 .intro{grid-column:2;font-size:17px;color:var(--ink);max-width:680px;line-height:1.6}
-.meta{grid-column:2;font-size:12px;padding:10px 0 42px;color:var(--muted)}
+.meta{grid-column:2;font-size:12px;padding:10px 0 0;color:var(--muted)}
+.review-credit{grid-column:2;max-width:680px;margin:18px 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#444;font-size:14px;line-height:1.6}.review-credit strong{display:inline-block;margin-right:8px;color:#111}
 .hero-visual{grid-column:1/-1;margin-top:12px;min-height:330px;background:#111;color:#fff;padding:28px;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:0;align-items:end;overflow:hidden}
 .hero-visual>p{font-size:22px;line-height:1.25;letter-spacing:-.045em;align-self:start;max-width:360px;margin:0}
 .hero-step{min-height:180px;background:transparent;border-top:1px solid #555;border-right:1px solid #555;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
@@ -170,7 +171,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 .post-it:nth-child(3) .icon{color:#7b5c00;background:linear-gradient(135deg,#ffe9a1,#ffd04a)}
 .artifact-row>div{box-shadow:none}.chart-cell.is-on{background:#dfe6ff}
 .evidence-title{margin:0 0 12px;font-size:20px}.evidence-intro{margin:0 0 20px;color:var(--muted)}
-.evidence-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}.evidence-number{min-width:0;min-height:210px;padding:22px;border-radius:14px;background:#eee7fb;color:#4a3370;display:flex;flex-direction:column;justify-content:space-between}.evidence-number:nth-child(2){background:#dfe6ff;color:#18255f}.evidence-number span{font-size:14px;font-weight:750;opacity:.78}.evidence-number strong{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.04em}.evidence-number p{margin:14px 0 0;font-size:14px;line-height:1.6;color:inherit;overflow-wrap:anywhere}.evidence-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.evidence-scope article{min-width:0;padding:20px;background:#fff}.evidence-scope b{display:block;margin-bottom:8px;font-size:16px}.evidence-scope p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.evidence-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}.evidence-number{min-width:0;min-height:210px;padding:22px;border-radius:14px;background:#eee7fb;color:#4a3370;display:flex;flex-direction:column;justify-content:space-between}.evidence-number:nth-child(2){background:#dfe6ff;color:#18255f}.evidence-number:nth-child(3){background:#e2f2eb;color:#235847}.evidence-number:nth-child(4){background:#fff0bf;color:#6b4c00}.evidence-number span{font-size:14px;font-weight:750;opacity:.78}.evidence-number strong{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.04em}.evidence-number p{margin:14px 0 0;font-size:14px;line-height:1.6;color:inherit;overflow-wrap:anywhere}.evidence-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.evidence-scope article{min-width:0;padding:20px;background:#fff}.evidence-scope b{display:block;margin-bottom:8px;font-size:16px}.evidence-scope p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
 @media(max-width:1100px){.report-overview{display:block;margin-bottom:28px}.report-overview>div,.report-overview>div:nth-child(even){padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.report-overview>div:last-child{border-bottom:0}.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}.evidence-numbers,.evidence-scope{grid-template-columns:1fr}.evidence-number{min-height:150px}}
 .detail-nav{background:#fff!important;margin-bottom:34px!important}
 #change{border-top:0}
@@ -200,6 +201,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 <h1>업무 방식과 생산성 변화 분석</h1>
 <p class="intro">현재 일을 처리하는 방식, 부족한 점, AI 도입 이후 달라진 점과 앞으로 발전시킬 과제를 업무 기록을 바탕으로 정리했다.</p>
 <p class="meta">2026년 12월 17일 작성 · 기록 기반 업무 회고</p>
+<p class="review-credit"><strong>작성 방식</strong>GPT가 초안과 화면을 만들고 Claude가 업무 기록과 산출물을 다시 대조했다. 두 결과를 합친 뒤 계획, AI 처리, 다른 담당자의 수행을 본인의 완료 성과와 구분해 정리했다.</p>
 <dl class="report-overview" aria-label="분석 개요">
  <div><dt>분석 기간</dt><dd>2026.10.23–12.17</dd></div>
  <div><dt>분석 목적</dt><dd>AI 도입 뒤 달라진 업무 범위와 아직 증명되지 않은 생산성 효과를 구분한다.</dd></div>
@@ -220,7 +222,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 
 <section id="summary">
 <h2>결론</h2>
-<p class="summary">이 기간에는 하나의 프로젝트보다 서로 다른 일을 동시에 다뤘다. 예약 개선과 수업 전 환경 점검처럼 제품 흐름을 바꾸는 기획을 맡았고, 환경 점검은 1차 범위를 개발에 전달했다. 경쟁 서비스 체험과 평가 결과 검증에서는 참여자 일정, 안내와 제출 상태를 운영했다. 체험 결과는 24개 개선 과제로 정리해 다른 부서와 공유했고, 그중 예약 개선이 다음 기획으로 이어졌다. 매일 수업 녹음과 로그에서 사람이 확인해야 할 수업을 찾는 분석 체계를 AI와 함께 만들고, 결과를 검수하며 판단 기준을 고쳤다. AI로 혼자 다룰 수 있는 자료와 산출물의 범위는 넓어졌지만, 결과를 검수하고 오류를 바로잡는 일도 새로 생겼다. 작업 시간을 같은 기준으로 기록하지 않아 일이 얼마나 빨라졌는지는 아직 말할 수 없다.</p>
+<p class="summary">이 기간에는 여러 프로젝트와 운영 업무가 겹쳤다. 예약 개선과 수업 전 환경 점검처럼 제품 흐름을 바꾸는 기획을 맡았고, 환경 점검은 1차 범위를 개발에 전달했다. 경쟁 서비스 체험과 평가 결과 검증에서는 참여자 일정, 안내와 제출 상태를 운영했다. 체험 결과는 24개 개선 과제로 정리해 다른 부서와 공유했고, 그중 예약 개선이 다음 기획으로 이어졌다. 매일 수업 녹음과 로그에서 사람이 확인해야 할 수업을 찾는 분석 체계를 AI와 함께 만들고, 결과를 검수하며 판단 기준을 고쳤다. AI를 활용하면서 혼자 다룰 수 있는 자료와 산출물의 범위는 넓어졌지만, 결과를 검수하고 오류를 바로잡는 일도 새로 생겼다. 작업 시간을 같은 기준으로 기록하지 않아 일이 얼마나 빨라졌는지는 아직 말할 수 없다.</p>
 <div class="table-wrap" style="margin-top:22px"><table>
 <thead><tr><th>질문</th><th>현재 기록에서 확인되는 답</th></tr></thead>
 <tbody>
@@ -261,11 +263,11 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 <h2>익명화한 업무 사례</h2>
 <p class="summary">회사와 서비스 이름만 가렸다. 업무의 범위와 판단 과정은 축약하지 않았다.</p>
 <div class="grid">
-<article class="card"><div class="label">자사 · 예약 UIUX 개선</div><h3>시간을 먼저 고르는 예약 시안을 만들었다</h3><p>현재 흐름을 정리하고 자동 배정과 직접 선택을 나눴다. 선택·확인·완료 화면과 보조 추천의 데이터 한계를 시안에 표시했으며, 현재는 기획 리뷰 단계다. 실패·예외 상태와 구현 완료는 아직 확인되지 않았다.</p></article>
+<article class="card"><div class="label">자사 · 예약 UIUX 개선</div><h3>시간을 먼저 고르는 예약 시안을 만들었다</h3><p>기존 예약 흐름을 정리하고 자동 배정과 직접 선택을 나눴다. 선택·확인·완료 화면과 보조 추천의 데이터 한계를 시안에 표시했으며, 현재는 기획 리뷰 단계다. 실패·예외 상태와 구현 완료는 아직 확인되지 않았다.</p></article>
 <article class="card"><div class="label">자사 · 수업 전 환경 점검</div><h3>관찰한 문제를 제품 기획으로 연결했다</h3><p>수업 분석에서 반복해서 확인한 연결 문제를 바탕으로 네트워크와 오디오를 미리 점검하는 흐름을 설계했다. 안내와 1차 범위를 정리해 12월 16일 개발에 전달했으며 구현·배포 여부는 아직 확인되지 않았다.</p></article>
 <article class="card"><div class="label">M사·R사 · 체험 운영</div><h3>일정 누락과 실제 미진행을 구분했다</h3><p>서비스별 예약 방식, 준비 시간, 회의실, 녹화와 설문 상태를 관리했다. R사는 변경 시점에 따라 수강권 처리 기준이 달라지는 점을 안내했고, 캘린더에서 일정이 사라진 것만으로 예약 취소나 미수강을 단정하지 않았다.</p></article>
 <article class="card"><div class="label">평가 결과 · 신뢰도 검증 운영</div><h3>계획서부터 응시 현황까지 관리했다</h3><p>검증 계획과 개발 요청을 정리하고 모집, 수강권 지급, 응시·설문 현황을 추적했다. 녹음 25회는 사람이 청취한 결과가 아니라 파일 길이와 발화 구간을 자동 측정한 자료이며, 점수 정확성의 최종 검증은 끝나지 않았다.</p></article>
-<article class="card"><div class="label">OPIc · 문항 QA 체계</div><h3>사람 검수 결과로 AI 검수 기준을 다시 만들었다</h3><p>검증용 고정 세트 28콤보·78문항을 구성하고 QA 가이드와 전체 계획을 작성했다. 휴먼 검수는 다른 담당자가 수행했으며, 그 결과를 바탕으로 AI QA를 다시 설계하고 최종본 전달과 적용 여부를 확인했다.</p></article>
+<article class="card"><div class="label">OPIc · 문항 QA 체계</div><h3>사람 검수 결과로 AI 검수 기준을 다시 만들었다</h3><p>검증용 고정 세트 28콤보·78문항을 구성하고 QA 가이드와 전체 계획을 작성했다. 휴먼 검수는 다른 담당자가 수행했다. 그 결과를 바탕으로 AI QA를 다시 설계하고 최종본 전달과 적용 여부를 확인했다.</p></article>
 <article class="card"><div class="label">수업 분석 · 일일 보고</div><h3>AI가 찾은 후보를 사람이 판단하는 구조로 바꿨다</h3><p>녹음과 로그에서 확인이 필요한 수업을 찾고, 화자 오인과 시각 모순을 검수하며 기준을 고쳤다. 날짜별 보고와 통합 대시보드를 운영했으며 분석 정확도와 문제 해결 효과는 아직 측정하지 않았다.</p></article>
 <article class="card"><div class="label">경쟁 서비스 · 개선 과제</div><h3>체험 결과를 다음 기획으로 연결했다</h3><p>직접 체험과 동료 체험 자료를 비교해 개선 과제를 정리하고 다른 부서와 공유했다. 정리한 24건에는 실행 전 과제가 포함되며, 그중 예약 개선이 후속 기획으로 이어졌다.</p></article>
 <article class="card"><div class="label">고객사 대응 · 문서화</div><h3>제품 구조와 평가 근거를 전달 가능한 문서로 만들었다</h3><p>점수 문의 대응, OPIc 제작 과정, 방문용 질의응답과 채점 비용 시나리오를 정리했다. 문서 작성은 확인되지만 실제 고객사 전달 여부는 확인되지 않았다.</p></article>
@@ -285,11 +287,13 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
  <article><b>콘텐츠·검증</b><p>고정 문항 세트와 QA 기준을 만들고 다른 담당자의 사람 검수 결과를 AI 검수 방식에 반영했습니다.</p></article>
  <article><b>분석·자동화</b><p>수업 녹음과 로그에서 사람이 확인할 후보를 찾고, 오류를 검수해 일일 보고와 대시보드로 운영했습니다.</p></article>
 </div>
-<h3 class="evidence-title">비교 가능한 숫자는 두 개만 남겼다</h3>
-<p class="evidence-intro">성과나 정확도를 뜻하지 않는 처리량은 제외했다. 아래 숫자도 완료 효과가 아니라 기록에서 확인되는 정리·운영 범위다.</p>
+<h3 class="evidence-title">기록에서 확인한 처리량</h3>
+<p class="evidence-intro">처리량과 완료 효과를 구분해 표시했다. 숫자는 기록에서 확인되는 정리·운영·제작 범위이며, 성과나 정확도를 뜻하지 않는다.</p>
 <div class="evidence-numbers" aria-label="기록에서 확인한 업무 규모">
  <article class="evidence-number"><span>개선 과제 정리</span><div><strong>24건</strong><p>경쟁 서비스 체험과 미팅에서 정리해 다른 부서와 공유했습니다. 실제 실행 전 과제가 포함돼 있습니다.</p></div></article>
  <article class="evidence-number"><span>수업 분석 보고 운영</span><div><strong>18일치</strong><p>2026년 11월 30일부터 12월 17일까지 보고 파일이 남은 수업일 기준입니다. 처리 일수이며 분석 정확도나 해결 건수가 아닙니다.</p></div></article>
+ <article class="evidence-number"><span>검증용 고정 세트</span><div><strong>28콤보 · 78문항</strong><p>구성과 검수 기준을 작성한 범위입니다. 휴먼 검수는 다른 담당자가 맡았고, 결과를 바탕으로 AI QA를 다시 설계했습니다.</p></div></article>
+ <article class="evidence-number"><span>고객사 대응 문서</span><div><strong>3건</strong><p>제품 구조와 평가 근거를 설명하기 위한 지원 문서입니다. 작성은 끝났지만 실제 전달 여부는 확인되지 않았습니다.</p></div></article>
 </div>
 <p class="chart-note">자동으로 길이와 발화 구간만 측정한 녹음은 직접 검토 수에서 제외했다. 서로 다른 단위의 영상과 합산하지 않았고, 분석 기간 밖의 수행량과 계획 단계의 범위도 완료 수치로 쓰지 않았다.</p>
 </section>
