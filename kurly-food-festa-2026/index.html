@@ -170,7 +170,10 @@
     .visit-date{display:grid;place-items:center;align-content:center;min-height:74px;padding:8px;border-radius:8px;background:#f1e8f5;color:#5f2d87;text-align:center;line-height:1.05}
     .visit-date b{display:block;white-space:nowrap;overflow-wrap:normal;font-size:20px!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.visit-date span{margin-top:6px;color:#5f2d87!important;font-size:12px;font-weight:800}
     .visit-plan{min-width:0}.visit-plan>span{display:block;margin-bottom:3px;color:#6f6675!important;font-size:12px;font-weight:750}.visit-plan strong{display:block;font-size:17px;line-height:1.35}.visit-plan p{margin:4px 0 0;color:#5f2d87;font-size:14px;font-weight:750}
-    .notice{background:#fff2a8!important;border:0!important}.notice strong{background:#171717!important}
+    .notice{grid-template-columns:56px minmax(0,1fr)!important;gap:8px!important;align-items:center!important;padding:12px!important;background:#fff2a8!important;border:0!important}
+    .notice .time-badge{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;min-height:56px!important;border-radius:0!important;background:transparent!important;color:#2f2500!important}
+    .time-badge svg{display:block;width:56px;height:56px}.time-badge .clock-face{fill:#c99100}.time-badge .clock-mark{fill:none;stroke:#ffe26a;stroke-width:2.5;stroke-linecap:round}.time-badge text{fill:#2f2500;font:850 16px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em}
+    .notice p{padding:4px 8px 4px 6px!important;color:#3d3200!important}
     .chef-spotlight{background:#eee5f3!important;border:0!important}
     .check.is-active{background:#fff!important;border-color:#c9bfd0!important;box-shadow:none!important}
     .check:not(.is-active){background:rgba(255,255,255,.62)!important}
@@ -221,7 +224,7 @@
     <section id="before">
       <h2>09:30 도착은 좋습니다.<br>그 30분에 할 일이 있어요.</h2>
       <p class="sub">첫날 오전 실제 방문자도 09:30경 도착해 1층 티켓 부스에서 리플릿과 팔찌를 받았습니다. 개장 전부터 줄이 생겼으므로 사진 촬영보다 입장 준비를 우선하세요.</p>
-      <div class="notice"><strong>30</strong><p><b>입장 전 30분:</b> 티켓 바코드 열기 → 팔찌·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
+      <div class="notice"><strong class="time-badge" aria-label="입장 30분 전"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="clock-face" cx="28" cy="28" r="25"/><path class="clock-mark" d="M28 7v4M49 28h-4M28 49v-4M7 28h4"/><text x="28" y="33" text-anchor="middle">30m</text></svg></strong><p><b>입장 전 30분:</b> 티켓 바코드 열기 → 팔찌·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
       <div class="visit-fixed" aria-label="12월 19일 토요일 오전 방문 일정">
         <div class="visit-date" aria-hidden="true"><b>12.19</b><span>토요일</span></div>
         <div class="visit-plan"><span>오전 회차</span><strong>09:30 도착 · 10:00 입장</strong><p>10:30 정지선 셰프 쿠킹쇼</p></div>
