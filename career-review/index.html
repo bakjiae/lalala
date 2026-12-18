@@ -172,7 +172,10 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 .artifact-row>div{box-shadow:none}.chart-cell.is-on{background:#dfe6ff}
 .evidence-title{margin:0 0 12px;font-size:20px}.evidence-intro{margin:0 0 20px;color:var(--muted)}
 .evidence-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}.evidence-number{min-width:0;min-height:210px;padding:22px;border-radius:14px;background:#eee7fb;color:#4a3370;display:flex;flex-direction:column;justify-content:space-between}.evidence-number:nth-child(2){background:#dfe6ff;color:#18255f}.evidence-number:nth-child(3){background:#e2f2eb;color:#235847}.evidence-number:nth-child(4){background:#fff0bf;color:#6b4c00}.evidence-number span{font-size:14px;font-weight:750;opacity:.78}.evidence-number strong{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.04em}.evidence-number p{margin:14px 0 0;font-size:14px;line-height:1.6;color:inherit;overflow-wrap:anywhere}.evidence-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.evidence-scope article{min-width:0;padding:20px;background:#fff}.evidence-scope b{display:block;margin-bottom:8px;font-size:16px}.evidence-scope p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.prompt-verdict{margin:0 0 22px;padding:24px;border-radius:14px;background:#111;color:#fff;font-size:19px;line-height:1.55}.prompt-verdict span{display:block;margin-bottom:8px;color:#cfcfcf;font-size:12px;font-weight:750;letter-spacing:.08em}.ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:30px}.ability-card{min-width:0;padding:20px;border-radius:14px;background:#e2f2eb;color:#235847}.ability-card:nth-child(2){background:#dfe6ff;color:#18255f}.ability-card:nth-child(3){background:#eee7fb;color:#4a3370}.ability-card:nth-child(4){background:#fff0bf;color:#6b4c00}.ability-card span{display:inline-flex;margin-bottom:22px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.58);font-size:12px;font-weight:800}.ability-card h3{margin:0 0 8px;font-size:18px}.ability-card p{margin:0;color:inherit;font-size:14px;line-height:1.65}.prompt-observation{margin:0 0 30px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}.prompt-observation h3{margin-bottom:10px}.prompt-observation p:last-child{margin-bottom:0}.prompt-format{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}.prompt-row{display:grid;grid-template-columns:130px 1fr;min-width:0}.prompt-row+.prompt-row{border-top:1px solid var(--line)}.prompt-row b{padding:14px 16px;background:#f3f2ef;font-size:14px}.prompt-row p{margin:0;padding:14px 16px;font-size:14px}.prompt-example{margin-top:18px;padding:22px;border-radius:14px;background:#f3f2ef}.prompt-example span{display:block;margin-bottom:10px;color:var(--muted);font-size:12px;font-weight:750}.prompt-example p{margin:0;font-size:14px;line-height:1.7}
 @media(max-width:1100px){.report-overview{display:block;margin-bottom:28px}.report-overview>div,.report-overview>div:nth-child(even){padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.report-overview>div:last-child{border-bottom:0}.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}.evidence-numbers,.evidence-scope{grid-template-columns:1fr}.evidence-number{min-height:150px}}
+@media(max-width:700px){.ability-grid{grid-template-columns:1fr}.prompt-verdict{padding:20px;font-size:17px}.ability-card{padding:18px}.prompt-row{grid-template-columns:1fr}.prompt-row b{padding:11px 14px}.prompt-row p{padding:11px 14px}.prompt-example{padding:18px}}
+section{scroll-margin-top:0}
 .detail-nav{background:#fff!important;margin-bottom:34px!important}
 #change{border-top:0}
 </style>
@@ -217,12 +220,12 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 </header>
 <main>
 <nav class="detail-nav" aria-label="목차">
-<a href="#summary">결론</a><a href="#workflow">업무 방식</a><a href="#cases">업무 사례</a><a href="#change">변화</a><a href="#limits">부족한 점</a><a href="#next">발전 과제</a><a href="#plan">실행안</a><a href="#evidence">한계</a>
+<a href="#summary">결론</a><a href="#workflow">업무 방식</a><a href="#cases">업무 사례</a><a href="#change">변화</a><a href="#ai-use">AI 활용</a><a href="#limits">부족한 점</a><a href="#next">발전 과제</a><a href="#plan">실행안</a><a href="#evidence">한계</a>
 </nav>
 
 <section id="summary">
 <h2>결론</h2>
-<p class="summary">이 기간에는 여러 프로젝트와 운영 업무가 겹쳤다. 예약 개선과 수업 전 환경 점검처럼 제품 흐름을 바꾸는 기획을 맡았고, 환경 점검은 1차 범위를 개발에 전달했다. OPIc 문항은행 1세트는 1,200콤보·3,300여 문항으로 설계하고 제작했으며, 별도로 검증에 쓸 28콤보·78문항의 고정 세트를 구성했다. 경쟁 서비스 체험과 평가 결과 검증에서는 참여자 일정, 안내와 제출 상태를 운영했다. 체험 결과는 24개 개선 과제로 정리해 다른 부서와 공유했고, 그중 예약 개선이 다음 기획으로 이어졌다. 매일 수업 녹음과 로그에서 사람이 확인해야 할 수업을 찾는 분석 체계를 AI와 함께 만들고, 결과를 검수하며 판단 기준을 고쳤다. AI를 활용하면서 혼자 다룰 수 있는 자료와 산출물의 범위는 넓어졌지만, 결과를 검수하고 오류를 바로잡는 일도 새로 생겼다. 작업 시간을 같은 기준으로 기록하지 않아 일이 얼마나 빨라졌는지는 아직 말할 수 없다.</p>
+<p class="summary">이 기간에는 여러 프로젝트와 운영 업무가 겹쳤다. 예약 개선과 수업 전 환경 점검처럼 제품 흐름을 바꾸는 기획을 맡았고, 환경 점검은 1차 범위를 개발에 전달했다. OPIc 문항은행 1세트는 1,200콤보·3,300여 문항으로 설계하고 제작했으며, 별도로 검증에 쓸 28콤보·78문항의 고정 세트를 구성했다. 경쟁 서비스 체험과 평가 결과 검증에서는 참여자 일정, 안내와 제출 상태를 운영했다. 체험 결과는 24개 개선 과제로 정리해 다른 부서와 공유했고, 그중 예약 개선이 다음 기획으로 이어졌다. 매일 수업 녹음과 로그에서 사람이 확인해야 할 수업을 찾는 분석 체계를 AI와 함께 만들고, 결과를 검수하며 판단 기준을 고쳤다. 도구를 연결하고 화면과 내용의 오류를 찾는 능력은 강했지만, 작업 조건과 우선순위가 여러 메시지로 흩어지는 문제도 있었다. 작업 시간을 같은 기준으로 기록하지 않아 일이 얼마나 빨라졌는지는 아직 말할 수 없다.</p>
 <div class="table-wrap" style="margin-top:22px"><table>
 <thead><tr><th>질문</th><th>현재 기록에서 확인되는 답</th></tr></thead>
 <tbody>
@@ -296,6 +299,28 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
  <article class="evidence-number"><span>고객사 대응 문서</span><div><strong>3건</strong><p>제품 구조와 평가 근거를 설명하기 위한 지원 문서입니다. 작성은 끝났지만 실제 전달 여부는 확인되지 않았습니다.</p></div></article>
 </div>
 <p class="chart-note">자동으로 길이와 발화 구간만 측정한 녹음은 직접 검토 수에서 제외했다. 문항은행 전체 제작 범위와 검증용 고정 세트도 구분했고, 서로 다른 단위의 영상은 합산하지 않았다.</p>
+</section>
+
+<section id="ai-use">
+<h2>AI 도구 활용과 프롬프트 작성 방식</h2>
+<p class="evidence-intro">지금까지의 작업 대화와 결과 검수 과정을 바탕으로 한 정성 평가다. 별도의 비교 실험은 하지 않았으므로 점수 대신 반복해서 확인된 행동을 정리했다.</p>
+<p class="prompt-verdict"><span>한 줄 평가</span>도구를 찾아 연결하고 결과물의 문제를 발견하는 능력은 강하다. 프롬프트를 못 쓰는 사람이라기보다 검수자로서는 강하고, 작업 지시서를 만드는 단계에서 정보가 흩어지는 편에 가깝다.</p>
+<div class="ability-grid" aria-label="AI 도구 활용과 프롬프트 작성 평가">
+ <article class="ability-card"><span>강점</span><h3>시각 검수가 구체적이다</h3><p>잘림, 정보 위계, 태그 색 체계, 실제 이미지 노출을 빠르게 찾는다. 라운드, 여백, 글자 크기, 대비, 스크롤과 확대 동작처럼 수정할 단서도 함께 준다.</p></article>
+ <article class="ability-card"><span>강점</span><h3>도구를 하나의 흐름으로 연결한다</h3><p>Slack의 근거를 로컬 문서와 대조하고 GitHub에 배포한 뒤 Chrome과 개발자 도구로 확인했다. Clarity를 붙이고 외부 이미지를 로컬 파일로 바꾸는 등 공개 이후의 작동까지 본다.</p></article>
+ <article class="ability-card"><span>강점</span><h3>출처와 책임 범위를 따진다</h3><p>전체 문항은행과 검증용 고정 세트, 계획과 완료, 본인 작업과 다른 담당자의 작업을 구분했다. 표현보다 사실과 귀속이 맞는지 먼저 확인한다.</p></article>
+ <article class="ability-card"><span>보완 필요</span><h3>핵심 조건과 우선순위가 흩어진다</h3><p>모바일 우선, 이미지 저장, 헤더 통일, 배포와 검수 조건이 여러 메시지에 나뉜다. 기능 오류와 취향 조정도 같은 강도로 전달돼 먼저 고칠 문제가 흐려질 수 있다.</p></article>
+</div>
+<div class="prompt-observation"><h3>욕설은 정확도를 높이지 않는다</h3><p>욕설이 많아진 것은 프롬프트 작성 능력이 낮다는 증거라기보다, 같은 오류와 확인하지 않은 완료 보고가 반복된 데 대한 반응에 가깝다. 다만 수정 내용과 감정 표현이 한 문장에 섞이면 모델이 무엇을 먼저 고쳐야 하는지 추리는 데 필요한 정보가 줄어든다.</p><p>화가 난 상태에서도 첫 문장에 치명적인 오류 하나를 쓰고, 그 아래에 수정 조건을 번호로 남기면 감정을 억누르지 않아도 작업 지시는 선명해진다.</p></div>
+<h3>다음부터 쓸 수 있는 형식</h3>
+<div class="prompt-format" aria-label="권장 프롬프트 형식">
+ <div class="prompt-row"><b>대상</b><p>페이지 이름과 섹션 또는 화면에 보이는 문구</p></div>
+ <div class="prompt-row"><b>목표</b><p>이번 수정으로 달라져야 하는 한 가지</p></div>
+ <div class="prompt-row"><b>반드시 수정</b><p>기능 오류와 핵심 요구사항을 번호로 정리</p></div>
+ <div class="prompt-row"><b>유지·금지</b><p>건드리지 않을 부분과 반복된 실패 조건</p></div>
+ <div class="prompt-row"><b>완료 기준</b><p>모바일 390px·PC 1440px 검수, 이미지 실제 노출, 배포 링크와 커밋</p></div>
+</div>
+<div class="prompt-example"><span>바로 복사할 수 있는 예시</span><p>대상은 업무 분석 페이지의 OPIc 사례와 처리량 카드다. 문항은행 전체 제작 범위를 1,200콤보·3,300여 문항으로 수정하고, 28콤보·78문항은 검증용 고정 세트라고 분리해 써라. 다른 처리량 카드는 유지한다. 컬리 인덱스 썸네일은 외부 링크를 쓰지 말고 저장한 로컬 이미지로 교체한다. 모바일 390px와 PC 1440px에서 문구가 잘리지 않는지, 이미지가 실제로 보이는지 확인한 뒤 배포 링크와 커밋을 알려줘.</p></div>
 </section>
 
 <section id="limits">
