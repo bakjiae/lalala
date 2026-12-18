@@ -146,12 +146,19 @@ body:has(>.global-header){padding-top:var(--site-header-height)!important}
 .site-footer{
   width:100%!important;
   max-width:none!important;
-  margin:0!important;
+  margin:40px 0 0!important;
   padding:0!important;
   border-top:1px solid var(--site-line)!important;
   background:#fff!important;
   color:#666!important;
 }
+
+/* Keep the visual gap before the shared footer consistent across page layouts. */
+body>.shell main>.collection{padding-bottom:0!important}
+body>.shell main>.collection>.entry:last-child{margin-bottom:0!important}
+body>form.page{padding-bottom:0!important}
+body>main{padding-bottom:0!important}
+body>main>section:last-child{padding-bottom:0!important;border-bottom:0!important}
 .site-footer-inner{
   width:min(100% - 48px,var(--site-content-width));
   min-height:64px;
