@@ -51,6 +51,14 @@
     .notice{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--green-soft);border:1px solid #bad9ca;border-radius:18px;padding:18px;margin-top:20px}
     .notice strong{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-variant-numeric:tabular-nums}
     .notice p{margin:0;color:#234d3d}
+    .official-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+    .official-card{position:relative;min-height:168px;overflow:hidden;border:1px solid #d8cee0;border-radius:18px;background:#fff;padding:18px}
+    .official-card--primary{grid-column:span 2;background:var(--purple);color:#fff;border-color:var(--purple)}
+    .official-card h3{position:relative;z-index:2;margin:30px 0 8px;padding-right:54px}.official-card p{position:relative;z-index:2;margin:0;color:inherit;font-size:14px}
+    .official-label{position:relative;z-index:2;display:inline-flex;min-height:25px;align-items:center;padding:3px 9px;border-radius:999px;background:var(--purple-soft);color:var(--purple);font-size:12px;font-weight:850}
+    .official-card--primary .official-label{background:rgba(255,255,255,.18);color:#fff}
+    .official-icon{position:absolute;right:-18px;bottom:-22px;width:112px;height:112px;color:var(--purple);opacity:.12}.official-card--primary .official-icon{color:#fff;opacity:.16}
+    .transport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.transport-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px}.transport-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.transport-head svg{width:28px;height:28px;color:var(--purple)}.transport-head h3{margin:0}.transport-card ol{margin:0;padding-left:22px}.transport-card li{font-size:14px;margin:7px 0}.transport-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff4d5;color:#6c5011;font-size:14px}
     .visit-fixed{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
     .visit-fixed b{font-size:18px}.visit-fixed span{font-weight:800;color:var(--purple)}
     .prep-grid,.tip-grid,.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -217,10 +225,11 @@
     .image-viewer-stage{width:100%;height:100%;display:grid;place-items:center;overflow:hidden}.image-viewer img{display:block;max-width:min(92vw,1200px);max-height:88vh;object-fit:contain;transform:translate(var(--pan-x,0),var(--pan-y,0)) scale(var(--zoom,1));transform-origin:center;transition:transform .16s ease-out;user-select:none;-webkit-user-drag:none}
     .viewer-controls{position:fixed;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(20,20,20,.78);backdrop-filter:blur(12px)}
     .viewer-controls button,.viewer-close{width:46px;height:46px;border:1px solid rgba(255,255,255,.42);border-radius:50%;background:#111;color:#fff;font-size:22px;cursor:pointer}.viewer-close{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));right:16px;font-size:0}.viewer-close::before,.viewer-close::after{content:"";position:absolute;left:13px;top:22px;width:20px;height:2px;background:#fff}.viewer-close::before{transform:rotate(45deg)}.viewer-close::after{transform:rotate(-45deg)}
-    @media(max-width:760px){.global-header{height:58px}.global-brand strong{font-size:31px}.global-brand span{display:none}.hero-facts{grid-template-columns:repeat(2,1fr)!important}.hero-facts span:nth-child(2){border-right:0!important}.hero-facts span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)!important}.event-gallery{grid-template-columns:1fr!important}.event-story,.event-story.featured,.event-story.featured+.event-story,.event-story.wide{grid-column:auto!important}.event-story>a{aspect-ratio:16/10}.image-viewer img{max-width:96vw;max-height:82vh}}
+    @media(max-width:760px){.global-header{height:58px}.global-brand strong{font-size:31px}.global-brand span{display:none}.hero-facts{grid-template-columns:repeat(2,1fr)!important}.hero-facts span:nth-child(2){border-right:0!important}.hero-facts span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)!important}.official-brief,.transport-grid{grid-template-columns:1fr}.official-card--primary{grid-column:auto}.official-card{min-height:154px}.event-gallery{grid-template-columns:1fr!important}.event-story,.event-story.featured,.event-story.featured+.event-story,.event-story.wide{grid-column:auto!important}.event-story>a{aspect-ratio:16/10}.image-viewer img{max-width:96vw;max-height:82vh}}
   </style>
+  <link rel="stylesheet" href="../assets/site-shell.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <div class="global-header"><div class="wrap"><a class="global-brand" href="../"><strong>lalala</strong><span>A personal archive</span></a><a class="global-nav" href="../">모든 기록</a></div></div>
   <header class="hero">
@@ -242,8 +251,18 @@
   <main id="main" class="wrap">
     <section id="before">
       <h2>09:30 도착은 좋습니다.<br>그 30분에 할 일이 있어요.</h2>
-      <p class="sub">첫날 오전 실제 방문자도 09:30경 도착해 1층 티켓 부스에서 리플릿과 팔찌를 받았습니다. 개장 전부터 줄이 생겼으므로 사진 촬영보다 입장 준비를 우선하세요.</p>
-      <div class="notice"><strong class="time-badge" aria-label="입장 30분 전"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="clock-face" cx="28" cy="28" r="25"/><path class="clock-mark" d="M28 7v4M49 28h-4M28 49v-4M7 28h4"/><text x="28" y="33" text-anchor="middle">30m</text></svg></strong><p><b>입장 전 30분:</b> 티켓 바코드 열기 → 팔찌·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
+      <p class="sub">12월 18일 받은 공식 D-1 문자에 따르면 체크인과 입장 손목띠 교환은 관람 시작 30분 전부터 가능합니다. 개장 전부터 줄이 생겼다는 첫날 후기도 있으니 사진보다 입장 준비를 먼저 하세요.</p>
+      <div class="notice"><strong class="time-badge" aria-label="입장 30분 전"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="clock-face" cx="28" cy="28" r="25"/><path class="clock-mark" d="M28 7v4M49 28h-4M28 49v-4M7 28h4"/><text x="28" y="33" text-anchor="middle">30m</text></svg></strong><p><b>09:30 체크인:</b> 문자 메시지(1599-8370)의 바코드 열기 → 손목띠·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
+      <div class="official-brief" aria-label="컬리 공식 D-1 입장 안내">
+        <article class="official-card official-card--primary"><span class="official-label">공식 D-1 안내</span><svg class="official-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 7V5h8v2M8 11v2M12 10v4M16 11v2"/></svg><h3>바코드가 안 열려도 입장할 수 있어요.</h3><p>구매자(수령인) 이름과 휴대폰 번호로 확인할 수 있습니다. 입장권은 1인 기준입니다.</p></article>
+        <article class="official-card"><span class="official-label">손목띠</span><svg class="official-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 5V2M12 22v-3M8 12h8"/></svg><h3>재발행되지 않습니다.</h3><p>입장 뒤에도 손목띠를 계속 착용하세요.</p></article>
+        <article class="official-card"><span class="official-label">GATE 1</span><svg class="official-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 21V4h12v17M8 8h4M8 12h4M8 16h4M16 10h4v11"/></svg><h3>코엑스 마곡 르웨스트 1층</h3><p>서울특별시 강서구 마곡동 767 · 마곡나루역 연결통로 이용</p></article>
+        <article class="official-card"><span class="official-label">반입 제한</span><svg class="official-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6M8 9h8v8H8z"/></svg><h3>음식물·캐리어·반려동물 금지</h3><p>유모차도 혼잡 때문에 권장하지 않습니다. 행사장 촬영 시 초상권 사용에 동의한 것으로 간주됩니다.</p></article>
+      </div>
+      <div class="transport-grid" aria-label="코엑스 마곡 오시는 길">
+        <article class="transport-card"><div class="transport-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="17" rx="3"/><path d="M8 7h8v5H8zM8 16h.01M16 16h.01M8 20l-2 2M16 20l2 2"/></svg><h3>지하철로 갈 때</h3></div><ol><li><b>9호선</b> 1·2번 출구 연결통로에서 좌측 마곡광장 방향</li><li><b>공항철도</b> 6번 출구 방향 연결통로에서 우측 마곡광장 방향</li><li>우측 연결통로 → 에스컬레이터로 지상 이동 → 우측 <b>GATE 1</b></li></ol></article>
+        <article class="transport-card"><div class="transport-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 16 1.5-6h11L19 16M3 16h18v4h-3l-1-2H7l-1 2H3zM8 13h8"/></svg><h3>자차로 갈 때</h3></div><ol><li>코엑스마곡 주차장 <b>B3~B6</b> 이용</li><li>코엑스마곡 컨벤션센터 방향 엘리베이터 2대로 1층 이동</li></ol><p class="transport-note">별도 주차 지원은 없습니다. 공식 안내도 대중교통 이용을 권장합니다.</p></article>
+      </div>
       <div class="visit-fixed" aria-label="12월 19일 토요일 오전 방문 일정">
         <div class="visit-date" aria-hidden="true"><b>12.19</b><span>토요일</span></div>
         <div class="visit-plan"><span>오전 회차</span><strong>09:30 도착 · 10:00 입장</strong><p>10:30 정지선 셰프 쿠킹쇼</p></div>
@@ -252,8 +271,8 @@
       <div class="prep-grid">
         <article class="card"><span class="tag">휴대폰</span><h3>앱과 인증 준비</h3><ul><li>컬리 앱 로그인·상품 좋아요 가능 상태</li><li>인스타 팔로우·스토리, 카카오 채널 추가 준비</li><li>보조배터리 완충</li></ul></article>
         <article class="card"><span class="tag">복장과 가방</span><h3>얇게, 두 손은 비우기</h3><ul><li>실내가 더워 얇은 옷과 편한 신발</li><li>백팩 또는 튼튼한 여분 장바구니</li><li>캐리어는 반입 불가, 외투는 1층 보관함 고려</li></ul></article>
-        <article class="card"><span class="tag">입장</span><h3>리플릿은 끝까지 보관</h3><p>부스 참여 표시란이 있어 버리면 안 됩니다. 재입장은 불가하고 화장실은 홀 안에 있다는 첫날 후기가 있습니다.</p></article>
-        <article class="card"><span class="tag">식사</span><h3>배는 가볍게</h3><p>시식 양이 많다는 후기가 일관됩니다. 다만 4시간 동안 걷고 기다리므로 물과 개인 컨디션은 챙기세요.</p></article>
+        <article class="card"><span class="tag">입장</span><h3>바코드와 리플릿 보관</h3><p>바코드는 1599-8370에서 온 문자에 있습니다. 손목띠는 재발행되지 않으며 리플릿에는 부스 참여 표시란이 있으니 끝까지 보관하세요.</p></article>
+        <article class="card"><span class="tag">주의</span><h3>외부 음식물은 두고 오기</h3><p>외부 음식물·캐리어·반려동물은 반입할 수 없습니다. 유모차도 권장하지 않습니다. 행사장 안팎에서 촬영될 수 있다는 점도 확인하세요.</p></article>
       </div>
     </section>
 
@@ -261,7 +280,7 @@
       <h2>뒤쪽 대형 부스부터 찍고,<br>출구 방향으로 돌아옵니다.</h2>
       <p class="sub">인기 이벤트는 20~30분 대기가 관찰됐습니다. 대형 부스를 전부 서기보다 <b>풀무원·햇반 중 최대 2곳</b>만 고르는 것이 핵심입니다.</p>
       <div class="route">
-        <article class="stop"><div class="stop-no">1</div><div class="stop-body"><div class="stop-head"><div><span class="time">09:30–10:00</span><h3>1층 티켓 부스·입장 줄</h3></div></div><p>팔찌와 리플릿을 받고 바코드·앱·SNS 화면을 미리 준비합니다. 트리 사진은 나중으로 미룹니다.</p></div></article>
+        <article class="stop"><div class="stop-no">1</div><div class="stop-body"><div class="stop-head"><div><span class="time">09:30–10:00</span><h3>GATE 1 체크인·입장 줄</h3></div></div><p>1599-8370 문자 바코드를 열고 손목띠와 리플릿을 받습니다. 바코드가 안 열리면 구매자 이름과 휴대폰 번호로 확인하세요. 앱·SNS 화면까지 준비한 뒤 트리 사진은 나중으로 미룹니다.</p></div></article>
         <article class="stop"><div class="stop-no">2</div><div class="stop-body"><div class="stop-head"><div><span class="time">10:00–10:35</span><h3>입장 즉시 맨 뒤 대형 부스</h3></div></div><p class="booths">풀무원 → 햇반 <span aria-hidden="true">/</span> 줄이 짧으면 청정원·하림</p><div class="brand-flow" aria-label="맨 뒤 대형 부스 순서"><div class="brand-tile logo-wide"><span class="flow-index">1</span><img src="assets/logo-pulmuone.png" alt="풀무원 로고"><b>풀무원</b><small>3종 시식 · 전원 당첨 제품 뽑기</small></div><div class="brand-tile logo-square"><span class="flow-index">2</span><img src="assets/logo-hetbahn.png" alt="햇반 로고"><b>햇반</b><small>미션 3개 · 밥 또는 보리차 증정</small></div><div class="brand-tile"><span class="flow-index">3</span><span class="brand-wordmark">청정원</span><b>청정원</b><small>줄이 짧을 때 현장 이벤트 확인</small></div><div class="brand-tile"><span class="flow-index">4</span><span class="brand-wordmark">하림</span><b>하림</b><small>줄이 짧을 때 현장 이벤트 확인</small></div></div><div class="decision"><b>20분 규칙:</b> 두 곳 모두 줄이 길면 풀무원 1곳만. 풀무원은 3종 시식 뒤 떡볶이·생우동 중 1개를 받는 전원 당첨 뽑기, 햇반은 세 공간을 모두 체험하면 미니밥·통곡물밥·보리차 중 1개를 받는 방식입니다.</div></div></article>
         <article class="stop"><div class="stop-no">3</div><div class="stop-body"><div class="stop-head"><div><span class="time">10:35–11:20</span><h3>오른쪽 식사·본품 구역</h3></div></div><p class="booths">태우한우 → 하늘푸드 → 신의주찹쌀순대 → 사미헌 → 마이셰프 → 사옹원</p><div class="brand-flow" aria-label="오른쪽 식사 본품 구역 순서"><div class="brand-tile"><span class="flow-index">1</span><span class="brand-wordmark">태우한우</span><b>태우한우</b><small>한우 시식</small></div><div class="brand-tile"><span class="flow-index">2</span><span class="brand-wordmark">하늘푸드</span><b>하늘푸드</b><small>첫날 후기: 게임 · 돈까스 본품</small></div><div class="brand-tile"><span class="flow-index">3</span><span class="brand-wordmark">신의주</span><b>신의주찹쌀순대</b><small>첫날 후기: 게임 · 순대 본품</small></div><div class="brand-tile"><span class="flow-index">4</span><span class="brand-wordmark">사미헌</span><b>사미헌</b><small>첫날 후기: 게임 · 갈비탕 본품</small></div><div class="brand-tile logo-wide"><span class="flow-index">5</span><img src="assets/logo-mychef.png" alt="마이셰프 로고"><b>마이셰프</b><small>첫날 후기: 닭갈비 밀키트 시식</small></div><div class="brand-tile logo-square"><span class="flow-index">6</span><img src="assets/logo-saongwon.jpg" alt="사옹원 로고"><b>사옹원</b><small>산채나물전·매생이전 · 참여 경품</small></div></div><p>사옹원은 행사 전체 기간 신제품 전 2종과 참여형 경품을 운영합니다. 나머지 게임·본품 정보는 첫날 후기이므로 토요일에는 부스 안내를 보고 줄을 설지 결정하세요.</p></div></article>
         <article class="stop"><div class="stop-no">4</div><div class="stop-body"><div class="stop-head"><div><span class="time">11:20–11:50</span><h3>중앙 컬리 브랜드관</h3></div></div><p class="booths">행운의 선물관 → 식탁의 선물관 → 셰프의 선물관</p><p>행운의 선물관은 취향 선택 후 선물을 받는 방식입니다. 쿠킹쇼를 꼭 볼 경우에만 이 구간을 해당 공연 시각에 맞춥니다.</p><figure class="route-figure"><img src="assets/kurly-brand-hall.png" width="706" height="680" alt="컬리 브랜드관 구성"><figcaption><b>중앙에서 세 선물관을 묶어 보기</b>자연의 선물관은 시간이 남을 때 추가합니다.</figcaption></figure></div></article>
@@ -343,6 +362,7 @@
     <section id="sources">
       <h2>확인한 자료</h2>
       <div class="source-grid">
+        <article class="card"><strong>컬리 고객행복센터 D-1 문자</strong><p>12월 19일 오전 티켓, 코엑스 마곡 GATE 1 동선, 바코드·손목띠, 반입 제한과 주차 안내. 2026년 12월 18일 수신.</p></article>
         <article class="card"><a href="https://newsroom.kurlycorp.com/k-kurly-food-festa-2026-guide/" target="_blank" rel="noopener">컬리 공식 행사 가이드</a><p>운영 시간, 배치도, 브랜드관, 쿠킹쇼, 준비물.</p></article>
         <article class="card"><a href="https://m.blog.naver.com/sua8044/224520979669" target="_blank" rel="noopener">뚜아 첫날 후기</a><p>4시간 부족, 선착순·본품·뽑기·시간제 이벤트 정리.</p></article>
         <article class="card"><a href="https://m.blog.naver.com/pbs3732/224520731048" target="_blank" rel="noopener">첫날 방문 꿀팁 후기</a><p>09:30 도착, 입장 준비, 맛·사은품 추천, 주차·퇴장 팁.</p></article>
@@ -357,6 +377,7 @@
   </main>
 
   <footer><div class="wrap">lalala · 2026.12.18 조사·제작</div></footer>
+  <a class="site-to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
   <div class="image-viewer" id="image-viewer" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
     <button class="viewer-close" type="button" aria-label="이미지 닫기"></button>
     <div class="image-viewer-stage"><img alt="" draggable="false"></div>

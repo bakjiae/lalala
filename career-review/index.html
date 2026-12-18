@@ -154,16 +154,17 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 .hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:260px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:none}
 .hero-step:nth-child(3){background:#111;color:#fff}.hero-step:nth-child(4){background:#ffd04a;color:#111}
 .hero-step>span{position:relative;z-index:2;display:block;color:inherit;font-size:14px}.hero-step>div{position:relative;z-index:2}
-.hero-step .icon{position:absolute;z-index:1;right:-34px;bottom:-38px;top:auto;width:158px;height:158px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.42;color:rgba(255,255,255,.6);stroke:url(#hero-icon-cool)}
-.hero-step:nth-child(2) .icon{opacity:.32;stroke:url(#hero-icon-cool)}.hero-step:nth-child(3) .icon{opacity:.42;stroke:url(#hero-icon-light)}.hero-step:nth-child(4) .icon{opacity:.34;stroke:url(#hero-icon-light)}
+.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{position:absolute;z-index:1;right:-28px;bottom:-28px;top:auto;width:136px;height:136px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;opacity:.24;stroke:currentColor!important}
+.hero-step:nth-child(2) .icon{color:#405cb8}.hero-step:nth-child(3) .icon{color:#fff;opacity:.22}.hero-step:nth-child(4) .icon{color:#8c2f68;opacity:.22}
 .workbench,.workbench-body,.artifact-row>div,.artifact-screen i{border-radius:14px}.workbench{width:100%;margin:0 0 46px;background:#111}.workbench-body{grid-template-columns:1fr}.workbench-nav{display:none}.artifact-screen{background:#dfe6ff!important}.flow-line b:nth-of-type(2){background:#dfe6ff}.flow-line b:nth-of-type(3){background:#fff}.flow-line b:nth-of-type(4){background:#ffd04a}
 @media(max-width:1100px){.workbench{width:100%;margin:0 0 38px;border-radius:14px;padding:18px}.workbench-canvas{padding:20px 14px}.global-brand strong{font-size:33px}}
 #workflow .card .label .icon{color:#43517a;background:linear-gradient(135deg,#f8faff,#b7c8ff)}#workflow .card:nth-child(3n+2) .label .icon{color:#5d4700;background:linear-gradient(135deg,#fff7ce,#ffd04a)}#workflow .card:nth-child(3n) .label .icon{color:#fff;background:linear-gradient(135deg,#777,#111)}
 #cases .card:first-child{background:#dfe6ff}#cases .card:nth-child(2){background:#111}#cases .card:nth-child(3){background:#ffd04a}#cases .card:nth-child(4){background:#eef0f2}.post-it:nth-child(2){background:#dfe6ff}.chart-cell.is-on{background:#dfe6ff}
-@media(max-width:1100px){.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-mini-chart{margin-top:18px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:210px}.hero-step>span{display:block}.hero-step .icon{width:150px;height:150px;right:-30px;bottom:-34px}.global-brand strong{font-size:33px}}
+@media(max-width:1100px){.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-mini-chart{margin-top:18px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}}
 </style>
+<link rel="stylesheet" href="../assets/site-shell.css">
 </head>
-<body>
+<body id="top">
 <svg class="icon-sprite" aria-hidden="true">
  <defs><linearGradient id="hero-icon-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient><linearGradient id="hero-icon-cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5971b8" stop-opacity=".72"/><stop offset="1" stop-color="#dfe6ff" stop-opacity=".12"/></linearGradient></defs>
  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m16 8 5-5M17 3h4v4"/></symbol>
@@ -191,7 +192,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 </div>
 </header>
 <main>
-<nav aria-label="목차">
+<nav class="detail-nav" aria-label="목차">
 <a href="#summary">결론</a><a href="#workflow">업무 방식</a><a href="#cases">업무 사례</a><a href="#change">변화</a><a href="#limits">부족한 점</a><a href="#next">발전 과제</a><a href="#plan">실행안</a><a href="#evidence">한계</a>
 </nav>
 
@@ -331,7 +332,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
   </ul>
 </section>
 </main>
-<a class="to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
+<a class="site-to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
 <footer>업무 방식과 생산성 변화 분석 · 2026.12.17</footer>
 </body>
 </html>
