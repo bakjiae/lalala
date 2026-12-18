@@ -173,6 +173,7 @@ body:has(>.global-header){padding-top:var(--site-header-height)!important}
   .quick-nav .wrap{width:100%!important;margin-inline:0!important;gap:20px!important;padding-inline:16px!important;scroll-padding-inline:16px!important}
   .quick-nav a{min-height:48px!important}
   .detail-nav{width:100%!important;margin-inline:0!important;gap:20px!important;padding-inline:16px!important;scroll-padding-inline:16px!important}
+  main>.detail-nav{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
   .detail-nav a{min-height:48px!important}
   .site-to-top{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:46px;height:46px}
 }

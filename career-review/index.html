@@ -6,6 +6,7 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="업무 방식, 생산성 변화, 부족한 점과 발전 과제에 대한 기록 기반 분석">
 <title>업무 방식과 생산성 변화 분석</title>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zuwpzoabuo");</script>
 <style>
 @font-face{font-family:"Yoon Manse";src:url("../assets/fonts/yoon-childfund-manse.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--bg:#f7f6f2;--paper:#fff;--ink:#232523;--muted:#687068;--line:#d9ddd8;--accent:#356859;--soft:#e8f0eb;--warn:#76512e;--warn-soft:#f5eee5}
@@ -70,7 +71,7 @@ nav a{border:1px solid transparent;border-radius:999px;padding:8px 12px;font-wei
 .summary{background:var(--soft)}
 .item{grid-template-columns:52px 1fr}.item .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--warn-soft);color:#111;font-size:14px}
 #cases .summary{background:#f3f3f3}#cases .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cases .card{display:block;border:0;border-radius:14px;padding:22px;background:var(--soft)}#cases .card:nth-child(2){background:#111;color:#fff}#cases .card:nth-child(2) p{color:#fff}#cases .card:nth-child(3){background:var(--warn-soft)}#cases .card:nth-child(4){background:#f2f2f2}#cases .card .label{color:inherit;opacity:.7}#cases .card h3,#cases .card p{margin-top:10px;color:inherit}
-.callout.warn{position:relative;padding:22px 22px 22px 62px;background:var(--warn-soft);border:0}.warning-icon{position:absolute;left:22px;top:22px;width:24px;height:24px}.warning-icon svg{display:block;width:100%;height:100%}
+.callout.warn{position:relative;padding:22px 22px 22px 62px;background:var(--warn-soft);border:0;border-radius:14px}.warning-icon{position:absolute;left:22px;top:22px;width:24px;height:24px}.warning-icon svg{display:block;width:100%;height:100%}
 .icon{display:inline-block;width:20px;height:20px;flex:none;vertical-align:-4px}.hero-step .icon{width:22px;height:22px}.hero-step>span{display:flex;align-items:center;gap:8px}.card .label{display:flex;align-items:center;gap:7px}.card .label .icon{width:17px;height:17px}.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .hero-step p,.card .label,nav a{font-size:14px}.intro,.summary,p,li{font-size:16px}.meta,.hero-step>span,.num{font-size:12px}
 header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-top:1px solid #111;border-bottom:1px solid #111}.chart-title{display:flex;justify-content:space-between;gap:20px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}.chart-title h3{margin:0}.chart-title p{margin:0;color:var(--muted);font-size:14px}.chart-head,.chart-row{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(3,minmax(86px,1fr));align-items:center}.chart-head{min-height:44px;color:var(--muted);font-size:12px}.chart-head span:not(:first-child){text-align:center}.chart-row{min-height:58px;border-top:1px solid var(--line)}.chart-row>strong{font-size:14px}.chart-cell{height:100%;display:grid;place-items:center;border-left:1px solid var(--line)}.chart-cell i{display:block;width:14px;height:14px;border:2px solid #aaa;border-radius:50%}.chart-cell.is-on{background:var(--soft)}.chart-cell.is-on i{border-color:#111;background:#111}.chart-row.is-unmeasured .chart-cell.is-on{background:var(--warn-soft)}.chart-note{padding:12px 0;margin:0;color:var(--muted);font-size:14px}
@@ -132,7 +133,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 #cases .card{min-height:260px;display:flex!important;flex-direction:column;justify-content:flex-end}
 #cases .card:first-child{background:var(--lilac-soft)}#cases .card:nth-child(2){background:#171717}#cases .card:nth-child(3){background:#ffd978}#cases .card:nth-child(4){background:var(--coral-soft)}
 .field-notes{background:#f1f0ed}.post-it:nth-child(2){background:var(--lilac-soft)}.post-it:nth-child(3){background:#ffd978}
-.post-it .icon{padding:12px;border-radius:14px;opacity:1;background:linear-gradient(135deg,#efefed,#fff)}.post-it:nth-child(2) .icon{background:linear-gradient(135deg,#d7c4ec,#f1eaf8)}.post-it:nth-child(3) .icon{background:linear-gradient(135deg,#fff0ab,#f1b62c)}
+.post-it .icon{width:68px;height:68px;padding:16px;border-radius:18px;opacity:.72;background:transparent}.post-it:nth-child(1) .icon{color:#6f5687;background:#eee7f8}.post-it:nth-child(2) .icon{color:#cad4ff;background:#2c3b78}.post-it:nth-child(3) .icon{color:#7b5c00;background:#ffe38b}
 .chart-cell.is-on{background:var(--lilac-soft)}
 
 @media(max-width:1100px){
@@ -176,6 +177,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 .change-conclusion{margin:30px 0 38px;padding:22px;border-radius:16px;background:#eef0f2}.change-conclusion>.measurement-answer{margin:0 0 18px;padding:0;background:transparent}.change-conclusion>.measurement-answer strong{font-size:22px}.change-conclusion .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.change-conclusion .timeline article{position:relative;min-width:0;min-height:190px;margin:0;padding:52px 18px 18px;border:0;border-radius:12px;background:#fff}.change-conclusion .timeline article:nth-child(2),.change-conclusion .timeline article:nth-child(5){background:#e5eaff}.change-conclusion .timeline article:nth-child(3){background:#fff0bd}.change-conclusion .timeline article::before{position:absolute;left:18px;top:16px;color:#6f7479;font-size:12px;font-weight:800;letter-spacing:.08em}.change-conclusion .timeline article:nth-child(1)::before{content:"01 · 아직 모르는 것"}.change-conclusion .timeline article:nth-child(2)::before{content:"02 · 확인된 변화"}.change-conclusion .timeline article:nth-child(3)::before{content:"03 · 반복 가능한 방식"}.change-conclusion .timeline article:nth-child(4)::before{content:"04 · 기획으로 연결"}.change-conclusion .timeline article:nth-child(5)::before{content:"05 · 새로 생긴 부담"}.change-conclusion .timeline h3{font-size:18px}.change-conclusion .timeline p{margin:0;font-size:14px;line-height:1.65}
 @media(max-width:1100px){.report-overview{display:block;margin-bottom:28px}.report-overview>div,.report-overview>div:nth-child(even){padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.report-overview>div:last-child{border-bottom:0}.hero-visual{grid-template-columns:1fr}.hero-lead{padding:0;margin-bottom:6px}.hero-lead>p{font-size:20px}.hero-mini-chart{margin-top:18px}.hero-step,.hero-step:nth-child(3),.hero-step:nth-child(4){min-height:168px;padding:16px}.hero-step>span{display:block}.hero-step .icon,.hero-step:nth-child(2) .icon,.hero-step:nth-child(3) .icon,.hero-step:nth-child(4) .icon{width:112px;height:112px;right:-22px;bottom:-24px}.global-brand strong{font-size:33px}.evidence-numbers{grid-template-columns:1fr}.evidence-number{min-height:150px}}
 .detail-nav{background:#fff!important;margin-bottom:34px!important}
+#change{border-top:0}
 @media(max-width:760px){.change-conclusion{padding:16px}.change-conclusion .timeline{grid-template-columns:1fr}.change-conclusion .timeline article{min-height:0}}
 </style>
 <link rel="stylesheet" href="../assets/site-shell.css">
@@ -192,13 +194,15 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5M18 9a7 7 0 0 0-12-2l-2 4M6 15a7 7 0 0 0 12 2l2-4"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 16 11-11 3 3L8 19H5v-3Z"/><path d="m13 8 3 3M10 11l2 2M7 14l3 3"/></symbol>
 </svg>
 <div class="global-header"><div class="global-header-inner"><a class="global-brand" href="../index.html"><strong>lalala</strong><span>A personal archive</span></a><a class="global-nav" href="../index.html">모든 기록</a></div></div>
 <header id="top">
 <a class="back" href="../index.html">← 개인 아카이브</a>
 <div class="eyebrow">WORK REVIEW · 2026.10–12</div>
 <h1>업무 방식과 생산성 변화 분석</h1>
-<p class="intro">현재 일을 처리하는 방식과 부족한 점, AI 도입 이후의 변화, 앞으로 발전시킬 과제를 업무 기록에서 확인되는 내용만으로 정리했다.</p>
+<p class="intro">현재 일을 처리하는 방식, 부족한 점, AI 도입 이후 달라진 점과 앞으로 발전시킬 과제를 업무 기록을 바탕으로 정리했다.</p>
 <p class="meta">2026년 12월 17일 작성 · 기록 기반 업무 회고</p>
 <dl class="report-overview" aria-label="분석 개요">
  <div><dt>분석 기간</dt><dd>2026.10.23–12.17</dd></div>
@@ -207,7 +211,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
  <div><dt>해석 한계</dt><dd>10월과 12월의 실제 초안 작성 시간이 없어 시간 단축률은 계산하지 않는다.</dd></div>
 </dl>
 <div class="hero-visual" aria-label="업무 과정: 문제 정의, 실행과 확장, 검수와 판단">
-  <div class="hero-lead"><p>확인된 것은 처리 범위의 확대.<br>아직 확인되지 않은 것은 순생산성의 향상.</p><div class="hero-mini-chart" aria-label="분석에 사용한 대표 근거 수"><span><b>523</b><small>정책 원본 행</small></span><span><b>25</b><small>녹음 회차</small></span><span><b>6</b><small>전체 검토 영상</small></span></div></div>
+  <div class="hero-lead"><p>AI로 한 번에 검토하고 정리한 자료는 늘었다.<br>다만 전체 작업 시간이 줄었는지는 아직 확인할 수 없다.</p><div class="hero-mini-chart" aria-label="분석에 사용한 대표 근거 수"><span><b>523개</b><small>정책 항목</small></span><span><b>25개</b><small>평가 녹음</small></span><span><b>6편</b><small>수업 영상</small></span></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-target"/></svg>01 · DEFINE</span><div><strong>문제를 정의한다</strong><p>요구사항을 정책·상태·예외·개발 제약으로 나누고 이번에 해결할 범위를 정한다.</p></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-spark"/></svg>02 · EXPAND</span><div><strong>AI로 실행 범위를 넓힌다</strong><p>문서, 비교표, 프로토타입과 QA 초안을 만들고 여러 근거를 한 번에 대조한다.</p></div></div>
   <div class="hero-step"><span><svg class="icon"><use href="#i-check"/></svg>03 · DECIDE</span><div><strong>검수하고 판단을 남긴다</strong><p>출처와 미확인을 분리하고 선택 이유·남은 위험·다음 확인 기준을 기록한다.</p></div></div>
@@ -220,7 +224,7 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 
 <section id="summary">
 <h2>결론</h2>
-<p class="summary">현재 업무는 요구사항을 화면으로 옮기는 데 그치지 않고 정책·상태·예외·개발 범위·QA 조건을 정리해 구현 가능한 형태로 만드는 방식이다. AI 도입 이후 한 과제에서 다루는 자료 형식과 산출물 범위는 넓어졌다. 다만 10월과 12월의 실제 작업시간을 같은 기준으로 기록하지 않아 “초안 작성이 몇 % 빨라졌다”거나 “전체 생산성이 향상됐다”고 결론 낼 수는 없다. 현재 확인되는 결과는 처리 범위의 확대이며, 시간 절감과 재작업 감소는 다음 측정 과제다.</p>
+<p class="summary">현재 업무는 요구사항을 화면으로 옮기는 데서 끝나지 않는다. 정책·상태·예외·개발 범위·QA 조건을 정리해 실제로 구현할 수 있는 형태로 만든다. AI 도입 이후 한 과제에서 다루는 자료와 만드는 산출물의 범위는 넓어졌다. 다만 10월과 12월의 실제 작업시간을 같은 기준으로 기록하지 않아 “초안 작성이 몇 % 빨라졌다”거나 “전체 생산성이 향상됐다”고 결론 낼 수는 없다. 지금 확인할 수 있는 변화는 처리 범위의 확대다. 시간 절감과 재작업 감소는 다음 측정 과제로 남는다.</p>
 <div class="table-wrap" style="margin-top:22px"><table>
 <thead><tr><th>질문</th><th>현재 기록에서 확인되는 답</th></tr></thead>
 <tbody>
@@ -272,12 +276,12 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 <section id="change">
 <h2>AI 도입 이후 확인되는 변화</h2>
 <div class="field-notes" aria-label="핵심 관찰 메모">
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><span>확인된 변화</span><br><strong>한 과제에서 다루는 자료와 산출물의 범위가 넓어졌다.</strong></div></article>
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><div><span>확인 불가</span><br><strong>10월 대비 12월 초안 시간이 얼마나 줄었는지는 기록이 없다.</strong></div></article>
- <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><span>다음 측정</span><br><strong>같은 업무를 3회씩 재고 실행·검수·복구 시간을 분리한다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><span>확인된 변화</span><br><strong>한 과제에서 다루는 자료와 산출물의 범위가 넓어졌다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span>아직 측정하지 못한 변화</span><br><strong>10월 대비 12월 초안 시간이 얼마나 줄었는지는 기록이 없다.</strong></div></article>
+ <article class="post-it"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg><div><span>다음 측정</span><br><strong>같은 업무를 3회씩 재고 실행·검수·복구 시간을 분리한다.</strong></div></article>
 </div>
 <h3 class="evidence-title">AI와 함께 실제로 처리한 자료</h3>
-<p class="evidence-intro">아래 숫자는 업무 성과나 절감 시간이 아니라, 이번 기간에 직접 정리하고 검토한 자료의 양입니다.</p>
+<p class="evidence-intro">아래 숫자는 업무 성과나 절감 시간이 아니다. 이번 기간에 직접 정리하고 검토한 자료의 양이다.</p>
 <div class="evidence-numbers" aria-label="기록에서 확인한 대표 처리 범위">
  <article class="evidence-number"><span>정책 항목</span><div><strong>523개</strong><p>흩어진 정책을 기능과 정책 ID 기준으로 묶어, 화면 기획과 QA 때 원문을 다시 찾을 수 있게 정리했습니다.</p></div></article>
  <article class="evidence-number"><span>평가 녹음</span><div><strong>25개</strong><p>녹음마다 전사 내용·평가값·등급 규칙을 함께 확인해, 오류와 아직 판단할 수 없는 부분을 나눴습니다.</p></div></article>
@@ -285,12 +289,12 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 </div>
 <p class="chart-note">집계 기준: 정책 원본 DB 523개 항목, 2026-12-03 평가 녹음 25개, 2026-11-15–17 화상 수업 영상 6편.</p>
 <div class="change-conclusion">
-<div class="measurement-answer"><strong>이번 분석의 결론</strong><p>AI와 함께 한 번에 검토하고 정리하는 자료의 양은 늘었습니다. 다만 작업 시간을 같은 기준으로 기록하지 않아, 실제로 얼마나 빨라졌는지는 아직 말할 수 없습니다.</p></div>
+<div class="measurement-answer"><strong>이번 분석의 결론</strong><p>AI와 함께 한 번에 검토하고 정리하는 자료의 양은 늘었다. 다만 작업 시간을 같은 기준으로 기록하지 않아 실제로 얼마나 빨라졌는지는 아직 말할 수 없다.</p></div>
 <div class="timeline">
-<article><h3>초안 속도는 아직 비교할 수 없다</h3><p>10월 기록에는 실제 소요시간이 없고 12월 기록도 계획 시간과 실제 시간을 분리해 관리했다. 같은 업무의 시작·완료 시간을 반복 측정하지 않았으므로 월간 속도 비교는 제외한다.</p></article>
+<article><h3>초안 속도는 아직 비교할 수 없다</h3><p>10월 기록에는 실제 소요시간이 없다. 12월 기록도 계획 시간과 실제 시간을 분리해 관리했다. 같은 업무의 시작·완료 시간을 반복 측정하지 않았으므로 월간 속도 비교는 제외한다.</p></article>
 <article><h3>한 번에 다루는 근거 범위가 늘었다</h3><p>정책 항목 523개, 평가 녹음 25개, 화상 수업 영상 6편처럼 서로 다른 자료를 구조화하고 원본까지 연결했다. 이는 시간 절감 수치가 아니라 처리 범위의 변화다.</p></article>
 <article><h3>반복 업무를 다시 시작하기 쉬워졌다</h3><p>분석 기준, 보고 형식, 체크리스트와 검수 절차를 남겼다. 다음 회차에는 같은 기준과 형식을 다시 쓸 수 있다.</p></article>
-<article><h3>근거에서 기획 과제로 이어지는 범위가 넓어졌다</h3><p>서비스 관찰을 개선 과제로, 반복 오류를 별도 기능 기획으로, 복잡한 정책을 상태별 화면과 QA 조건으로 전환했다.</p></article>
+<article><h3>근거를 기획 과제로 구체화한 범위가 넓어졌다</h3><p>서비스 관찰은 개선 과제로, 반복 오류는 별도 기능 기획으로, 복잡한 정책은 상태별 화면과 QA 조건으로 정리했다.</p></article>
 <article><h3>AI 결과를 검수하고 관리하는 일이 늘었다</h3><p>자동화 실패, 잘못된 분류, 중복 문서와 검수 결과를 관리하는 업무가 추가됐다. AI로 만든 산출물이 늘어도 전체 업무가 그만큼 줄어든 것은 아니다.</p></article>
 </div>
 </div>
@@ -356,6 +360,6 @@ header h1{font-size:40px;max-width:760px}.evidence-chart{margin:0 0 36px;border-
 </section>
 </main>
 <a class="site-to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
-<footer>업무 방식과 생산성 변화 분석 · 2026.12.17</footer>
+<footer>© 2026 lalala · 업무 방식과 생산성 변화 분석 · 2026.12.17</footer>
 </body>
 </html>
