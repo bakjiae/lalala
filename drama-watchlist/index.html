@@ -27,9 +27,11 @@
     font-size: 13px;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
   .page {
-    max-width: 880px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 40px 32px 32px;
   }
@@ -333,10 +335,10 @@
 :root{--bg:#fff;--ink:#111;--muted:#666;--rule:#dedede;--rule-strong:#111;--accent:#111;--accent-soft:#e9e9e9;--serif:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
 body{font-size:15px;line-height:1.5;background:var(--bg);letter-spacing:-.012em}
 ::selection{background:#ffd04a;color:#111}
-.page{max-width:1240px;padding:24px 24px 42px}
+.page{max-width:1120px;padding:24px 24px 42px}
 .masthead{text-align:left;border:0;padding:0;display:grid;grid-template-columns:1fr auto;align-items:start;gap:34px}
 .back{font-size:13px;color:var(--ink);text-decoration:none;margin-bottom:72px;display:inline-block}.kicker{display:none}
-h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em;font-weight:700;margin:0 0 9px}.subtitle{font-family:var(--sans);font-size:13px;line-height:1.45;letter-spacing:0;color:var(--muted);text-transform:none}
+h1,h2,h3{text-wrap:balance}h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em;font-weight:700;margin:0 0 9px}.subtitle{font-family:var(--sans);font-size:13px;line-height:1.45;letter-spacing:0;color:var(--muted);text-transform:none}
 .mast-copy{max-width:420px}.mast-note{max-width:330px;font-size:14px;color:var(--muted);margin-top:111px}
 .poster-feature{order:2;margin-top:48px;display:grid;grid-template-columns:1.1fr .8fr 1.12fr .82fr 1.05fr .85fr;gap:7px;align-items:start;overflow:hidden}
 .poster-card{position:relative;display:block;cursor:pointer;border-radius:12px;overflow:hidden;background:#ddd;aspect-ratio:2/3;isolation:isolate;-webkit-tap-highlight-color:transparent}
@@ -367,7 +369,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
 .poster-feature{grid-template-columns:1.1fr .8fr 1.12fr .82fr 1.05fr .85fr;gap:7px;align-items:start}.poster-card:nth-child(even){margin-top:58px}.poster-card:nth-child(3){margin-top:18px}
 @media(max-width:680px){.poster-feature{grid-template-columns:repeat(6,42vw);gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.poster-card{scroll-snap-align:start}.poster-card:nth-child(even),.poster-card:nth-child(3){margin-top:28px}}
 .poster-feature{grid-template-columns:repeat(6,minmax(0,116px));justify-content:center;gap:8px;overflow:visible}.poster-card,.poster-card:nth-child(even),.poster-card:nth-child(3){width:116px;height:174px;aspect-ratio:auto;margin-top:0}.list{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}.item label{aspect-ratio:4/5;padding:8px}.item input{top:8px;right:8px;width:17px;height:17px}.item .title{font-size:12px}.item .num{font-size:10px}
-@media(max-width:680px){.poster-feature{grid-template-columns:repeat(6,100px);justify-content:start;gap:7px;overflow-x:auto;padding:0 12px}.poster-card,.poster-card:nth-child(even),.poster-card:nth-child(3){width:100px;height:150px;margin-top:0}.page #sections{padding:0 10px}.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.item label{aspect-ratio:4/5;padding:6px}.item input{top:6px;right:6px;width:15px;height:15px}.item .title{font-size:11px;line-height:1.25}.item .num{font-size:10px}.item label:has(input:checked)::after{width:34px;height:34px;font-size:16px}}
+@media(max-width:680px){.poster-feature{grid-template-columns:repeat(6,100px);justify-content:start;align-items:start;gap:7px;overflow-x:auto;padding:0 16px 24px;scroll-padding-inline:16px}.poster-card,.poster-card:nth-child(even),.poster-card:nth-child(3){width:100px;height:150px;margin-top:0}.poster-card:nth-child(2),.poster-card:nth-child(5){margin-top:24px}.poster-card:nth-child(3),.poster-card:nth-child(6){margin-top:10px}.page #sections{padding:0 10px}.list{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.item label{aspect-ratio:4/5;padding:6px}.item input{top:6px;right:6px;width:15px;height:15px}.item .title{font-size:11px;line-height:1.25}.item .num{font-size:10px}.item label:has(input:checked)::after{width:34px;height:34px;font-size:16px}}
 .global-header{height:64px;border-bottom:1px solid var(--rule);background:#fff}.global-header-inner{max-width:1240px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.global-brand{display:inline-flex;align-items:center;gap:12px;color:#111;text-decoration:none}.global-brand strong{font-family:"Yoon Manse",sans-serif;font-size:38px;font-weight:400;line-height:1;letter-spacing:-.08em}.global-brand span{padding-left:12px;border-left:1px solid #111;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}.global-nav{color:#111;text-decoration:none;font-size:14px;font-weight:650}
 @media(max-width:680px){.global-header{height:58px}.global-header-inner{padding:0 16px}.global-brand strong{font-size:33px}.global-brand span{display:none}.page{padding-top:22px}.back{display:none}}
 </style>
@@ -383,7 +385,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
       <h1>나의 드라마 빙고</h1>
       <p class="subtitle">2016—2026 · 보고 싶은 한국 드라마 55편</p>
     </div>
-    <p class="mast-note">포스터나 제목을 눌러 본 작품을 표시하세요. 체크한 내용은 이 브라우저에 저장됩니다.</p>
+    <p class="mast-note">포스터나 제목을 눌러 본 작품을 표시하세요.<br>체크한 내용은 이 브라우저에 저장됩니다.</p>
   </header>
 
   <section class="poster-feature" aria-label="포스터로 빠르게 체크하기">
@@ -487,8 +489,8 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
   </section>
   <p class="nojs" id="nojs">이 화면에서는 체크가 저장되지 않습니다. 체크 저장과 이미지 저장은 Safari나 Chrome에서 열었을 때만 됩니다.</p>
   <footer class="colophon">
-    <span>Personal Watch Record</span>
-    <span>2016 — 2026 · End</span>
+    <span>© 2026 lalala</span>
+    <span>한국 드라마 시청 기록</span>
   </footer>
 </form>
 <a class="site-to-top" href="#top" aria-label="맨 위로 이동"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></a>
@@ -538,6 +540,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
     var done = 0;
     boxes.forEach(function (b) { if (b.checked) done++; });
     var pct = total ? Math.round((done / total) * 100) : 0;
+    doneEl.textContent = done;
     pctEl.textContent = pct + "%";
     bar.setAttribute("aria-valuenow", pct);
   }
@@ -748,9 +751,9 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
   }
 
   function renderBingoImage() {
-    var W = 900, P = 24, GAP = 12, COLS = 3;
+    var W = 900, P = 24, GAP = 10, COLS = 4;
     var tileW = (W - P * 2 - GAP * (COLS - 1)) / COLS;
-    var tileH = Math.round(tileW * 1.5);
+    var tileH = Math.round(tileW * 1.25);
     var headerH = 214, sectionHeadH = 74, sectionGap = 28;
     var H = headerH + 40;
     SECTIONS.forEach(function (sec) { H += sectionHeadH + Math.ceil(sec.boxes.length / COLS) * (tileH + GAP) + sectionGap; });
@@ -794,9 +797,9 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
             var grad = ctx.createLinearGradient(0, ty + tileH * .38, 0, ty + tileH); grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,.86)");
             ctx.fillStyle = grad; ctx.fillRect(x, ty, tileW, tileH); isDark = true;
           }
-          ctx.fillStyle = isDark ? "#fff" : "#111"; ctx.font = "22px " + SANS; ctx.fillText(pad(globalIndex + 1), x + 18, ty + 34);
-          ctx.font = "700 24px " + SANS; var lines = wrapText(ctx, b.getAttribute("data-key"), tileW - 36, 3);
-          for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], x + 18, ty + tileH - 24 - (lines.length - 1 - li) * 32);
+          ctx.fillStyle = isDark ? "#fff" : "#111"; ctx.font = "18px " + SANS; ctx.fillText(pad(globalIndex + 1), x + 14, ty + 28);
+          ctx.font = "700 20px " + SANS; var lines = wrapText(ctx, b.getAttribute("data-key"), tileW - 28, 3);
+          for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], x + 14, ty + tileH - 18 - (lines.length - 1 - li) * 26);
           ctx.restore();
           ctx.strokeStyle = "#111"; ctx.lineWidth = 2; roundRect(ctx, x + 1, ty + 1, tileW - 2, tileH - 2, 13); ctx.stroke();
           ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.beginPath(); ctx.arc(x + tileW - 27, ty + 27, 17, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#111"; ctx.lineWidth = 2; ctx.stroke();

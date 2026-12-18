@@ -16,10 +16,10 @@ colors:
 typography:
   wordmark:
     fontFamily: "Yoon Manse, sans-serif"
-    fontSize: "32px"
+    fontSize: "36px desktop / 32px mobile"
     fontWeight: 400
     lineHeight: 1
-    letterSpacing: "-0.045em"
+    letterSpacing: "0.025em"
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, Pretendard, Noto Sans KR, Arial, sans-serif"
     fontSize: "24px"
@@ -112,6 +112,10 @@ lalala는 서로 다른 형식의 기록이 한 사람의 시선 아래 느슨�
 
 데스크톱 인덱스는 썸네일이 과도하게 커지지 않는 3열 그리드를 사용한다. 모바일 인덱스와 본문 페이지는 한 열로 전환한다. 긴 글의 데스크톱 목차는 왼쪽에 고정되고 모바일에서는 가로 스크롤 탐색으로 바뀐다.
 
+- **Shared content width:** 공통 헤더 내부와 모든 페이지 본문은 최대 `1120px`를 사용하고 같은 왼쪽·오른쪽 기준선에 맞춘다.
+- **Mobile gutters:** 760px 이하에서는 좌우 `14–16px` 여백을 유지한다. 가로 스크롤 목록도 첫 항목과 마지막 항목이 같은 여백 안에서 완전히 보이게 한다.
+- **Line breaking:** 한국어 본문은 어절 단위 줄바꿈(`word-break: keep-all`)을 기본으로 하고, 두 줄 제목은 가능한 한 길이를 맞춘다. 의미 단위가 더 분명한 안내 문구는 명시적으로 줄을 나눈다.
+
 ## Elevation & Depth
 
 기본 목록과 보고서 카드에는 그림자를 사용하지 않는다. 깊이는 색면, 1px 구분선, 여백으로 구분하며 기본 Material/Google 계열의 넓고 흐린 그림자를 사용하지 않는다.
@@ -136,7 +140,7 @@ lalala는 서로 다른 형식의 기록이 한 사람의 시선 아래 느슨�
 
 ### Category tabs
 
-카테고리는 `모두 보기 / 취향과 생활 / 일과 생각`으로 쓴다. 독립된 44px 캡슐 탭으로 만들고, `취향과 생활`은 옅은 코럴, `일과 생각`은 옅은 라일락을 탭과 썸네일 라벨에 반복한다. 색과 텍스트를 함께 사용한다.
+카테고리는 `모두 보기 / 취향과 생활 / 일과 생각`으로 쓴다. 독립된 44px 캡슐 탭으로 만들고, 썸네일 이미지 위에는 카테고리 태그를 겹치지 않는다. `취향과 생활`은 옅은 코럴(`#ffe4dc`)과 베리 글자(`#6e294f`), `일과 생각`은 옅은 블루(`#e5eaff`)와 딥 블루 글자(`#18255f`) 계열을 사용한다. 같은 카테고리 안에서는 밝기 단계를 달리할 수 있지만 색 계열은 유지한다.
 
 ### Report pages
 

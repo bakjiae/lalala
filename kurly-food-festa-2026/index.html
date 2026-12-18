@@ -201,13 +201,18 @@
     .source-grid .card a{font-size:14px}.source-grid .card p{font-size:13px;margin:3px 0}
     .booths{border-left:0!important;border-top:1px solid #cfcfcf!important;background:transparent!important;padding:12px 0!important}
     .decision{border-left:0!important}
-    .brand-flow{display:flex;gap:8px;width:100%;max-width:100%;margin-top:14px;padding:2px 0 8px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#c5b4cf transparent}
+    .brand-flow{display:flex;gap:8px;width:100%;max-width:100%;margin-top:14px;padding:2px 16px 8px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:thin;scrollbar-color:#c5b4cf transparent}
+    .brand-flow::after{content:"";flex:0 0 8px}
     .brand-tile{position:relative;flex:0 0 124px;min-height:118px;display:grid;grid-template-rows:48px auto auto;place-items:center;align-content:center;gap:5px;padding:12px 9px 10px;border:1px solid #d8d1dc;border-radius:9px;background:#fff;text-align:center;scroll-snap-align:start}
     .brand-tile img{display:block;width:100%;height:44px;object-fit:contain}.brand-tile b{display:block;max-width:100%;font-size:12px;line-height:1.25}.brand-tile small{display:block;max-width:100%;color:#5f5963;font-size:10px;line-height:1.35;word-break:keep-all}.brand-tile .flow-index{position:absolute;top:6px;left:7px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#5f2d87;color:#fff;font-size:10px;font-weight:850;font-variant-numeric:tabular-nums}
+    .brand-tile::after{position:absolute;top:7px;right:7px;padding:2px 5px;border-radius:999px;font-size:9px;font-weight:800;line-height:1.2}
+    .brand-tile[data-source="official"]::after{content:"공식 안내";background:#e8f3ed;color:#315d48}
+    .brand-tile[data-source="review"]::after{content:"첫날 후기";background:#fff1b8;color:#6c5200}
+    .brand-tile[data-source="check"]::after{content:"현장 확인";background:#eee6f3;color:#4a1f67}
     .brand-wordmark{display:grid;place-items:center;width:100%;height:44px;padding:0 4px;color:#222;font-size:18px;font-weight:900;letter-spacing:-.04em}.brand-wordmark.en{font-size:15px;letter-spacing:-.02em}.brand-wordmark.grn{color:#128452;font-size:22px}.brand-wordmark.autel{font-size:20px}.brand-wordmark.emoi{font-size:19px}
     .brand-tile.logo-square img{height:48px}.brand-tile.logo-wide img{height:32px}.brand-tile.logo-light img{filter:contrast(1.2)}
     .brand-flow-note{margin:2px 0 0;color:#5d5960;font-size:12px}
-    .priority-card{display:flex;flex-direction:column}.theme-action{width:100%;margin-top:14px;border-color:#5f2d87;color:#5f2d87}.theme-action:hover{background:#f5f0f8}
+    .priority-card{display:flex;flex-direction:column}.tag{width:max-content!important;max-width:100%!important;align-self:flex-start!important}.theme-action{width:100%;margin-top:14px;border-color:#5f2d87;color:#5f2d87}.theme-action:hover{background:#f5f0f8}
     footer{color:#666!important}
     @media(max-width:760px){.hero-copy-panel{padding:32px 0 22px!important}.hero-copy{font-size:15px!important}.hero-visual{margin:0 0 20px!important}.wrap>section{padding:48px 0!important}.quick-nav a{font-size:13px!important}.visit-fixed{grid-template-columns:68px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}.visit-date{min-height:66px;padding:6px}.visit-date b{font-size:17px!important}.visit-plan strong{font-size:16px}.chef-spotlight{grid-template-columns:78px minmax(0,1fr)!important}.chef-spotlight img{width:78px!important;height:94px!important}.route-figure{grid-template-columns:84px minmax(0,1fr)!important}.route-figure img{width:84px!important;height:76px!important}.brand-tile{flex-basis:116px;min-height:112px;grid-template-rows:42px auto auto;padding:11px 7px 9px}.brand-tile img,.brand-wordmark{height:40px}.brand-tile.logo-wide img{height:28px}#list-editor{grid-template-columns:1fr 1fr}#list-editor input{grid-column:1/-1}.schedule-actions{grid-template-columns:1fr 1fr}}
     /* Final Kurly scale and image viewer */
@@ -250,7 +255,7 @@
 
   <main id="main" class="wrap">
     <section id="before">
-      <h2>09:30 도착은 좋습니다.<br>그 30분에 할 일이 있어요.</h2>
+      <h2>09:30 도착 후,<br>입장 전에 이 순서로 준비하세요.</h2>
       <p class="sub">12월 18일 받은 공식 D-1 문자에 따르면 체크인과 입장 손목띠 교환은 관람 시작 30분 전부터 가능합니다. 개장 전부터 줄이 생겼다는 첫날 후기도 있으니 사진보다 입장 준비를 먼저 하세요.</p>
       <div class="notice"><strong class="time-badge" aria-label="입장 30분 전"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="clock-face" cx="28" cy="28" r="25"/><path class="clock-mark" d="M28 7v4M49 28h-4M28 49v-4M7 28h4"/><text x="28" y="33" text-anchor="middle">30m</text></svg></strong><p><b>09:30 체크인:</b> 문자 메시지(1599-8370)의 바코드 열기 → 손목띠·리플릿 수령 → 컬리 앱 로그인 → 인스타그램·카카오톡 준비 → 리플릿에 1순위 부스 표시.</p></div>
       <div class="official-brief" aria-label="컬리 공식 D-1 입장 안내">
@@ -486,6 +491,11 @@
       viewerImage.addEventListener('pointermove', event => { if (!dragging || zoom <= 1) return; panX = event.clientX - startX; panY = event.clientY - startY; applyViewerTransform(); });
       viewerImage.addEventListener('pointerup', () => { dragging = false; });
       document.addEventListener('keydown', event => { if (!viewer.hidden && event.key === 'Escape') closeViewer(); });
+
+      document.querySelectorAll('.brand-tile').forEach(tile => {
+        const info = tile.querySelector('small')?.textContent || '';
+        tile.dataset.source = info.includes('첫날 후기') ? 'review' : info.includes('현장') || info.includes('줄이 짧을 때') ? 'check' : 'official';
+      });
 
     })();
   </script>
