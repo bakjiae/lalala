@@ -15,8 +15,8 @@ colors:
   divider: "#d9d9d4"
 typography:
   wordmark:
-    fontFamily: "Italiana, Didot, Bodoni 72, serif"
-    fontSize: "34px"
+    fontFamily: "Yoon Manse, sans-serif"
+    fontSize: "32px"
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.045em"
@@ -97,7 +97,7 @@ lalala는 서로 다른 형식의 기록이 한 사람의 시선 아래 느슨�
 
 제목과 본문 모두 한국어 화면 가독성이 좋은 산세리프 계열을 사용한다. 위계는 과도한 크기보다 굵기, 여백, 배치로 만든다.
 
-`lalala` 워드마크는 Italiana를 기울이지 않고 사용한다. 별도의 심볼을 붙이지 않으며, 작은 영문 설명과 1px 구분선으로만 조합한다.
+`lalala` 워드마크는 로컬로 보관한 `윤초록우산어린이 만세`를 사용한다. 별도의 심볼을 붙이지 않으며, 작은 영문 설명과 1px 구분선으로만 조합한다.
 
 - **Page title:** 게시글 상세는 PC 40px, 모바일 32px. 페이지당 한 번만 사용한다.
 - **Title:** 14–17px, 600–700. 목록 제목과 섹션 제목에 사용한다.

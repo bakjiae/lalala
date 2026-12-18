@@ -44,7 +44,7 @@ The owner adds self-contained static pages and shares their URLs directly. Some 
 - `index.html`: current archive index.
 - `kurly-food-festa-2026/index.html`: a practical event guide based on cited research.
 - `career-review/index.html`: a long-form personal analysis.
-- `drama-watchlist.html`: an interactive checklist whose behavior must be preserved.
+- `drama-watchlist/index.html`: an interactive checklist whose behavior must be preserved.
 
 No logo, portrait, custom photography set, or formal brand identity has been supplied.
 

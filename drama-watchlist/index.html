@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Drama Watchlist</title>
+<title>나의 드라마 빙고</title>
 <style>
+  @font-face{font-family:"Yoon Manse";src:url("../assets/fonts/yoon-childfund-manse.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   :root {
     --bg: #f6f1e7;
     --ink: #2b2825;
@@ -331,7 +332,7 @@
 <style>
 :root{--bg:#fff;--ink:#111;--muted:#666;--rule:#dedede;--rule-strong:#111;--accent:#111;--accent-soft:#e9e9e9;--serif:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif}
 body{font-size:15px;line-height:1.5;background:var(--bg);letter-spacing:-.012em}
-::selection{background:var(--ink);color:#fff}
+::selection{background:#ffd04a;color:#111}
 .page{max-width:1240px;padding:24px 24px 42px}
 .masthead{text-align:left;border:0;padding:0;display:grid;grid-template-columns:1fr auto;align-items:start;gap:34px}
 .back{font-size:13px;color:var(--ink);text-decoration:none;margin-bottom:72px;display:inline-block}.kicker{display:none}
@@ -360,32 +361,35 @@ h1{font-family:var(--sans);font-size:24px;line-height:1.2;letter-spacing:-.045em
 body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.title{font-size:14px}.record-count{font-size:20px}.section-meta,.num,.pct{font-size:12px}
 .page #sections{margin-top:42px}.section{margin-top:46px}.section-head{margin-bottom:10px}
 .list{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.item{border:0;min-width:0}.item label{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;aspect-ratio:2/3;min-height:0;padding:10px;border:1px solid #111;border-radius:10px;background:#fff;overflow:hidden}.item:nth-child(4n+2) label{background:#dfe6ff}.item:nth-child(4n+3) label{background:#ffd04a}.item:nth-child(4n+4) label{background:#111;color:#fff}.item .num{position:relative;z-index:2;width:auto;color:inherit;font-size:11px}.item input{position:absolute;z-index:3;top:10px;right:10px;width:20px;height:20px;background:rgba(255,255,255,.9)}.item .title{position:relative;z-index:2;font-size:13px;font-weight:700;line-height:1.35;color:inherit;text-decoration:none}.item label:has(input:checked)::after{content:"✓";position:absolute;z-index:4;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#315bff;color:#fff;font-size:20px;font-weight:800}.item label:has(input:checked){outline:3px solid #315bff;outline-offset:-3px}.item input:checked~.title{color:inherit;text-decoration:none;opacity:.58}
-.item:has(#d02) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/goblin.webp")}.item:has(#d06) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/mr-sunshine.webp")}.item:has(#d07) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/my-mister.webp")}.item:has(#d28) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/woo-young-woo.webp")}.item:has(#d29) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/the-glory-optimized.webp")}.item:has(#d50) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/drama/tangerines.webp")}.item:has(#d02) label,.item:has(#d06) label,.item:has(#d07) label,.item:has(#d28) label,.item:has(#d29) label,.item:has(#d50) label{background-size:cover;background-position:center;color:#fff}
+.item:has(#d02) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/goblin.webp")}.item:has(#d06) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/mr-sunshine.webp")}.item:has(#d07) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/my-mister.webp")}.item:has(#d28) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/woo-young-woo.webp")}.item:has(#d29) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/the-glory-optimized.webp")}.item:has(#d50) label{background-image:linear-gradient(transparent 35%,rgba(0,0,0,.82)),url("assets/tangerines.webp")}.item:has(#d02) label,.item:has(#d06) label,.item:has(#d07) label,.item:has(#d28) label,.item:has(#d29) label,.item:has(#d50) label{background-size:cover;background-position:center;color:#fff}
 .item:has(#d06) label{background-size:110% auto}
 @media(max-width:680px){.poster-feature{padding:0 16px;grid-template-columns:repeat(3,1fr);overflow:visible;gap:6px}.poster-card{width:auto}.page #sections{padding:0 12px}.list{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.item label{padding:8px}.item input{top:8px;right:8px;width:18px;height:18px}.item .title{font-size:14px}.item .num{display:block;font-size:12px}.section-title{font-size:16px}.actions .reset{min-height:44px}}
 .poster-feature{grid-template-columns:1.1fr .8fr 1.12fr .82fr 1.05fr .85fr;gap:7px;align-items:start}.poster-card:nth-child(even){margin-top:58px}.poster-card:nth-child(3){margin-top:18px}
 @media(max-width:680px){.poster-feature{grid-template-columns:repeat(6,42vw);gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.poster-card{scroll-snap-align:start}.poster-card:nth-child(even),.poster-card:nth-child(3){margin-top:28px}}
+.global-header{height:64px;border-bottom:1px solid var(--rule);background:#fff}.global-header-inner{max-width:1240px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.global-brand{display:inline-flex;align-items:center;gap:12px;color:#111;text-decoration:none}.global-brand strong{font-family:"Yoon Manse",sans-serif;font-size:38px;font-weight:400;line-height:1;letter-spacing:-.08em}.global-brand span{padding-left:12px;border-left:1px solid #111;font-size:12px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase}.global-nav{color:#111;text-decoration:none;font-size:14px;font-weight:650}
+@media(max-width:680px){.global-header{height:58px}.global-header-inner{padding:0 16px}.global-brand strong{font-size:33px}.global-brand span{display:none}.page{padding-top:22px}.back{display:none}}
 </style>
 </head>
 <body>
+<div class="global-header"><div class="global-header-inner"><a class="global-brand" href="../"><strong>lalala</strong><span>A personal archive</span></a><a class="global-nav" href="../">모든 기록</a></div></div>
 <form class="page" id="sheet" autocomplete="off">
   <header class="masthead">
     <div class="mast-copy">
-      <a class="back" href="index.html">← lalala</a>
+      <a class="back" href="../">← lalala</a>
       <p class="kicker">The Korean Drama Archive</p>
-      <h1>드라마 시청 목록</h1>
+      <h1>나의 드라마 빙고</h1>
       <p class="subtitle">2016—2026 · 보고 싶은 한국 드라마 55편</p>
     </div>
     <p class="mast-note">포스터나 제목을 눌러 본 작품을 표시하세요. 체크한 내용은 이 브라우저에 저장됩니다.</p>
   </header>
 
   <section class="poster-feature" aria-label="포스터로 빠르게 체크하기">
-    <label class="poster-card poster-d02" for="d02"><img src="assets/drama/goblin.webp" alt="도깨비 포스터" width="900" height="1350"><span class="poster-name">도깨비</span></label>
-    <label class="poster-card poster-d06" for="d06"><img src="assets/drama/mr-sunshine.webp" alt="미스터 션샤인 포스터" width="900" height="1317"><span class="poster-name">미스터 션샤인</span></label>
-    <label class="poster-card poster-d07" for="d07"><img src="assets/drama/my-mister.webp" alt="나의 아저씨 포스터" width="900" height="900"><span class="poster-name">나의 아저씨</span></label>
-    <label class="poster-card poster-d28" for="d28"><img src="assets/drama/woo-young-woo.webp" alt="이상한 변호사 우영우 포스터" width="900" height="1290"><span class="poster-name">이상한 변호사 우영우</span></label>
-    <label class="poster-card poster-d29" for="d29"><img src="assets/drama/the-glory-optimized.webp" alt="더 글로리 포스터" width="900" height="1333"><span class="poster-name">더 글로리</span></label>
-    <label class="poster-card poster-d50" for="d50"><img src="assets/drama/tangerines.webp" alt="폭싹 속았수다 포스터" width="900" height="1333"><span class="poster-name">폭싹 속았수다</span></label>
+    <label class="poster-card poster-d02" for="d02"><img src="assets/goblin.webp" alt="도깨비 포스터" width="900" height="1350"><span class="poster-name">도깨비</span></label>
+    <label class="poster-card poster-d06" for="d06"><img src="assets/mr-sunshine.webp" alt="미스터 션샤인 포스터" width="900" height="1317"><span class="poster-name">미스터 션샤인</span></label>
+    <label class="poster-card poster-d07" for="d07"><img src="assets/my-mister.webp" alt="나의 아저씨 포스터" width="900" height="900"><span class="poster-name">나의 아저씨</span></label>
+    <label class="poster-card poster-d28" for="d28"><img src="assets/woo-young-woo.webp" alt="이상한 변호사 우영우 포스터" width="900" height="1290"><span class="poster-name">이상한 변호사 우영우</span></label>
+    <label class="poster-card poster-d29" for="d29"><img src="assets/the-glory-optimized.webp" alt="더 글로리 포스터" width="900" height="1333"><span class="poster-name">더 글로리</span></label>
+    <label class="poster-card poster-d50" for="d50"><img src="assets/tangerines.webp" alt="폭싹 속았수다 포스터" width="900" height="1333"><span class="poster-name">폭싹 속았수다</span></label>
   </section>
 
 
@@ -762,7 +766,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
       var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
       ctx.textBaseline = "alphabetic";
       var done = boxes.filter(function (b) { return b.checked; }).length;
-      ctx.fillStyle = "#111"; ctx.font = "700 40px " + SANS; ctx.fillText("드라마 시청 목록", P, 62);
+      ctx.fillStyle = "#111"; ctx.font = "700 40px " + SANS; ctx.fillText("나의 드라마 빙고", P, 62);
       ctx.fillStyle = "#666"; ctx.font = "22px " + SANS; ctx.fillText("2016—2026 · 보고 싶은 한국 드라마 55편", P, 99);
       ctx.fillStyle = "#111"; ctx.font = "700 34px " + SANS; ctx.textAlign = "right"; ctx.fillText(done + " / " + total, W - P, 65); ctx.textAlign = "left";
       ctx.fillStyle = "#e7e7e7"; ctx.fillRect(P, 137, W - P * 2, 8);
@@ -807,7 +811,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
 
   function fileName() {
     var d = new Date();
-    return "drama-watchlist-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".png";
+    return "my-drama-bingo-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".png";
   }
 
   function showOverlay(url) {
@@ -817,7 +821,7 @@ body{font-size:16px}.subtitle,.mast-note,.poster-name,.record-label,.reset,.titl
     p.textContent = "이미지를 길게 눌러 저장하세요.";
     var img = document.createElement("img");
     img.src = url;
-    img.alt = "Drama watchlist";
+    img.alt = "나의 드라마 빙고";
     var close = document.createElement("button");
     close.type = "button";
     close.className = "reset";
